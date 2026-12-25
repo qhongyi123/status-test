@@ -29,11 +29,11 @@
     pointer-events: auto;
     position: relative;
     flex: 0 0 auto;
-    border: 1px solid rgba(46, 204, 113, 0.32);
+    border: 1px solid var(--theme-accent-border);
     border-bottom: 0;
     border-radius: 7px 7px 0 0;
-    background: #ffffff;
-    color: #55665c;
+    background: var(--theme-surface);
+    color: var(--color-text-light);
     font: inherit;
     font-size: 0.74em;
     font-weight: 600;
@@ -46,24 +46,24 @@
     justify-content: center;
     gap: 3px;
     white-space: nowrap;
-    box-shadow: 0 -2px 5px rgba(34, 62, 46, 0.06), inset 0 -4px 6px -6px rgba(34, 62, 46, 0.14);
+    box-shadow: 0 -2px 5px var(--theme-shadow), inset 0 -4px 6px -6px var(--theme-shadow);
     transform: translateY(2px);
     transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, height 0.15s ease;
 }
 .bookmark-tab:hover {
-    color: #1f6b41;
+    color: var(--theme-accent-text);
     transform: translateY(0);
-    box-shadow: 0 -3px 8px rgba(34, 62, 46, 0.1);
+    box-shadow: 0 -3px 8px var(--theme-shadow);
 }
 .bookmark-tab.active {
-    color: #1b5e38;
+    color: var(--theme-accent-deep);
     font-weight: 700;
     height: 30px;
-    border-color: rgba(46, 204, 113, 0.55);
-    background: #ffffff;
+    border-color: var(--theme-accent-border-strong);
+    background: var(--theme-surface);
     transform: translateY(1px);
     z-index: 2;
-    box-shadow: 0 -3px 9px rgba(34, 62, 46, 0.09);
+    box-shadow: 0 -3px 9px var(--theme-shadow);
 }
 .bookmark-tab.active::before {
     /* 轻微遮盖底部接缝，呈现纸张连体效果 */
@@ -73,7 +73,7 @@
     right: 0;
     bottom: -2px;
     height: 4px;
-    background: #ffffff;
+    background: var(--theme-surface);
 }
 .bookmark-tab .tab-count {
     font-size: 0.72em;
@@ -83,13 +83,13 @@
     line-height: 16px;
     text-align: center;
     border-radius: 999px;
-    background: #eef6f1;
-    color: #246b42;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
     font-weight: 700;
 }
 .bookmark-tab.active .tab-count {
-    background: #2ecc71;
-    color: #fff;
+    background: var(--theme-accent);
+    color: var(--theme-accent-contrast);
 }
 .tab-red-dot {
     position: absolute;
@@ -121,8 +121,8 @@
     text-align: center;
     padding: 32px 18px;
     border-radius: 12px;
-    background: #ffffff;
-    border: 1px dashed rgba(46, 204, 113, 0.4);
+    background: var(--theme-surface);
+    border: 1px dashed var(--theme-accent-border-strong);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -134,7 +134,7 @@
 .doc-unawakened-title {
     font-size: 1.05em;
     font-weight: 700;
-    color: #246b42;
+    color: var(--theme-accent-deep);
 }
 .doc-unawakened-desc {
     font-size: 0.84em;
@@ -154,8 +154,8 @@
 .doc-unawakened-meta span {
     padding: 3px 9px;
     border-radius: 999px;
-    background: #f2faf5;
-    border: 1px solid rgba(46, 204, 113, 0.22);
+    background: var(--theme-accent-soft-2);
+    border: 1px solid var(--theme-accent-border);
 }
 .doc-unawakened-meta strong {
     color: var(--color-text-dark);
@@ -185,7 +185,7 @@
 }
 .people-tab-title {
     font-weight: 700;
-    color: #1f5f3b;
+    color: var(--theme-accent-deep);
     font-size: 0.96em;
 }
 .people-card-list {
@@ -194,14 +194,14 @@
     gap: 9px;
 }
 .person-card {
-    background: #fff;
-    border: 1px solid rgba(46, 204, 113, 0.25);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-accent-border);
     border-radius: 11px;
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    box-shadow: 0 2px 6px rgba(34, 62, 46, 0.04);
+    box-shadow: 0 2px 6px var(--theme-shadow);
 }
 .person-card-top {
     display: flex;
@@ -218,8 +218,8 @@
     font-size: 0.76em;
     padding: 2px 8px;
     border-radius: 999px;
-    background: #eef6f1;
-    color: #246b42;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
     font-weight: 600;
 }
 .person-fav {
@@ -253,8 +253,8 @@
     padding: 28px 14px;
     color: var(--color-text-light);
     font-size: 0.88em;
-    background: rgba(255, 255, 255, 0.65);
-    border: 1px dashed rgba(46, 204, 113, 0.35);
+    background: var(--theme-surface-sub);
+    border: 1px dashed var(--theme-accent-border);
     border-radius: 10px;
 }
 
@@ -275,11 +275,11 @@
     margin-right: 4px;
 }
 .special-contract-card {
-    background: linear-gradient(145deg, #fffdf8, #f4fbf6);
-    border: 1.5px solid rgba(46, 204, 113, 0.55);
+    background: var(--theme-surface);
+    border: 1.5px solid var(--theme-accent-border-strong);
     border-radius: 12px;
     padding: 12px 14px;
-    box-shadow: 0 4px 14px rgba(46, 125, 79, 0.08);
+    box-shadow: 0 4px 14px var(--theme-shadow);
 }
 .contract-header {
     display: flex;
@@ -291,7 +291,7 @@
 .contract-title {
     font-weight: 700;
     font-size: 0.96em;
-    color: #1f5f3b;
+    color: var(--theme-accent-deep);
 }
 .contract-badge {
     font-size: 0.72em;
@@ -302,8 +302,8 @@
     font-weight: 600;
 }
 .contract-badge.signed {
-    background: rgba(46, 204, 113, 0.18);
-    color: #1f6b41;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
 }
 .contract-desc {
     font-size: 0.82em;
@@ -320,9 +320,9 @@
     .contract-options { grid-template-columns: 1fr; }
 }
 .contract-opt {
-    border: 1px solid rgba(46, 204, 113, 0.35);
+    border: 1px solid var(--theme-accent-border);
     border-radius: 10px;
-    background: #fff;
+    background: var(--theme-surface-sub);
     padding: 9px 10px;
     display: flex;
     flex-direction: column;
@@ -336,7 +336,7 @@
 .contract-opt-money {
     font-size: 0.8em;
     font-weight: 700;
-    color: #c27803;
+    color: var(--color-reward);
 }
 .contract-opt-list {
     font-size: 0.76em;
@@ -352,19 +352,19 @@
     font-size: 0.8em;
     font-weight: 600;
     cursor: pointer;
-    background: #2ecc71;
-    color: #fff;
+    background: var(--theme-accent);
+    color: var(--theme-accent-contrast);
     transition: background 0.15s;
 }
-.contract-btn:hover { background: #27ae60; }
-.contract-btn.alt { background: #3b82f6; }
-.contract-btn.alt:hover { background: #2563eb; }
+.contract-btn:hover { background: var(--theme-accent-hover); }
+.contract-btn.alt { background: var(--theme-btn-alt); color: #fff; }
+.contract-btn.alt:hover { background: var(--theme-btn-alt-hover); }
 .contract-signed-box {
     padding: 9px 11px;
     border-radius: 8px;
-    background: rgba(46, 204, 113, 0.1);
-    border: 1px dashed rgba(46, 204, 113, 0.55);
+    background: var(--theme-accent-soft);
+    border: 1px dashed var(--theme-accent-border-strong);
     font-size: 0.82em;
-    color: #1f5f3b;
+    color: var(--theme-accent-deep);
     line-height: 1.55;
 }

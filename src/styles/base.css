@@ -40,6 +40,28 @@
             --bg-body-state: #e3f2fd;
             --color-body-state: #1976d2;
 
+            /* 统一主题语义变量（默认：嫩芽；其余主题在 themes.css 中整套覆盖） */
+            --theme-accent: #2ecc71;
+            --theme-accent-hover: #27ae60;
+            --theme-accent-deep: #1f5f3b;
+            --theme-accent-text: #1f6b41;
+            --theme-accent-contrast: #ffffff;
+            --theme-accent-soft: #eef6f1;
+            --theme-accent-soft-2: #f5fbf7;
+            --theme-accent-border: rgba(46, 204, 113, 0.32);
+            --theme-accent-border-strong: rgba(46, 204, 113, 0.56);
+            --theme-accent-ring: rgba(46, 204, 113, 0.22);
+            --theme-surface: #ffffff;
+            --theme-surface-sub: #f9fbf9;
+            --theme-divider: #e6eee8;
+            --theme-shadow: rgba(34, 62, 46, 0.08);
+            --theme-btn-alt: #3b82f6;
+            --theme-btn-alt-hover: #2563eb;
+            --theme-muted-chip-bg: #eef3ef;
+            --theme-muted-chip-text: #5a6a60;
+            --theme-stage-track: #d3ddd7;
+            --theme-stage-idle: #c5d1ca;
+
             /* Chaos UI 变量 */
             --chaos-grid-bg: radial-gradient(circle, rgba(46,204,113,0.1) 1px, transparent 1px);
             --chaos-text-shadow: 2px 0 rgba(255,0,0,0.2), -2px 0 rgba(0,0,255,0.2);
@@ -58,8 +80,8 @@
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background-color: rgba(46, 204, 113, 0.5); border-radius: 10px; transition: background-color 0.2s; }
-        ::-webkit-scrollbar-thumb:hover { background-color: rgba(46, 204, 113, 0.8); }
+        ::-webkit-scrollbar-thumb { background-color: var(--theme-accent-border-strong); border-radius: 10px; transition: background-color 0.2s; }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--theme-accent); }
 
         /* 4. 主卡片容器样式 */
         .status-card {
@@ -183,7 +205,7 @@
         .inventory-wrapper.collapsed { max-height: 0; opacity: 0; overflow: hidden; padding: 0; margin: 0; }
         .inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.8rem; padding: 0.2rem; }
         .inventory-item {
-            background: #ffffff; border: 1px solid #eee; padding: 0.6rem; border-radius: 10px;
+            background: var(--theme-surface); border: 1px solid var(--theme-divider); padding: 0.6rem; border-radius: 10px;
             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
             transition: all 0.2s; position: relative; min-height: 60px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.02); z-index: 1; user-select: none;
@@ -222,12 +244,12 @@
         .inventory-item:hover .inventory-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
         /* 8. 任务面板 */
-        .task-container { background: var(--bg-task); border-radius: 10px; border: 1px solid #e0e0e0; overflow: hidden; }
+        .task-container { background: var(--bg-task); border-radius: 10px; border: 1px solid var(--theme-divider); overflow: hidden; }
         .task-header { background: var(--color-text-dark); color: white; padding: 0.8rem 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;}
         .task-list, #task-details-container { padding: 0.5rem; }
         .task-item-summary {
             display: flex; align-items: center; padding: 0.5rem; border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease;
-            contain: content; border-bottom: 1px solid #eee;
+            contain: content; border-bottom: 1px solid var(--theme-divider);
         }
         .task-item-summary:last-child { border-bottom: none; }
         .task-item-summary:hover { background-color: var(--bg-task-hover); }
@@ -237,12 +259,12 @@
         .task-item-meta { font-size: 0.8rem; color: var(--color-text-light); margin-top: 2px; }
         .task-status-badge { font-size: 0.7rem; padding: 2px 6px; background: #e0e0e0; border-radius: 4px; color: #555; }
         .active-task-badge { background: var(--color-grade-b); color: white; }
-        #task-details-content { display: none; animation: fadeIn 0.5s; padding: 1rem; background-color: #ffffff; border-radius: 8px; margin: 0.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        #task-details-content { display: none; animation: fadeIn 0.5s; padding: 1rem; background-color: var(--theme-surface); border-radius: 8px; margin: 0.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         #task-details-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
         .task-subsection { margin-top: 1rem; }
         .task-subsection:first-child { margin-top: 0; }
-        .task-subsection-title { font-weight: 600; color: var(--color-text-dark); margin-bottom: 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e8e8e8; font-size: 0.85rem;}
+        .task-subsection-title { font-weight: 600; color: var(--color-text-dark); margin-bottom: 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--theme-divider); font-size: 0.85rem;}
         .task-description { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.6; word-wrap: break-word; }
         .task-detail-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; font-size: 0.9rem;}
         .task-detail-item .label { font-weight: 600; flex-shrink: 0; margin-right: 10px; }
@@ -288,7 +310,7 @@
             border-radius: 50%; cursor: pointer; transition: transform 0.2s;
         }
         .setting-item input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
-        .setting-item select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--color-border); background-color: white; font-family: inherit; }
+        .setting-item select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--theme-accent-border); background-color: var(--theme-surface); color: var(--color-text-dark); font-family: inherit; }
         .settings-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
         .settings-btn {
             flex: 1; padding: 0.7rem; font-family: var(--font-main); font-size: 0.9rem; border: none;
@@ -361,11 +383,11 @@
             background: var(--color-text-dark); color: var(--color-primary);
             padding: 3px 12px; font-size: 1rem; font-weight: bold;
             display: inline-block; transform: skewX(-15deg); margin-top: 5px;
-            box-shadow: 3px 3px 0 rgba(46, 204, 113, 0.4);
+            box-shadow: 3px 3px 0 var(--theme-accent-ring);
         }
         .chaos-badge span { display: block; transform: skewX(15deg); }
         .chaos-block {
-            background: rgba(255,255,255,0.8); border: 1px solid var(--color-border);
+            background: var(--theme-surface); border: 1px solid var(--theme-accent-border);
             padding: 10px; position: relative;
         }
         .chaos-block::after {
@@ -379,7 +401,7 @@
         .c-value { font-size: 1.1rem; font-weight: bold; color: var(--color-text-dark); display: block; margin-top: 4px; }
         .c-list { grid-area: list; display: flex; flex-direction: column; gap: 15px; }
         .do-card {
-            background: #fff; border: 1px solid #ccc; position: relative;
+            background: var(--theme-surface); border: 1px solid var(--theme-accent-border); position: relative;
             padding: 12px; margin-left: 10px;
             box-shadow: -5px 5px 0 rgba(0,0,0,0.05);
             transition: transform 0.2s;
@@ -387,19 +409,19 @@
         .do-card:hover { transform: translateX(5px); }
         .do-card::before {
             content: ''; position: absolute; top: 10px; bottom: 10px; left: -14px; width: 8px;
-            background: var(--bg-ring); border: 1px solid var(--color-border);
+            background: var(--theme-accent-soft); border: 1px solid var(--theme-accent-border);
         }
-        .do-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 8px; }
+        .do-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--theme-divider); padding-bottom: 5px; margin-bottom: 8px; }
         .do-name { font-size: 1.3rem; font-weight: 900; color: var(--color-text-dark); }
-        .do-power { font-size: 0.75rem; background: var(--color-primary); padding: 2px 8px; color: #fff; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
-        .do-desc { font-size: 0.85rem; color: #666; line-height: 1.5; word-break: break-all; padding-left: 6px; }
-        .doc-empty-msg { text-align: center; padding: 3rem; font-family: var(--font-tech); color: #888; letter-spacing: 2px; text-transform: uppercase; font-size: 1.2rem; }
+        .do-power { font-size: 0.75rem; background: var(--color-primary); padding: 2px 8px; color: var(--theme-accent-contrast); border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+        .do-desc { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.5; word-break: break-all; padding-left: 6px; }
+        .doc-empty-msg { text-align: center; padding: 3rem; font-family: var(--font-tech); color: var(--color-text-light); letter-spacing: 2px; text-transform: uppercase; font-size: 1.2rem; }
 
         /* 👼 圣母小助手 (Style Ported to Ultimate Style) */
         .helper-card-v2 {
-            margin: 0 auto; background: #fff; border: 2px solid var(--color-primary); border-radius: 16px;
+            margin: 0 auto; background: var(--theme-surface); border: 2px solid var(--color-primary); border-radius: 16px;
             padding: 1.5rem; max-width: 400px; text-align: center; font-family: var(--font-main);
-            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2);
+            box-shadow: 0 5px 15px var(--theme-accent-ring);
         }
         .helper-header { margin-bottom: 1rem; }
         .helper-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
