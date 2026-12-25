@@ -87,6 +87,7 @@ const mvuInit = async () => {
                     toggleLayout: document.getElementById('toggle-layout-btn'),
                     reset: document.getElementById('reset-settings-btn'),
                 },
+                themeButtons: document.querySelectorAll('[data-theme-pick]'),
             },
             deleteConfirm: {
                 panel: document.getElementById('delete-confirm-panel'),
@@ -145,6 +146,7 @@ const mvuInit = async () => {
 
         settings: {
             defaults: {
+                theme: 'sprout',
                 perfMode: true,
                 width: 488,
                 spacing: 1.5,
@@ -178,6 +180,16 @@ const mvuInit = async () => {
                 if (sliders.cravingRingSize) { sliders.cravingRingSize.value = s.cravingRingSize; values.cravingRingSize.textContent = s.cravingRingSize + 'px'; }
                 if (sliders.peoplePanelWidth) { sliders.peoplePanelWidth.value = s.peoplePanelWidth; values.peoplePanelWidth.textContent = s.peoplePanelWidth + 'px'; }
                 if (fontSelector) fontSelector.value = s.font;
+                const themeBtns = App.elements.settings.themeButtons || [];
+                themeBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-theme-pick') === (s.theme || 'sprout'));
+                });
+            },
+            setTheme(themeId) {
+                App.state.settings.theme = themeId || 'sprout';
+                localStorage.setItem('gardenStatusSettings', JSON.stringify(App.state.settings));
+                this.syncControls();
+                this.apply();
             },
             save() {
                 const { perfToggle, sliders, fontSelector } = App.elements.settings;
@@ -210,6 +222,9 @@ const mvuInit = async () => {
                 root.setProperty('--people-panel-max-width', s.peoplePanelWidth + 'px');
                 App.elements.statusCard.classList.toggle('perf-mode', Boolean(s.perfMode));
                 App.elements.statusCard.classList.toggle('compact-layout', s.layout === 'compact');
+                const themeId = s.theme || 'sprout';
+                App.elements.statusCard.setAttribute('data-theme', themeId);
+                App.elements.body.setAttribute('data-theme', themeId);
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -841,6 +856,9 @@ const mvuInit = async () => {
             settings.fontSelector.addEventListener('change', () => App.settings.save());
             settings.buttons.toggleLayout.addEventListener('click', () => App.settings.toggleLayout());
             settings.buttons.reset.addEventListener('click', () => App.settings.reset());
+            (settings.themeButtons || []).forEach(btn => {
+                btn.addEventListener('click', () => App.settings.setTheme(btn.getAttribute('data-theme-pick')));
+            });
 
             containers.taskPanel.addEventListener('change', e => {
                 if (e.target.name === 'tracked-task') {

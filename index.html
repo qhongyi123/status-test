@@ -1553,6 +1553,512 @@
     line-height: 1.4;
     word-break: break-word;
 }
+
+/* === 内置四套主题：嫩芽（默认） / 少女手账 / 梦幻 / 简约 === */
+
+/* 设置页主题选择器 */
+.theme-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+}
+.theme-opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(46, 204, 113, 0.28);
+    background: #ffffff;
+    color: var(--color-text-dark);
+    font: inherit;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: left;
+}
+.theme-opt-btn:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+.theme-opt-btn.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.2);
+}
+.theme-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+}
+.theme-swatch.sw-sprout { background: linear-gradient(135deg, #ffffff 35%, #2ecc71 100%); }
+.theme-swatch.sw-diary { background: linear-gradient(135deg, #fff0f5 30%, #ff85a2 100%); }
+.theme-swatch.sw-dream { background: linear-gradient(135deg, #1a0f2b 25%, #a77df5 65%, #00e5ff 100%); }
+.theme-swatch.sw-minimal { background: linear-gradient(135deg, #141423 30%, #a995e8 70%, #5fb8d3 100%); }
+
+/* ============================================================
+   主题 2：少女手账 (diary)
+   ============================================================ */
+body[data-theme="diary"] {
+    --bg-body: #fff0f5;
+    --bg-card: rgba(255, 255, 255, 0.96);
+    --bg-content: #fff9fb;
+    --bg-ring: #ffeef2;
+    --bg-task: #fff7f9;
+    --bg-quote: #fff5f8;
+    --bg-task-hover: #ffedf2;
+    --color-primary: #ff85a2;
+    --color-accent-glow: rgba(255, 133, 162, 0.55);
+    --color-text-dark: #6d5d6e;
+    --color-text-light: #a08c90;
+    --color-border: #ffdde5;
+    --color-reward: #f39c12;
+    background-color: #fff0f5;
+    color: #6d5d6e;
+}
+#status-card-wrapper[data-theme="diary"] {
+    background: #fff9fb !important;
+    border: 1.5px solid #ffd4df !important;
+    border-radius: 24px !important;
+    box-shadow: 0 10px 28px rgba(255, 160, 185, 0.22) !important;
+}
+#status-card-wrapper[data-theme="diary"] .card-content {
+    background: #fff9fb !important;
+    border: 2.5px dashed #ffdde5;
+    border-radius: 20px;
+}
+#status-card-wrapper[data-theme="diary"].perf-mode .card-content {
+    background: #ffffff !important;
+    border-style: solid;
+    border-width: 1px;
+}
+#status-card-wrapper[data-theme="diary"] .bookmark-tab {
+    background: #fff9fb;
+    border-color: #ffc6d5;
+    color: #8f727d;
+}
+#status-card-wrapper[data-theme="diary"] .bookmark-tab:hover,
+#status-card-wrapper[data-theme="diary"] .bookmark-tab.active {
+    background: #fff9fb;
+    color: #d95679;
+    border-color: #ff85a2;
+}
+#status-card-wrapper[data-theme="diary"] .bookmark-tab.active::before {
+    background: #fff9fb;
+}
+#status-card-wrapper[data-theme="diary"] .bookmark-tab .tab-count {
+    background: #ffeef2;
+    color: #d95679;
+}
+#status-card-wrapper[data-theme="diary"] .bookmark-tab.active .tab-count {
+    background: #ff85a2;
+    color: #fff;
+}
+#status-card-wrapper[data-theme="diary"] .avatar {
+    border: 3px solid #ffffff;
+    outline: 2px solid #ff85a2;
+    transform: rotate(-3deg);
+}
+#status-card-wrapper[data-theme="diary"] .identity .name {
+    color: #ff6b90;
+}
+#status-card-wrapper[data-theme="diary"] .person-tag {
+    background: #ffeef2;
+    color: #7d5b68;
+    border-color: #ffd6e0;
+}
+#status-card-wrapper[data-theme="diary"] .task-header {
+    background: #ff85a2;
+    color: #ffffff;
+}
+#status-card-wrapper[data-theme="diary"] .stage-node.current,
+#status-card-wrapper[data-theme="diary"] .stage-node.done,
+#status-card-wrapper[data-theme="diary"] .stage-line.done {
+    border-color: #ff85a2;
+}
+#status-card-wrapper[data-theme="diary"] .stage-node.done,
+#status-card-wrapper[data-theme="diary"] .stage-node.current::after,
+#status-card-wrapper[data-theme="diary"] .stage-line.done {
+    background: #ff85a2;
+}
+#status-card-wrapper[data-theme="diary"] .currency-chip.garden {
+    background: #fff3f6;
+    border-color: #ffd0dc;
+}
+#status-card-wrapper[data-theme="diary"] .currency-chip.garden .currency-val,
+#status-card-wrapper[data-theme="diary"] .people-tab-title,
+#status-card-wrapper[data-theme="diary"] .log-tab-title,
+#status-card-wrapper[data-theme="diary"] .contract-title,
+#status-card-wrapper[data-theme="diary"] .inventory-attr-name {
+    color: #c84b6e;
+}
+#status-card-wrapper[data-theme="diary"] .log-latest-card {
+    background: #fff0f4;
+    border-color: #ffc5d5;
+}
+#status-card-wrapper[data-theme="diary"] .log-latest-badge,
+#status-card-wrapper[data-theme="diary"] .log-toggle-btn.on {
+    background: #ff85a2;
+    border-color: #ff85a2;
+}
+#status-card-wrapper[data-theme="diary"] .inventory-attr-popover {
+    border-color: #ffb0c4;
+}
+#status-card-wrapper[data-theme="diary"] .inventory-attr-arrow {
+    border-color: #ffb0c4;
+}
+#status-card-wrapper[data-theme="diary"] .inventory-attr-qty {
+    background: #ffeef2;
+    color: #c84b6e;
+}
+#status-card-wrapper[data-theme="diary"] .petal {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 178, 198, 0.65));
+    border-color: rgba(255, 133, 162, 0.35);
+}
+
+/* ============================================================
+   主题 3：梦幻 (dream · 深空魔法紫 × 霓虹星蓝)
+   ============================================================ */
+body[data-theme="dream"] {
+    --bg-body: #1a0f2b;
+    --bg-card: rgba(34, 21, 58, 0.95);
+    --bg-content: #22153a;
+    --bg-ring: rgba(255, 255, 255, 0.1);
+    --bg-task: rgba(46, 30, 78, 0.78);
+    --bg-quote: rgba(46, 30, 78, 0.75);
+    --bg-task-hover: rgba(65, 42, 106, 0.88);
+    --color-primary: #a77df5;
+    --color-accent-glow: rgba(167, 125, 245, 0.65);
+    --color-text-dark: #f0e8ff;
+    --color-text-light: #bfb4d9;
+    --color-border: rgba(167, 125, 245, 0.42);
+    --color-reward: #ffd166;
+    background-color: #1a0f2b;
+    color: #f0e8ff;
+}
+#status-card-wrapper[data-theme="dream"] {
+    background: linear-gradient(160deg, #251742, #1a0f2e) !important;
+    border: 1.5px solid rgba(167, 125, 245, 0.5) !important;
+    box-shadow: 0 12px 34px rgba(105, 65, 200, 0.36) !important;
+}
+#status-card-wrapper[data-theme="dream"] .card-content {
+    background: transparent !important;
+    color: #f0e8ff;
+}
+#status-card-wrapper[data-theme="dream"] .bookmark-tab {
+    background: #271944;
+    border-color: rgba(167, 125, 245, 0.42);
+    color: #bfb4d9;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+}
+#status-card-wrapper[data-theme="dream"] .bookmark-tab:hover {
+    color: #00e5ff;
+}
+#status-card-wrapper[data-theme="dream"] .bookmark-tab.active {
+    background: #251742;
+    color: #00e5ff;
+    border-color: rgba(167, 125, 245, 0.75);
+}
+#status-card-wrapper[data-theme="dream"] .bookmark-tab.active::before {
+    background: #251742;
+}
+#status-card-wrapper[data-theme="dream"] .bookmark-tab .tab-count {
+    background: rgba(167, 125, 245, 0.25);
+    color: #e6d8ff;
+}
+#status-card-wrapper[data-theme="dream"] .bookmark-tab.active .tab-count {
+    background: #a77df5;
+    color: #1a0f2b;
+}
+#status-card-wrapper[data-theme="dream"] .identity .name {
+    color: #00e5ff;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+#status-card-wrapper[data-theme="dream"] .identity .title,
+#status-card-wrapper[data-theme="dream"] .person-tag {
+    background: rgba(167, 125, 245, 0.18);
+    color: #e6dcff;
+    border: 1px solid rgba(167, 125, 245, 0.35);
+}
+#status-card-wrapper[data-theme="dream"] .psyche-bubble {
+    background: rgba(45, 28, 78, 0.85);
+    border-left-color: #00e5ff;
+    color: #f0e8ff;
+}
+#status-card-wrapper[data-theme="dream"] .section-title,
+#status-card-wrapper[data-theme="dream"] .people-tab-title,
+#status-card-wrapper[data-theme="dream"] .log-tab-title,
+#status-card-wrapper[data-theme="dream"] .craving-hero-title,
+#status-card-wrapper[data-theme="dream"] .craving-logs-title,
+#status-card-wrapper[data-theme="dream"] .combat-head-title,
+#status-card-wrapper[data-theme="dream"] .combat-side-head,
+#status-card-wrapper[data-theme="dream"] .contract-title {
+    color: #00e5ff;
+}
+#status-card-wrapper[data-theme="dream"] .inventory-item,
+#status-card-wrapper[data-theme="dream"] .person-card,
+#status-card-wrapper[data-theme="dream"] .craving-hero,
+#status-card-wrapper[data-theme="dream"] .craving-logs-box,
+#status-card-wrapper[data-theme="dream"] .combat-head-card,
+#status-card-wrapper[data-theme="dream"] .combat-side-card,
+#status-card-wrapper[data-theme="dream"] .special-contract-card,
+#status-card-wrapper[data-theme="dream"] .contract-opt,
+#status-card-wrapper[data-theme="dream"] .doc-unawakened-card,
+#status-card-wrapper[data-theme="dream"] .theme-opt-btn {
+    background: rgba(42, 26, 74, 0.88);
+    border-color: rgba(167, 125, 245, 0.38);
+    color: #f0e8ff;
+}
+#status-card-wrapper[data-theme="dream"] .inventory-name,
+#status-card-wrapper[data-theme="dream"] .person-name,
+#status-card-wrapper[data-theme="dream"] .combat-unit-name,
+#status-card-wrapper[data-theme="dream"] .contract-opt-title,
+#status-card-wrapper[data-theme="dream"] .craving-pct-num,
+#status-card-wrapper[data-theme="dream"] .task-item-title {
+    color: #f4eeff;
+}
+#status-card-wrapper[data-theme="dream"] .task-container {
+    background: rgba(38, 24, 66, 0.88);
+    border-color: rgba(167, 125, 245, 0.35);
+}
+#status-card-wrapper[data-theme="dream"] .task-header {
+    background: rgba(167, 125, 245, 0.28);
+    color: #00e5ff;
+}
+#status-card-wrapper[data-theme="dream"] #task-details-content,
+#status-card-wrapper[data-theme="dream"] .combat-unit,
+#status-card-wrapper[data-theme="dream"] .craving-step,
+#status-card-wrapper[data-theme="dream"] .craving-effect-box {
+    background: rgba(28, 17, 48, 0.88);
+    border-color: rgba(167, 125, 245, 0.28);
+    color: #e6dcff;
+}
+#status-card-wrapper[data-theme="dream"] .task-clue-box {
+    background: rgba(255, 209, 102, 0.12);
+    border-left-color: #ffd166;
+    color: #fff2cc;
+}
+#status-card-wrapper[data-theme="dream"] .task-clue-label { color: #ffd166; }
+#status-card-wrapper[data-theme="dream"] .currency-chip {
+    background: rgba(45, 28, 78, 0.88);
+    border-color: rgba(167, 125, 245, 0.38);
+}
+#status-card-wrapper[data-theme="dream"] .currency-chip.garden .currency-val { color: #00e5ff; }
+#status-card-wrapper[data-theme="dream"] .currency-chip.shadow .currency-val { color: #ffd166; }
+#status-card-wrapper[data-theme="dream"] .log-latest-card {
+    background: rgba(167, 125, 245, 0.18);
+    border-color: rgba(167, 125, 245, 0.45);
+    color: #f4eeff;
+}
+#status-card-wrapper[data-theme="dream"] .log-latest-badge,
+#status-card-wrapper[data-theme="dream"] .log-toggle-btn.on {
+    background: #a77df5;
+    border-color: #a77df5;
+    color: #1a0f2b;
+}
+#status-card-wrapper[data-theme="dream"] .log-toggle-btn {
+    background: rgba(42, 26, 74, 0.9);
+    border-color: rgba(167, 125, 245, 0.45);
+    color: #e6dcff;
+}
+#status-card-wrapper[data-theme="dream"] .inventory-attr-popover {
+    background: #24163e;
+    border-color: rgba(0, 229, 255, 0.55);
+    color: #f0e8ff;
+}
+#status-card-wrapper[data-theme="dream"] .inventory-attr-head { border-bottom-color: rgba(167, 125, 245, 0.3); }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-name { color: #00e5ff; }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-qty { background: rgba(167, 125, 245, 0.25); color: #f0e8ff; }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-desc { color: #d6cbed; }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-arrow { background: #24163e; border-color: rgba(0, 229, 255, 0.55); }
+#status-card-wrapper[data-theme="dream"] .stage-node { background: #1e1235; border-color: rgba(167, 125, 245, 0.45); }
+#status-card-wrapper[data-theme="dream"] .stage-node.current { border-color: #00e5ff; box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.18); }
+#status-card-wrapper[data-theme="dream"] .stage-node.current::after,
+#status-card-wrapper[data-theme="dream"] .stage-node.done,
+#status-card-wrapper[data-theme="dream"] .stage-line.done { background: #00e5ff; border-color: #00e5ff; }
+#status-card-wrapper[data-theme="dream"] .stage-node.done::after { color: #1a0f2b; }
+#status-card-wrapper[data-theme="dream"] .petal {
+    background: linear-gradient(135deg, rgba(167, 125, 245, 0.8), rgba(0, 229, 255, 0.55));
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   主题 4：简约 (minimal · 暗夜 CRT 终端 · 薰衣草紫 × 冰青)
+   ============================================================ */
+body[data-theme="minimal"] {
+    --bg-body: #11111b;
+    --bg-card: rgba(20, 20, 35, 0.96);
+    --bg-content: #141423;
+    --bg-ring: rgba(255, 255, 255, 0.08);
+    --bg-task: rgba(34, 34, 52, 0.82);
+    --bg-quote: rgba(34, 34, 52, 0.72);
+    --bg-task-hover: rgba(50, 50, 76, 0.88);
+    --color-primary: #a995e8;
+    --color-accent-glow: rgba(169, 149, 232, 0.4);
+    --color-text-dark: #e2e2ee;
+    --color-text-light: #9494b8;
+    --color-border: rgba(169, 149, 232, 0.32);
+    --color-reward: #f1c40f;
+    background-color: #11111b;
+    color: #e2e2ee;
+}
+#status-card-wrapper[data-theme="minimal"] {
+    background: #141423 !important;
+    border: 1px solid rgba(169, 149, 232, 0.36) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
+}
+#status-card-wrapper[data-theme="minimal"] .card-content {
+    background: #141423 !important;
+    border-radius: 8px;
+    color: #e2e2ee;
+}
+#status-card-wrapper[data-theme="minimal"] .bookmark-tab {
+    background: #1b1b2e;
+    border-color: rgba(169, 149, 232, 0.3);
+    border-radius: 4px 4px 0 0;
+    color: #9494b8;
+    box-shadow: none;
+}
+#status-card-wrapper[data-theme="minimal"] .bookmark-tab:hover {
+    color: #5fb8d3;
+}
+#status-card-wrapper[data-theme="minimal"] .bookmark-tab.active {
+    background: #141423;
+    color: #a995e8;
+    border-color: rgba(169, 149, 232, 0.65);
+}
+#status-card-wrapper[data-theme="minimal"] .bookmark-tab.active::before {
+    background: #141423;
+}
+#status-card-wrapper[data-theme="minimal"] .bookmark-tab .tab-count {
+    background: rgba(95, 184, 211, 0.2);
+    color: #b8e3f0;
+}
+#status-card-wrapper[data-theme="minimal"] .bookmark-tab.active .tab-count {
+    background: #5fb8d3;
+    color: #11111b;
+}
+#status-card-wrapper[data-theme="minimal"] .identity .name {
+    color: #ffffff;
+}
+#status-card-wrapper[data-theme="minimal"] .identity .title,
+#status-card-wrapper[data-theme="minimal"] .person-tag {
+    background: rgba(45, 45, 68, 0.72);
+    color: #c7c7e2;
+    border: 1px solid rgba(169, 149, 232, 0.24);
+    border-radius: 5px;
+}
+#status-card-wrapper[data-theme="minimal"] .psyche-bubble {
+    background: rgba(34, 34, 52, 0.78);
+    border-left-color: #5fb8d3;
+    color: #e2e2ee;
+    border-radius: 4px;
+}
+#status-card-wrapper[data-theme="minimal"] .section-title,
+#status-card-wrapper[data-theme="minimal"] .people-tab-title,
+#status-card-wrapper[data-theme="minimal"] .log-tab-title,
+#status-card-wrapper[data-theme="minimal"] .craving-hero-title,
+#status-card-wrapper[data-theme="minimal"] .craving-logs-title,
+#status-card-wrapper[data-theme="minimal"] .combat-head-title,
+#status-card-wrapper[data-theme="minimal"] .combat-side-head,
+#status-card-wrapper[data-theme="minimal"] .contract-title {
+    color: #5fb8d3;
+}
+#status-card-wrapper[data-theme="minimal"] .inventory-item,
+#status-card-wrapper[data-theme="minimal"] .person-card,
+#status-card-wrapper[data-theme="minimal"] .craving-hero,
+#status-card-wrapper[data-theme="minimal"] .craving-logs-box,
+#status-card-wrapper[data-theme="minimal"] .combat-head-card,
+#status-card-wrapper[data-theme="minimal"] .combat-side-card,
+#status-card-wrapper[data-theme="minimal"] .special-contract-card,
+#status-card-wrapper[data-theme="minimal"] .contract-opt,
+#status-card-wrapper[data-theme="minimal"] .doc-unawakened-card,
+#status-card-wrapper[data-theme="minimal"] .theme-opt-btn {
+    background: rgba(30, 30, 48, 0.88);
+    border-color: rgba(169, 149, 232, 0.26);
+    border-radius: 6px;
+    color: #e2e2ee;
+}
+#status-card-wrapper[data-theme="minimal"] .inventory-name,
+#status-card-wrapper[data-theme="minimal"] .person-name,
+#status-card-wrapper[data-theme="minimal"] .combat-unit-name,
+#status-card-wrapper[data-theme="minimal"] .contract-opt-title,
+#status-card-wrapper[data-theme="minimal"] .craving-pct-num,
+#status-card-wrapper[data-theme="minimal"] .task-item-title {
+    color: #f2f2fa;
+}
+#status-card-wrapper[data-theme="minimal"] .task-container {
+    background: rgba(26, 26, 42, 0.9);
+    border-color: rgba(169, 149, 232, 0.26);
+    border-radius: 6px;
+}
+#status-card-wrapper[data-theme="minimal"] .task-header {
+    background: rgba(45, 45, 68, 0.9);
+    color: #a995e8;
+}
+#status-card-wrapper[data-theme="minimal"] #task-details-content,
+#status-card-wrapper[data-theme="minimal"] .combat-unit,
+#status-card-wrapper[data-theme="minimal"] .craving-step,
+#status-card-wrapper[data-theme="minimal"] .craving-effect-box {
+    background: rgba(20, 20, 35, 0.92);
+    border-color: rgba(169, 149, 232, 0.2);
+    color: #d6d6ea;
+}
+#status-card-wrapper[data-theme="minimal"] .task-clue-box {
+    background: rgba(241, 196, 15, 0.1);
+    border-left-color: #f1c40f;
+    color: #f9efc0;
+}
+#status-card-wrapper[data-theme="minimal"] .task-clue-label { color: #f1c40f; }
+#status-card-wrapper[data-theme="minimal"] .currency-chip {
+    background: rgba(30, 30, 48, 0.9);
+    border-color: rgba(169, 149, 232, 0.26);
+    border-radius: 6px;
+}
+#status-card-wrapper[data-theme="minimal"] .currency-chip.garden .currency-val { color: #5fb8d3; }
+#status-card-wrapper[data-theme="minimal"] .currency-chip.shadow .currency-val { color: #f1c40f; }
+#status-card-wrapper[data-theme="minimal"] .log-latest-card {
+    background: rgba(95, 184, 211, 0.14);
+    border-color: rgba(95, 184, 211, 0.4);
+    border-radius: 6px;
+    color: #e8f6fa;
+}
+#status-card-wrapper[data-theme="minimal"] .log-latest-badge,
+#status-card-wrapper[data-theme="minimal"] .log-toggle-btn.on {
+    background: #5fb8d3;
+    border-color: #5fb8d3;
+    color: #11111b;
+}
+#status-card-wrapper[data-theme="minimal"] .log-toggle-btn {
+    background: rgba(30, 30, 48, 0.9);
+    border-color: rgba(169, 149, 232, 0.35);
+    color: #d6d6ea;
+}
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-popover {
+    background: #1b1b2e;
+    border-color: rgba(95, 184, 211, 0.5);
+    border-radius: 6px;
+    color: #e2e2ee;
+}
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-head { border-bottom-color: rgba(169, 149, 232, 0.24); }
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-name { color: #5fb8d3; }
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-qty { background: rgba(95, 184, 211, 0.2); color: #d8f2fa; }
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-desc { color: #b8b8d6; }
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-arrow { background: #1b1b2e; border-color: rgba(95, 184, 211, 0.5); }
+#status-card-wrapper[data-theme="minimal"] .stage-node { background: #141423; border-color: rgba(169, 149, 232, 0.4); }
+#status-card-wrapper[data-theme="minimal"] .stage-node.current { border-color: #5fb8d3; box-shadow: 0 0 0 4px rgba(95, 184, 211, 0.16); }
+#status-card-wrapper[data-theme="minimal"] .stage-node.current::after,
+#status-card-wrapper[data-theme="minimal"] .stage-node.done,
+#status-card-wrapper[data-theme="minimal"] .stage-line.done { background: #5fb8d3; border-color: #5fb8d3; }
+#status-card-wrapper[data-theme="minimal"] .stage-node.done::after { color: #11111b; }
+#status-card-wrapper[data-theme="minimal"] .petal {
+    background: linear-gradient(135deg, rgba(169, 149, 232, 0.55), rgba(95, 184, 211, 0.45));
+    border-color: rgba(255, 255, 255, 0.18);
+}
     </style>
     <script type="module">
 /* === 核心数据层：统一读写当前楼层 stat_data 与日志变量 === */
@@ -2602,6 +3108,7 @@ const mvuInit = async () => {
                     toggleLayout: document.getElementById('toggle-layout-btn'),
                     reset: document.getElementById('reset-settings-btn'),
                 },
+                themeButtons: document.querySelectorAll('[data-theme-pick]'),
             },
             deleteConfirm: {
                 panel: document.getElementById('delete-confirm-panel'),
@@ -2660,6 +3167,7 @@ const mvuInit = async () => {
 
         settings: {
             defaults: {
+                theme: 'sprout',
                 perfMode: true,
                 width: 488,
                 spacing: 1.5,
@@ -2693,6 +3201,16 @@ const mvuInit = async () => {
                 if (sliders.cravingRingSize) { sliders.cravingRingSize.value = s.cravingRingSize; values.cravingRingSize.textContent = s.cravingRingSize + 'px'; }
                 if (sliders.peoplePanelWidth) { sliders.peoplePanelWidth.value = s.peoplePanelWidth; values.peoplePanelWidth.textContent = s.peoplePanelWidth + 'px'; }
                 if (fontSelector) fontSelector.value = s.font;
+                const themeBtns = App.elements.settings.themeButtons || [];
+                themeBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-theme-pick') === (s.theme || 'sprout'));
+                });
+            },
+            setTheme(themeId) {
+                App.state.settings.theme = themeId || 'sprout';
+                localStorage.setItem('gardenStatusSettings', JSON.stringify(App.state.settings));
+                this.syncControls();
+                this.apply();
             },
             save() {
                 const { perfToggle, sliders, fontSelector } = App.elements.settings;
@@ -2725,6 +3243,9 @@ const mvuInit = async () => {
                 root.setProperty('--people-panel-max-width', s.peoplePanelWidth + 'px');
                 App.elements.statusCard.classList.toggle('perf-mode', Boolean(s.perfMode));
                 App.elements.statusCard.classList.toggle('compact-layout', s.layout === 'compact');
+                const themeId = s.theme || 'sprout';
+                App.elements.statusCard.setAttribute('data-theme', themeId);
+                App.elements.body.setAttribute('data-theme', themeId);
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -3356,6 +3877,9 @@ const mvuInit = async () => {
             settings.fontSelector.addEventListener('change', () => App.settings.save());
             settings.buttons.toggleLayout.addEventListener('click', () => App.settings.toggleLayout());
             settings.buttons.reset.addEventListener('click', () => App.settings.reset());
+            (settings.themeButtons || []).forEach(btn => {
+                btn.addEventListener('click', () => App.settings.setTheme(btn.getAttribute('data-theme-pick')));
+            });
 
             containers.taskPanel.addEventListener('change', e => {
                 if (e.target.name === 'tracked-task') {
@@ -3510,6 +4034,15 @@ $(errorCatched(mvuInit));
                 <!-- 设置标签页 -->
                 <div id="tab-panel-settings" class="tab-panel">
                     <div class="settings-tab-wrap">
+                        <div class="setting-item" style="border-bottom: 1px dashed var(--color-border); padding-bottom: 0.9rem; margin-bottom: 1rem;">
+                            <label style="display:block;font-weight:700;margin-bottom:4px;">🎨 界面主题</label>
+                            <div class="theme-picker-grid">
+                                <button type="button" class="theme-opt-btn active" data-theme-pick="sprout"><span class="theme-swatch sw-sprout"></span><span>嫩芽（默认）</span></button>
+                                <button type="button" class="theme-opt-btn" data-theme-pick="diary"><span class="theme-swatch sw-diary"></span><span>少女手账</span></button>
+                                <button type="button" class="theme-opt-btn" data-theme-pick="dream"><span class="theme-swatch sw-dream"></span><span>梦幻</span></button>
+                                <button type="button" class="theme-opt-btn" data-theme-pick="minimal"><span class="theme-swatch sw-minimal"></span><span>简约</span></button>
+                            </div>
+                        </div>
                         <div class="setting-item" style="border-bottom: 1px solid #eee; padding-bottom: 0.8rem; margin-bottom: 1rem;">
                             <label for="perf-toggle" style="display:flex; justify-content:space-between; align-items:center;">
                                 <span>⚡ 性能优化 (关闭特效)</span>
