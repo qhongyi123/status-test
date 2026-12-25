@@ -58,11 +58,19 @@ const SpecialContractS101 = {
         });
     },
 
+    _signing: false,
+
     async sign(route) {
         if (route !== 'leave' && route !== 'stay') return;
+        if (this._signing) return;
+        this._signing = true;
         try {
+            let skipped = false;
             await DataStore.mutateStatData(sd => {
-                if (sd.特殊界面 && sd.特殊界面.状态 === '已签署') return;
+                if (sd.特殊界面 && sd.特殊界面.状态 === '已签署') {
+                    skipped = true;
+                    return false;
+                }
                 sd.经济 = sd.经济 || { 花园币: 3000, 工作积分: 0, 影子金币: 0 };
                 sd.主角 = sd.主角 || {};
                 sd.主角.物品栏 = sd.主角.物品栏 || {};
@@ -109,10 +117,14 @@ const SpecialContractS101 = {
                     DataStore.appendLog(sd, '[状态栏] 向桐生真琴签署《花园失职处置协议》，选择【留在花园】，花园币 +30,000，获得见习花之证与滋养院欲望体适配凭证。');
                 }
             });
-            DataStore.toast('success', route === 'leave' ? '已签署【离开花园】，花园币 +500,000' : '已签署【留在花园】，花园币 +30,000');
+            if (!skipped) {
+                DataStore.toast('success', route === 'leave' ? '已签署【离开花园】，花园币 +500,000' : '已签署【留在花园】，花园币 +30,000');
+            }
         } catch (err) {
             console.error('[SignContract]', err);
             DataStore.toast('error', '协议签署失败');
+        } finally {
+            this._signing = false;
         }
     }
 };

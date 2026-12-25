@@ -870,6 +870,9 @@ const mvuInit = async () => {
 
         async init() {
             try {
+                DataStore.onMutated = (sd) => {
+                    this.refreshData({ stat_data: sd });
+                };
                 eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, data => {
                     this.refreshData(data);
                 });

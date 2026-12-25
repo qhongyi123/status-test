@@ -1,7 +1,20 @@
 /* === 核心数据层：统一读写当前楼层 stat_data 与日志变量 === */
 const DataStore = {
-    getMessageId() {
-        return typeof getCurrentMessageId === 'function' ? getCurrentMessageId() : 'latest';
+    onMutated: null,
+
+    getMessageTarget() {
+        const msgId = typeof getCurrentMessageId === 'function' ? getCurrentMessageId() : 'latest';
+        if (typeof Mvu !== 'undefined' && typeof Mvu.getMvuData === 'function') {
+            try {
+                const cur = Mvu.getMvuData({ type: 'message', message_id: msgId });
+                if (this.unwrapStatData(cur)) return { type: 'message', message_id: msgId };
+            } catch {}
+            try {
+                const lat = Mvu.getMvuData({ type: 'message', message_id: 'latest' });
+                if (this.unwrapStatData(lat)) return { type: 'message', message_id: 'latest' };
+            } catch {}
+        }
+        return { type: 'message', message_id: msgId };
     },
 
     unwrapStatData(value) {
@@ -21,7 +34,8 @@ const DataStore = {
             sources.push(() => Mvu.getMvuData({ type: 'message', message_id: 'latest' }));
         }
         if (typeof getVariables === 'function') {
-            sources.push(() => getVariables({ type: 'message', message_id: this.getMessageId() }));
+            sources.push(() => getVariables({ type: 'message', message_id: typeof getCurrentMessageId === 'function' ? getCurrentMessageId() : 'latest' }));
+            sources.push(() => getVariables({ type: 'message', message_id: 'latest' }));
         }
         if (typeof getAllVariables === 'function') {
             sources.push(() => getAllVariables());
@@ -38,14 +52,60 @@ const DataStore = {
     },
 
     async mutateStatData(mutator) {
-        const msgId = this.getMessageId();
-        const mvuObj = (typeof Mvu !== 'undefined' && typeof Mvu.getMvuData === 'function')
-            ? (Mvu.getMvuData({ type: 'message', message_id: msgId }) || {})
-            : {};
-        const sd = mvuObj.stat_data ? JSON.parse(JSON.stringify(mvuObj.stat_data)) : {};
-        mutator(sd);
+        const target = this.getMessageTarget();
+        let mvuObj = null;
+        if (typeof Mvu !== 'undefined' && typeof Mvu.getMvuData === 'function') {
+            try { mvuObj = Mvu.getMvuData(target); } catch {}
+        }
+        if (!mvuObj && typeof getVariables === 'function') {
+            try { mvuObj = getVariables(target); } catch {}
+        }
+        if (!mvuObj || typeof mvuObj !== 'object') mvuObj = {};
+
+        const baseSd = this.unwrapStatData(mvuObj) || {};
+        const sd = JSON.parse(JSON.stringify(baseSd));
+        const shouldContinue = mutator(sd);
+        if (shouldContinue === false) return sd;
+
+        mvuObj.stat_data = sd;
+        let written = false;
+
         if (typeof Mvu !== 'undefined' && typeof Mvu.replaceMvuData === 'function') {
-            await Mvu.replaceMvuData({ ...mvuObj, stat_data: sd }, { type: 'message', message_id: msgId });
+            try {
+                await Mvu.replaceMvuData(mvuObj, target);
+                written = true;
+            } catch (e) {
+                console.warn('[DataStore] Mvu.replaceMvuData failed:', e);
+            }
+        }
+
+        // 双重保险：同时用 insertOrAssignVariables / replaceVariables 确保真实楼层落盘
+        const helperReplace = typeof replaceVariables === 'function'
+            ? replaceVariables
+            : (typeof TavernHelper !== 'undefined' && typeof TavernHelper.replaceVariables === 'function' ? TavernHelper.replaceVariables.bind(TavernHelper) : null);
+        const helperInsert = typeof insertOrAssignVariables === 'function'
+            ? insertOrAssignVariables
+            : (typeof TavernHelper !== 'undefined' && typeof TavernHelper.insertOrAssignVariables === 'function' ? TavernHelper.insertOrAssignVariables.bind(TavernHelper) : null);
+
+        if (!written && helperReplace) {
+            try {
+                await helperReplace(mvuObj, target);
+                written = true;
+            } catch (e) {
+                console.warn('[DataStore] replaceVariables failed:', e);
+            }
+        }
+        if (helperInsert) {
+            try {
+                await helperInsert({ stat_data: sd }, target);
+            } catch (e) {
+                console.warn('[DataStore] insertOrAssignVariables sync note:', e);
+            }
+        }
+
+        // 真实酒馆中 replaceMvuData 不会自动触发 VARIABLE_UPDATE_ENDED，必须主动刷新 UI
+        if (typeof this.onMutated === 'function') {
+            this.onMutated(sd);
         }
         return sd;
     },
