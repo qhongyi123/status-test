@@ -1,0 +1,370 @@
+/* === 顶部纸质索引贴书签（突出卡片上沿，默认纯白 + 右上角红点待处理） === */
+#status-card-wrapper {
+    position: relative;
+    overflow: visible !important;
+    margin-top: 34px !important;
+}
+.bookmark-tabs {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 4px 2px 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    z-index: 6;
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: none;
+    pointer-events: auto;
+}
+.bookmark-tabs::-webkit-scrollbar {
+    display: none;
+}
+.bookmark-tab {
+    pointer-events: auto;
+    position: relative;
+    flex: 0 0 auto;
+    border: 1px solid rgba(46, 204, 113, 0.32);
+    border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+    background: #ffffff;
+    color: #55665c;
+    font: inherit;
+    font-size: 0.74em;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    height: 26px;
+    padding: 0 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    box-shadow: 0 -2px 5px rgba(34, 62, 46, 0.06), inset 0 -4px 6px -6px rgba(34, 62, 46, 0.14);
+    transform: translateY(2px);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, height 0.15s ease;
+}
+.bookmark-tab:hover {
+    color: #1f6b41;
+    transform: translateY(0);
+    box-shadow: 0 -3px 8px rgba(34, 62, 46, 0.1);
+}
+.bookmark-tab.active {
+    color: #1b5e38;
+    font-weight: 700;
+    height: 30px;
+    border-color: rgba(46, 204, 113, 0.55);
+    background: #ffffff;
+    transform: translateY(1px);
+    z-index: 2;
+    box-shadow: 0 -3px 9px rgba(34, 62, 46, 0.09);
+}
+.bookmark-tab.active::before {
+    /* 轻微遮盖底部接缝，呈现纸张连体效果 */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 4px;
+    background: #ffffff;
+}
+.bookmark-tab .tab-count {
+    font-size: 0.72em;
+    padding: 0 5px;
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 999px;
+    background: #eef6f1;
+    color: #246b42;
+    font-weight: 700;
+}
+.bookmark-tab.active .tab-count {
+    background: #2ecc71;
+    color: #fff;
+}
+.tab-red-dot {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e53935;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(229, 57, 53, 0.5);
+    pointer-events: none;
+}
+.bookmark-tabs-spacer {
+    flex: 1 0 8px;
+}
+.tab-panel {
+    display: none;
+}
+.tab-panel.active {
+    display: block;
+}
+
+/* === 引欲标签页 === */
+.doc-tab-wrap {
+    padding: 2px 0;
+}
+.doc-unawakened-card {
+    text-align: center;
+    padding: 32px 18px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px dashed rgba(46, 204, 113, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.doc-unawakened-icon {
+    font-size: 30px;
+}
+.doc-unawakened-title {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #246b42;
+}
+.doc-unawakened-desc {
+    font-size: 0.84em;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    max-width: 320px;
+}
+.doc-unawakened-meta {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--color-text-light);
+}
+.doc-unawakened-meta span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f2faf5;
+    border: 1px solid rgba(46, 204, 113, 0.22);
+}
+.doc-unawakened-meta strong {
+    color: var(--color-text-dark);
+}
+
+/* === 设置标签页 === */
+.settings-tab-wrap {
+    padding: 4px 2px;
+}
+.settings-tab-wrap .setting-item {
+    margin-bottom: 12px;
+}
+
+/* === 人物标签页样式 === */
+.people-tab-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.people-tab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88em;
+    color: var(--color-text-light);
+    padding: 0 2px;
+}
+.people-tab-title {
+    font-weight: 700;
+    color: #1f5f3b;
+    font-size: 0.96em;
+}
+.people-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.person-card {
+    background: #fff;
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(34, 62, 46, 0.04);
+}
+.person-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.person-name {
+    font-weight: 700;
+    font-size: 0.98em;
+    color: var(--color-text-dark);
+}
+.person-rel {
+    font-size: 0.76em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef6f1;
+    color: #246b42;
+    font-weight: 600;
+}
+.person-fav {
+    margin-left: auto;
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff4e5;
+    color: #b76e00;
+}
+.person-fav.neg {
+    background: #fdecec;
+    color: #b83b3b;
+}
+.person-fav.high {
+    background: #fdecf3;
+    color: #b83b6e;
+}
+.person-row {
+    font-size: 0.83em;
+    color: var(--color-text-light);
+    line-height: 1.5;
+}
+.person-row strong {
+    color: var(--color-text-dark);
+    font-weight: 600;
+}
+.people-empty {
+    text-align: center;
+    padding: 28px 14px;
+    color: var(--color-text-light);
+    font-size: 0.88em;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px dashed rgba(46, 204, 113, 0.35);
+    border-radius: 10px;
+}
+
+/* === 任务线索与特殊开局协议卡片 === */
+.task-clue-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(243, 156, 18, 0.08);
+    border-left: 3px solid #f39c12;
+    font-size: 0.85em;
+    color: var(--color-text-dark);
+    line-height: 1.5;
+}
+.task-clue-label {
+    font-weight: 600;
+    color: #b7791f;
+    margin-right: 4px;
+}
+.special-contract-card {
+    background: linear-gradient(145deg, #fffdf8, #f4fbf6);
+    border: 1.5px solid rgba(46, 204, 113, 0.55);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 14px rgba(46, 125, 79, 0.08);
+}
+.contract-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.contract-title {
+    font-weight: 700;
+    font-size: 0.96em;
+    color: #1f5f3b;
+}
+.contract-badge {
+    font-size: 0.72em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(243, 156, 18, 0.16);
+    color: #9c6500;
+    font-weight: 600;
+}
+.contract-badge.signed {
+    background: rgba(46, 204, 113, 0.18);
+    color: #1f6b41;
+}
+.contract-desc {
+    font-size: 0.82em;
+    color: var(--color-text-light);
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+.contract-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+@media (max-width: 420px) {
+    .contract-options { grid-template-columns: 1fr; }
+}
+.contract-opt {
+    border: 1px solid rgba(46, 204, 113, 0.35);
+    border-radius: 10px;
+    background: #fff;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.contract-opt-title {
+    font-weight: 700;
+    font-size: 0.88em;
+    color: var(--color-text-dark);
+}
+.contract-opt-money {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: #c27803;
+}
+.contract-opt-list {
+    font-size: 0.76em;
+    color: var(--color-text-light);
+    line-height: 1.45;
+    flex: 1;
+}
+.contract-btn {
+    margin-top: 4px;
+    border: 0;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 600;
+    cursor: pointer;
+    background: #2ecc71;
+    color: #fff;
+    transition: background 0.15s;
+}
+.contract-btn:hover { background: #27ae60; }
+.contract-btn.alt { background: #3b82f6; }
+.contract-btn.alt:hover { background: #2563eb; }
+.contract-signed-box {
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px dashed rgba(46, 204, 113, 0.55);
+    font-size: 0.82em;
+    color: #1f5f3b;
+    line-height: 1.55;
+}
