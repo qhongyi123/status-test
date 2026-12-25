@@ -1,4 +1,7 @@
-/* === 内置四套主题：嫩芽（默认） / 少女手账 / 梦幻 / 简约 === */
+/* ==========================================================================
+   内置四套完全形态主题：嫩芽（默认） / 少女手账 / 梦幻 / 简约
+   每套主题包含独立布局、字体、背景纹理、动效、头像形态、圆角系统与全页面适配
+   ========================================================================== */
 
 /* 设置页主题选择器 */
 .theme-picker-grid {
@@ -29,7 +32,7 @@
 }
 .theme-opt-btn.active {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.2);
+    box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.22);
 }
 .theme-swatch {
     width: 18px;
@@ -43,10 +46,12 @@
 .theme-swatch.sw-dream { background: linear-gradient(135deg, #1a0f2b 25%, #a77df5 65%, #00e5ff 100%); }
 .theme-swatch.sw-minimal { background: linear-gradient(135deg, #141423 30%, #a995e8 70%, #5fb8d3 100%); }
 
-/* ============================================================
+/* ==========================================================================
    主题 2：少女手账 (diary)
-   ============================================================ */
+   还原：粉白斜棋盘格底 + 双层虚线手账本框 + 歪角白边圆头像 + 快乐圆体/手写体
+   ========================================================================== */
 body[data-theme="diary"] {
+    --font-main: 'ZCOOL KuaiLe', cursive, sans-serif;
     --bg-body: #fff0f5;
     --bg-card: rgba(255, 255, 255, 0.96);
     --bg-content: #fff9fb;
@@ -59,64 +64,131 @@ body[data-theme="diary"] {
     --color-text-dark: #6d5d6e;
     --color-text-light: #a08c90;
     --color-border: #ffdde5;
-    --color-reward: #f39c12;
+    --color-reward: #ffb347;
+    font-family: 'ZCOOL KuaiLe', cursive, sans-serif !important;
     background-color: #fff0f5;
+    background-image:
+        linear-gradient(45deg, #fff9fb 25%, transparent 25%),
+        linear-gradient(-45deg, #fff9fb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #fff9fb 75%),
+        linear-gradient(-45deg, transparent 75%, #fff9fb 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
     color: #6d5d6e;
 }
 #status-card-wrapper[data-theme="diary"] {
-    background: #fff9fb !important;
+    font-family: 'ZCOOL KuaiLe', cursive, sans-serif !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     border: 1.5px solid #ffd4df !important;
-    border-radius: 24px !important;
-    box-shadow: 0 10px 28px rgba(255, 160, 185, 0.22) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 8px 26px rgba(255, 175, 195, 0.35) !important;
+    padding: 6px !important;
 }
 #status-card-wrapper[data-theme="diary"] .card-content {
     background: #fff9fb !important;
-    border: 2.5px dashed #ffdde5;
-    border-radius: 20px;
+    border: 3px dashed #ffdde5 !important;
+    border-radius: 21px !important;
+    padding: 1.35rem !important;
+}
+#status-card-wrapper[data-theme="diary"].perf-mode {
+    padding: 0 !important;
+    box-shadow: 0 4px 12px rgba(255, 160, 185, 0.16) !important;
 }
 #status-card-wrapper[data-theme="diary"].perf-mode .card-content {
     background: #ffffff !important;
-    border-style: solid;
-    border-width: 1px;
+    border: 1px solid #ffdde5 !important;
 }
+
+/* 少女手账：圆润粉色手账贴书签 */
 #status-card-wrapper[data-theme="diary"] .bookmark-tab {
-    background: #fff9fb;
-    border-color: #ffc6d5;
-    color: #8f727d;
+    background: #fff4f7;
+    border: 1.5px solid #ffc6d5;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    color: #9e7a86;
+    font-family: 'ZCOOL KuaiLe', cursive, sans-serif;
 }
-#status-card-wrapper[data-theme="diary"] .bookmark-tab:hover,
+#status-card-wrapper[data-theme="diary"] .bookmark-tab:hover {
+    color: #ff6b90;
+    background: #fff9fb;
+}
 #status-card-wrapper[data-theme="diary"] .bookmark-tab.active {
     background: #fff9fb;
-    color: #d95679;
+    color: #ff5c85;
     border-color: #ff85a2;
 }
 #status-card-wrapper[data-theme="diary"] .bookmark-tab.active::before {
     background: #fff9fb;
 }
 #status-card-wrapper[data-theme="diary"] .bookmark-tab .tab-count {
-    background: #ffeef2;
-    color: #d95679;
+    background: #ffe3eb;
+    color: #d94f74;
 }
 #status-card-wrapper[data-theme="diary"] .bookmark-tab.active .tab-count {
     background: #ff85a2;
     color: #fff;
 }
+
+/* 少女手账：歪角头像 + 手写心理气泡 + 圆润Q弹块 */
 #status-card-wrapper[data-theme="diary"] .avatar {
-    border: 3px solid #ffffff;
+    border: 4px solid #ffffff !important;
     outline: 2px solid #ff85a2;
-    transform: rotate(-3deg);
+    border-radius: 50% !important;
+    box-shadow: 0 4px 14px rgba(255, 150, 178, 0.4) !important;
+    transform: rotate(-4deg);
+}
+#status-card-wrapper[data-theme="diary"]:not(.perf-mode) .avatar:hover {
+    transform: scale(1.08) rotate(4deg) !important;
 }
 #status-card-wrapper[data-theme="diary"] .identity .name {
-    color: #ff6b90;
+    font-family: 'Mochiy Pop One', 'ZCOOL KuaiLe', sans-serif !important;
+    color: #ff7096;
+    text-shadow: 2px 2px 0px #ffffff;
 }
+#status-card-wrapper[data-theme="diary"] .identity .title,
 #status-card-wrapper[data-theme="diary"] .person-tag {
     background: #ffeef2;
     color: #7d5b68;
-    border-color: #ffd6e0;
+    border: 1px dashed #ffc9d7;
+    border-radius: 14px;
+}
+#status-card-wrapper[data-theme="diary"] .psyche-bubble {
+    font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive !important;
+    font-size: 1.08em;
+    background: #ffffff;
+    border: 2px dashed #ffd1dd;
+    border-left: 4px solid #ff85a2;
+    border-radius: 16px;
+    color: #6d5d6e;
+}
+#status-card-wrapper[data-theme="diary"] .section-title {
+    color: #d95679;
+}
+#status-card-wrapper[data-theme="diary"] .progress-ring__bar {
+    stroke: #ff85a2;
+}
+#status-card-wrapper[data-theme="diary"] #craving-ring .progress-ring__bar {
+    stroke: #ffac81;
+}
+#status-card-wrapper[data-theme="diary"] .progress-ring__text .grade {
+    font-family: 'Mochiy Pop One', sans-serif;
+    color: #ff7096;
+}
+#status-card-wrapper[data-theme="diary"] .task-container {
+    border: 2px dashed #ffd1dd;
+    border-radius: 16px;
+    background: #fff7f9;
 }
 #status-card-wrapper[data-theme="diary"] .task-header {
-    background: #ff85a2;
+    background: linear-gradient(90deg, #ff85a2, #ffa6be);
     color: #ffffff;
+}
+#status-card-wrapper[data-theme="diary"] .inventory-item,
+#status-card-wrapper[data-theme="diary"] .person-card,
+#status-card-wrapper[data-theme="diary"] .special-contract-card {
+    border-radius: 16px;
+    border: 1.5px dashed #ffd1dd;
+    background: #ffffff;
 }
 #status-card-wrapper[data-theme="diary"] .stage-node.current,
 #status-card-wrapper[data-theme="diary"] .stage-node.done,
@@ -131,25 +203,29 @@ body[data-theme="diary"] {
 #status-card-wrapper[data-theme="diary"] .currency-chip.garden {
     background: #fff3f6;
     border-color: #ffd0dc;
+    border-radius: 14px;
 }
 #status-card-wrapper[data-theme="diary"] .currency-chip.garden .currency-val,
 #status-card-wrapper[data-theme="diary"] .people-tab-title,
 #status-card-wrapper[data-theme="diary"] .log-tab-title,
 #status-card-wrapper[data-theme="diary"] .contract-title,
 #status-card-wrapper[data-theme="diary"] .inventory-attr-name {
-    color: #c84b6e;
+    color: #d95679;
 }
 #status-card-wrapper[data-theme="diary"] .log-latest-card {
     background: #fff0f4;
-    border-color: #ffc5d5;
+    border: 1.5px dashed #ffb5c8;
+    border-radius: 14px;
 }
 #status-card-wrapper[data-theme="diary"] .log-latest-badge,
-#status-card-wrapper[data-theme="diary"] .log-toggle-btn.on {
+#status-card-wrapper[data-theme="diary"] .log-toggle-btn.on,
+#status-card-wrapper[data-theme="diary"] .contract-btn {
     background: #ff85a2;
     border-color: #ff85a2;
 }
 #status-card-wrapper[data-theme="diary"] .inventory-attr-popover {
-    border-color: #ffb0c4;
+    border: 1.5px solid #ffb0c4;
+    border-radius: 14px;
 }
 #status-card-wrapper[data-theme="diary"] .inventory-attr-arrow {
     border-color: #ffb0c4;
@@ -159,78 +235,140 @@ body[data-theme="diary"] {
     color: #c84b6e;
 }
 #status-card-wrapper[data-theme="diary"] .petal {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 178, 198, 0.65));
-    border-color: rgba(255, 133, 162, 0.35);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 165, 192, 0.72));
+    border-color: rgba(255, 133, 162, 0.42);
 }
 
-/* ============================================================
-   主题 3：梦幻 (dream · 深空魔法紫 × 霓虹星蓝)
-   ============================================================ */
+/* ==========================================================================
+   主题 3：梦幻 (dream · Starfall Magical UI)
+   还原：深空星夜滚动背景 + 霓虹魔法紫/星蓝水晶发光 + 俏皮倾角心理气泡 + 魔法虚线框
+   ========================================================================== */
+@keyframes dreamStarScroll {
+    0% { background-position: 0 0, 20px 40px; }
+    100% { background-position: -180px 180px, -160px 220px; }
+}
 body[data-theme="dream"] {
+    --font-main: 'Mochiy Pop One', 'Noto Sans SC', sans-serif;
     --bg-body: #1a0f2b;
-    --bg-card: rgba(34, 21, 58, 0.95);
-    --bg-content: #22153a;
+    --bg-card: rgba(34, 21, 58, 0.92);
+    --bg-content: rgba(26, 15, 43, 0.88);
     --bg-ring: rgba(255, 255, 255, 0.1);
-    --bg-task: rgba(46, 30, 78, 0.78);
-    --bg-quote: rgba(46, 30, 78, 0.75);
-    --bg-task-hover: rgba(65, 42, 106, 0.88);
+    --bg-task: rgba(46, 30, 78, 0.82);
+    --bg-quote: rgba(40, 26, 68, 0.88);
+    --bg-task-hover: rgba(65, 42, 106, 0.92);
     --color-primary: #a77df5;
-    --color-accent-glow: rgba(167, 125, 245, 0.65);
+    --color-accent-glow: rgba(167, 125, 245, 0.85);
     --color-text-dark: #f0e8ff;
     --color-text-light: #bfb4d9;
-    --color-border: rgba(167, 125, 245, 0.42);
+    --color-border: rgba(167, 125, 245, 0.48);
     --color-reward: #ffd166;
     background-color: #1a0f2b;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(2px 2px at 90px 80px, rgba(0, 229, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 140px 150px, rgba(255, 123, 156, 0.55), transparent);
+    background-size: 180px 180px;
+    animation: dreamStarScroll 36s linear infinite;
     color: #f0e8ff;
 }
 #status-card-wrapper[data-theme="dream"] {
-    background: linear-gradient(160deg, #251742, #1a0f2e) !important;
-    border: 1.5px solid rgba(167, 125, 245, 0.5) !important;
-    box-shadow: 0 12px 34px rgba(105, 65, 200, 0.36) !important;
+    background: linear-gradient(155deg, rgba(40, 24, 72, 0.95), rgba(22, 12, 40, 0.97)) !important;
+    border: 2px solid rgba(167, 125, 245, 0.65) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 0 26px rgba(167, 125, 245, 0.42), inset 0 0 16px rgba(0, 229, 255, 0.12) !important;
 }
 #status-card-wrapper[data-theme="dream"] .card-content {
     background: transparent !important;
     color: #f0e8ff;
 }
 #status-card-wrapper[data-theme="dream"] .bookmark-tab {
-    background: #271944;
-    border-color: rgba(167, 125, 245, 0.42);
-    color: #bfb4d9;
-    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+    background: rgba(38, 22, 68, 0.95);
+    border: 1.5px solid rgba(167, 125, 245, 0.52);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    color: #c5b6e8;
+    box-shadow: 0 -2px 10px rgba(167, 125, 245, 0.25);
 }
 #status-card-wrapper[data-theme="dream"] .bookmark-tab:hover {
     color: #00e5ff;
+    border-color: #00e5ff;
 }
 #status-card-wrapper[data-theme="dream"] .bookmark-tab.active {
-    background: #251742;
+    background: #281848;
     color: #00e5ff;
-    border-color: rgba(167, 125, 245, 0.75);
+    border-color: #00e5ff;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.55);
 }
 #status-card-wrapper[data-theme="dream"] .bookmark-tab.active::before {
-    background: #251742;
+    background: #281848;
 }
 #status-card-wrapper[data-theme="dream"] .bookmark-tab .tab-count {
-    background: rgba(167, 125, 245, 0.25);
-    color: #e6d8ff;
+    background: rgba(167, 125, 245, 0.3);
+    color: #f0e8ff;
 }
 #status-card-wrapper[data-theme="dream"] .bookmark-tab.active .tab-count {
-    background: #a77df5;
+    background: #00e5ff;
     color: #1a0f2b;
 }
+
+/* 梦幻：魔法头像圈 + 霓虹水晶环 + 俏皮倾斜手写心理气泡 */
+#status-card-wrapper[data-theme="dream"] .avatar {
+    border: 3px solid #a77df5 !important;
+    box-shadow: 0 0 18px rgba(167, 125, 245, 0.78), inset 0 0 10px rgba(0, 229, 255, 0.45) !important;
+    transform: rotate(-4deg);
+}
+#status-card-wrapper[data-theme="dream"]:not(.perf-mode) .avatar:hover {
+    transform: scale(1.08) rotate(8deg) !important;
+    box-shadow: 0 0 24px #00e5ff !important;
+}
 #status-card-wrapper[data-theme="dream"] .identity .name {
+    font-family: 'Permanent Marker', 'Mochiy Pop One', sans-serif !important;
     color: #00e5ff;
-    text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+    text-shadow: 2px 2px 0 #000, 0 0 14px rgba(0, 229, 255, 0.65);
 }
 #status-card-wrapper[data-theme="dream"] .identity .title,
 #status-card-wrapper[data-theme="dream"] .person-tag {
-    background: rgba(167, 125, 245, 0.18);
+    background: rgba(40, 26, 68, 0.88);
     color: #e6dcff;
-    border: 1px solid rgba(167, 125, 245, 0.35);
+    border: 1px dashed rgba(167, 125, 245, 0.55);
+    border-radius: 12px;
+}
+#status-card-wrapper[data-theme="dream"] .body-state-tag {
+    background: rgba(0, 229, 255, 0.16);
+    color: #00e5ff;
+    border: 1px solid #00e5ff;
+}
+#status-card-wrapper[data-theme="dream"] .progress-ring__svg {
+    filter: drop-shadow(0 0 8px rgba(167, 125, 245, 0.75));
+}
+#status-card-wrapper[data-theme="dream"] .progress-ring__bar {
+    stroke: #a77df5 !important;
+}
+#status-card-wrapper[data-theme="dream"] #craving-ring .progress-ring__bar {
+    stroke: #ff7b9c !important;
+    filter: drop-shadow(0 0 6px #ff7b9c) !important;
+}
+#status-card-wrapper[data-theme="dream"] .progress-ring__text .grade {
+    font-family: 'Permanent Marker', sans-serif;
+    color: #a77df5;
+    text-shadow: 0 0 8px #a77df5;
+}
+#status-card-wrapper[data-theme="dream"] .progress-ring__label {
+    background: rgba(40, 26, 68, 0.88);
+    border: 1px dashed rgba(167, 125, 245, 0.45);
+    padding: 2px 10px;
+    border-radius: 10px;
+    color: #d6c8f5;
 }
 #status-card-wrapper[data-theme="dream"] .psyche-bubble {
-    background: rgba(45, 28, 78, 0.85);
-    border-left-color: #00e5ff;
+    font-family: 'Ma Shan Zheng', cursive !important;
+    font-size: 1.12em;
+    background: rgba(40, 26, 68, 0.88);
+    border: 2px solid #00e5ff;
+    border-radius: 20px 20px 0 20px;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
     color: #f0e8ff;
+    transform: rotate(-1deg);
 }
 #status-card-wrapper[data-theme="dream"] .section-title,
 #status-card-wrapper[data-theme="dream"] .people-tab-title,
@@ -241,6 +379,7 @@ body[data-theme="dream"] {
 #status-card-wrapper[data-theme="dream"] .combat-side-head,
 #status-card-wrapper[data-theme="dream"] .contract-title {
     color: #00e5ff;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.32);
 }
 #status-card-wrapper[data-theme="dream"] .inventory-item,
 #status-card-wrapper[data-theme="dream"] .person-card,
@@ -253,7 +392,8 @@ body[data-theme="dream"] {
 #status-card-wrapper[data-theme="dream"] .doc-unawakened-card,
 #status-card-wrapper[data-theme="dream"] .theme-opt-btn {
     background: rgba(42, 26, 74, 0.88);
-    border-color: rgba(167, 125, 245, 0.38);
+    border: 1.5px solid rgba(167, 125, 245, 0.48);
+    box-shadow: 0 0 12px rgba(167, 125, 245, 0.16);
     color: #f0e8ff;
 }
 #status-card-wrapper[data-theme="dream"] .inventory-name,
@@ -265,106 +405,168 @@ body[data-theme="dream"] {
     color: #f4eeff;
 }
 #status-card-wrapper[data-theme="dream"] .task-container {
-    background: rgba(38, 24, 66, 0.88);
-    border-color: rgba(167, 125, 245, 0.35);
+    background: rgba(38, 24, 66, 0.9);
+    border: 1.5px solid rgba(167, 125, 245, 0.48);
+    box-shadow: 0 0 14px rgba(167, 125, 245, 0.2);
 }
 #status-card-wrapper[data-theme="dream"] .task-header {
-    background: rgba(167, 125, 245, 0.28);
+    background: linear-gradient(90deg, rgba(167, 125, 245, 0.4), rgba(0, 229, 255, 0.22));
     color: #00e5ff;
 }
 #status-card-wrapper[data-theme="dream"] #task-details-content,
 #status-card-wrapper[data-theme="dream"] .combat-unit,
 #status-card-wrapper[data-theme="dream"] .craving-step,
 #status-card-wrapper[data-theme="dream"] .craving-effect-box {
-    background: rgba(28, 17, 48, 0.88);
-    border-color: rgba(167, 125, 245, 0.28);
+    background: rgba(24, 14, 44, 0.9);
+    border-color: rgba(167, 125, 245, 0.34);
     color: #e6dcff;
 }
 #status-card-wrapper[data-theme="dream"] .task-clue-box {
-    background: rgba(255, 209, 102, 0.12);
+    background: rgba(255, 209, 102, 0.14);
     border-left-color: #ffd166;
     color: #fff2cc;
 }
 #status-card-wrapper[data-theme="dream"] .task-clue-label { color: #ffd166; }
 #status-card-wrapper[data-theme="dream"] .currency-chip {
-    background: rgba(45, 28, 78, 0.88);
-    border-color: rgba(167, 125, 245, 0.38);
+    background: rgba(45, 28, 78, 0.9);
+    border: 1px dashed rgba(167, 125, 245, 0.5);
 }
 #status-card-wrapper[data-theme="dream"] .currency-chip.garden .currency-val { color: #00e5ff; }
 #status-card-wrapper[data-theme="dream"] .currency-chip.shadow .currency-val { color: #ffd166; }
 #status-card-wrapper[data-theme="dream"] .log-latest-card {
-    background: rgba(167, 125, 245, 0.18);
-    border-color: rgba(167, 125, 245, 0.45);
+    background: rgba(167, 125, 245, 0.2);
+    border: 1.5px solid rgba(0, 229, 255, 0.48);
     color: #f4eeff;
 }
 #status-card-wrapper[data-theme="dream"] .log-latest-badge,
 #status-card-wrapper[data-theme="dream"] .log-toggle-btn.on {
-    background: #a77df5;
-    border-color: #a77df5;
+    background: #00e5ff;
+    border-color: #00e5ff;
     color: #1a0f2b;
 }
 #status-card-wrapper[data-theme="dream"] .log-toggle-btn {
     background: rgba(42, 26, 74, 0.9);
-    border-color: rgba(167, 125, 245, 0.45);
+    border-color: rgba(167, 125, 245, 0.5);
     color: #e6dcff;
 }
 #status-card-wrapper[data-theme="dream"] .inventory-attr-popover {
     background: #24163e;
-    border-color: rgba(0, 229, 255, 0.55);
+    border: 1.5px solid #00e5ff;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.3);
     color: #f0e8ff;
 }
-#status-card-wrapper[data-theme="dream"] .inventory-attr-head { border-bottom-color: rgba(167, 125, 245, 0.3); }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-head { border-bottom-color: rgba(167, 125, 245, 0.35); }
 #status-card-wrapper[data-theme="dream"] .inventory-attr-name { color: #00e5ff; }
-#status-card-wrapper[data-theme="dream"] .inventory-attr-qty { background: rgba(167, 125, 245, 0.25); color: #f0e8ff; }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-qty { background: rgba(167, 125, 245, 0.3); color: #f0e8ff; }
 #status-card-wrapper[data-theme="dream"] .inventory-attr-desc { color: #d6cbed; }
-#status-card-wrapper[data-theme="dream"] .inventory-attr-arrow { background: #24163e; border-color: rgba(0, 229, 255, 0.55); }
-#status-card-wrapper[data-theme="dream"] .stage-node { background: #1e1235; border-color: rgba(167, 125, 245, 0.45); }
-#status-card-wrapper[data-theme="dream"] .stage-node.current { border-color: #00e5ff; box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.18); }
+#status-card-wrapper[data-theme="dream"] .inventory-attr-arrow { background: #24163e; border-color: #00e5ff; }
+#status-card-wrapper[data-theme="dream"] .stage-node { background: #1e1235; border-color: rgba(167, 125, 245, 0.5); }
+#status-card-wrapper[data-theme="dream"] .stage-node.current { border-color: #00e5ff; box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.22); }
 #status-card-wrapper[data-theme="dream"] .stage-node.current::after,
 #status-card-wrapper[data-theme="dream"] .stage-node.done,
 #status-card-wrapper[data-theme="dream"] .stage-line.done { background: #00e5ff; border-color: #00e5ff; }
 #status-card-wrapper[data-theme="dream"] .stage-node.done::after { color: #1a0f2b; }
 #status-card-wrapper[data-theme="dream"] .petal {
-    background: linear-gradient(135deg, rgba(167, 125, 245, 0.8), rgba(0, 229, 255, 0.55));
-    border-color: rgba(255, 255, 255, 0.3);
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, #ffffff 10%, #00e5ff 55%, #a77df5 100%) !important;
+    border: 0 !important;
+    box-shadow: 0 0 8px #00e5ff;
 }
 
-/* ============================================================
-   主题 4：简约 (minimal · 暗夜 CRT 终端 · 薰衣草紫 × 冰青)
-   ============================================================ */
+/* ==========================================================================
+   主题 4：简约 (minimal · CRT Terminal V7.2)
+   还原：左列方形头像身份栏 + 右列终端模块的双栏 CRT 布局 + 锐利直角 + 扫描线 + 像素/科技字体
+   ========================================================================== */
 body[data-theme="minimal"] {
+    --font-main: 'Noto Sans SC', sans-serif;
     --bg-body: #11111b;
     --bg-card: rgba(20, 20, 35, 0.96);
     --bg-content: #141423;
-    --bg-ring: rgba(255, 255, 255, 0.08);
-    --bg-task: rgba(34, 34, 52, 0.82);
-    --bg-quote: rgba(34, 34, 52, 0.72);
-    --bg-task-hover: rgba(50, 50, 76, 0.88);
+    --bg-ring: rgba(255, 255, 255, 0.07);
+    --bg-task: rgba(34, 34, 52, 0.85);
+    --bg-quote: rgba(34, 34, 52, 0.78);
+    --bg-task-hover: rgba(50, 50, 76, 0.92);
     --color-primary: #a995e8;
-    --color-accent-glow: rgba(169, 149, 232, 0.4);
+    --color-accent-glow: rgba(169, 149, 232, 0.45);
     --color-text-dark: #e2e2ee;
-    --color-text-light: #9494b8;
+    --color-text-light: #8a8ab5;
     --color-border: rgba(169, 149, 232, 0.32);
     --color-reward: #f1c40f;
+    font-family: 'Noto Sans SC', sans-serif !important;
     background-color: #11111b;
     color: #e2e2ee;
 }
 #status-card-wrapper[data-theme="minimal"] {
-    background: #141423 !important;
+    font-family: 'Noto Sans SC', sans-serif !important;
+    max-width: max(var(--card-max-width), 620px);
+    background: rgba(20, 20, 35, 0.96) !important;
     border: 1px solid rgba(169, 149, 232, 0.36) !important;
-    border-radius: 8px !important;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(0, 0, 0, 0.45) !important;
 }
 #status-card-wrapper[data-theme="minimal"] .card-content {
     background: #141423 !important;
-    border-radius: 8px;
+    border-radius: 6px !important;
     color: #e2e2ee;
 }
+/* CRT 极淡扫描线（仅非性能模式） */
+#status-card-wrapper[data-theme="minimal"]:not(.perf-mode) .card-content {
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+    ) !important;
+}
+#status-card-wrapper[data-theme="minimal"] .petal-layer {
+    display: none !important;
+}
+
+/* 简约 CRT 布局变形：宽屏时主状态页自动切换为「左身份列 + 右终端模块列」双栏结构 */
+@media (min-width: 520px) {
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status.active {
+        display: grid;
+        grid-template-columns: 128px 1fr;
+        column-gap: 1.25rem;
+        row-gap: 0.85rem;
+        align-items: start;
+    }
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status .header {
+        grid-column: 1;
+        grid-row: 1 / span 6;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 0;
+        padding-right: 0.9rem;
+        border-right: 1px dashed rgba(169, 149, 232, 0.25);
+    }
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status .identity {
+        margin-left: 0;
+        margin-top: 0.75rem;
+        align-items: center;
+    }
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status .identity .tags-container {
+        justify-content: center;
+    }
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status .vitals,
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status .section {
+        grid-column: 2;
+        margin-bottom: 0;
+    }
+}
+
+/* 简约：硬朗终端命令行顶栏书签 */
 #status-card-wrapper[data-theme="minimal"] .bookmark-tab {
-    background: #1b1b2e;
-    border-color: rgba(169, 149, 232, 0.3);
+    background: #1a1a2c;
+    border: 1px solid rgba(169, 149, 232, 0.28);
+    border-bottom: 0;
     border-radius: 4px 4px 0 0;
-    color: #9494b8;
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    color: #8a8ab5;
     box-shadow: none;
 }
 #status-card-wrapper[data-theme="minimal"] .bookmark-tab:hover {
@@ -372,8 +574,9 @@ body[data-theme="minimal"] {
 }
 #status-card-wrapper[data-theme="minimal"] .bookmark-tab.active {
     background: #141423;
-    color: #a995e8;
-    border-color: rgba(169, 149, 232, 0.65);
+    color: #ffffff;
+    border-color: rgba(169, 149, 232, 0.55);
+    box-shadow: inset 0 2px 0 0 #5fb8d3;
 }
 #status-card-wrapper[data-theme="minimal"] .bookmark-tab.active::before {
     background: #141423;
@@ -381,28 +584,75 @@ body[data-theme="minimal"] {
 #status-card-wrapper[data-theme="minimal"] .bookmark-tab .tab-count {
     background: rgba(95, 184, 211, 0.2);
     color: #b8e3f0;
+    border-radius: 3px;
 }
 #status-card-wrapper[data-theme="minimal"] .bookmark-tab.active .tab-count {
     background: #5fb8d3;
     color: #11111b;
 }
-#status-card-wrapper[data-theme="minimal"] .identity .name {
-    color: #ffffff;
+
+/* 简约：方形终端头像相框 + 像素/等宽字体 + 终端模块框 */
+#status-card-wrapper[data-theme="minimal"] .avatar {
+    border-radius: 4px !important;
+    padding: 3px;
+    background-color: #0b0b12;
+    border: 2px solid rgba(169, 149, 232, 0.42) !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
-#status-card-wrapper[data-theme="minimal"] .identity .title,
-#status-card-wrapper[data-theme="minimal"] .person-tag {
-    background: rgba(45, 45, 68, 0.72);
-    color: #c7c7e2;
-    border: 1px solid rgba(169, 149, 232, 0.24);
-    border-radius: 5px;
+#status-card-wrapper[data-theme="minimal"] .avatar:hover {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 14px rgba(169, 149, 232, 0.55) !important;
+}
+#status-card-wrapper[data-theme="minimal"] .identity .name {
+    font-family: 'Press Start 2P', 'Share Tech Mono', 'Noto Sans SC', monospace !important;
+    font-size: 1.05rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #000000;
+}
+#status-card-wrapper[data-theme="minimal"] .identity .title {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    background: rgba(0, 0, 0, 0.35);
+    color: #8a8ab5;
+    border: 1px solid rgba(169, 149, 232, 0.22);
+    border-radius: 3px;
+}
+#status-card-wrapper[data-theme="minimal"] .section {
+    background: rgba(45, 45, 65, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+#status-card-wrapper[data-theme="minimal"] .section-title {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    color: #5fb8d3;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
 }
 #status-card-wrapper[data-theme="minimal"] .psyche-bubble {
-    background: rgba(34, 34, 52, 0.78);
-    border-left-color: #5fb8d3;
+    background: rgba(0, 0, 0, 0.28);
+    border-left: 2px solid #5fb8d3;
+    border-radius: 3px;
     color: #e2e2ee;
-    border-radius: 4px;
 }
-#status-card-wrapper[data-theme="minimal"] .section-title,
+#status-card-wrapper[data-theme="minimal"] .person-tag {
+    background: rgba(0, 0, 0, 0.32);
+    color: #c7c7e2;
+    border: 1px solid rgba(169, 149, 232, 0.26);
+    border-radius: 3px;
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+}
+#status-card-wrapper[data-theme="minimal"] .progress-ring__bar {
+    stroke: #a995e8 !important;
+}
+#status-card-wrapper[data-theme="minimal"] #craving-ring .progress-ring__bar {
+    stroke: #e0ac9d !important;
+}
+#status-card-wrapper[data-theme="minimal"] .progress-ring__text .grade {
+    font-family: 'Share Tech Mono', monospace;
+    color: #a995e8;
+}
 #status-card-wrapper[data-theme="minimal"] .people-tab-title,
 #status-card-wrapper[data-theme="minimal"] .log-tab-title,
 #status-card-wrapper[data-theme="minimal"] .craving-hero-title,
@@ -410,6 +660,7 @@ body[data-theme="minimal"] {
 #status-card-wrapper[data-theme="minimal"] .combat-head-title,
 #status-card-wrapper[data-theme="minimal"] .combat-side-head,
 #status-card-wrapper[data-theme="minimal"] .contract-title {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
     color: #5fb8d3;
 }
 #status-card-wrapper[data-theme="minimal"] .inventory-item,
@@ -422,9 +673,9 @@ body[data-theme="minimal"] {
 #status-card-wrapper[data-theme="minimal"] .contract-opt,
 #status-card-wrapper[data-theme="minimal"] .doc-unawakened-card,
 #status-card-wrapper[data-theme="minimal"] .theme-opt-btn {
-    background: rgba(30, 30, 48, 0.88);
-    border-color: rgba(169, 149, 232, 0.26);
-    border-radius: 6px;
+    background: rgba(30, 30, 48, 0.9);
+    border: 1px solid rgba(169, 149, 232, 0.26);
+    border-radius: 4px;
     color: #e2e2ee;
 }
 #status-card-wrapper[data-theme="minimal"] .inventory-name,
@@ -436,39 +687,42 @@ body[data-theme="minimal"] {
     color: #f2f2fa;
 }
 #status-card-wrapper[data-theme="minimal"] .task-container {
-    background: rgba(26, 26, 42, 0.9);
-    border-color: rgba(169, 149, 232, 0.26);
-    border-radius: 6px;
+    background: rgba(20, 20, 35, 0.88);
+    border: 1px solid rgba(169, 149, 232, 0.28);
+    border-radius: 4px;
 }
 #status-card-wrapper[data-theme="minimal"] .task-header {
-    background: rgba(45, 45, 68, 0.9);
+    background: rgba(0, 0, 0, 0.35);
     color: #a995e8;
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
 }
 #status-card-wrapper[data-theme="minimal"] #task-details-content,
 #status-card-wrapper[data-theme="minimal"] .combat-unit,
 #status-card-wrapper[data-theme="minimal"] .craving-step,
 #status-card-wrapper[data-theme="minimal"] .craving-effect-box {
-    background: rgba(20, 20, 35, 0.92);
-    border-color: rgba(169, 149, 232, 0.2);
+    background: rgba(16, 16, 28, 0.92);
+    border-color: rgba(169, 149, 232, 0.22);
+    border-radius: 4px;
     color: #d6d6ea;
 }
 #status-card-wrapper[data-theme="minimal"] .task-clue-box {
     background: rgba(241, 196, 15, 0.1);
     border-left-color: #f1c40f;
+    border-radius: 3px;
     color: #f9efc0;
 }
 #status-card-wrapper[data-theme="minimal"] .task-clue-label { color: #f1c40f; }
 #status-card-wrapper[data-theme="minimal"] .currency-chip {
-    background: rgba(30, 30, 48, 0.9);
-    border-color: rgba(169, 149, 232, 0.26);
-    border-radius: 6px;
+    background: rgba(24, 24, 40, 0.92);
+    border: 1px solid rgba(169, 149, 232, 0.26);
+    border-radius: 4px;
 }
 #status-card-wrapper[data-theme="minimal"] .currency-chip.garden .currency-val { color: #5fb8d3; }
 #status-card-wrapper[data-theme="minimal"] .currency-chip.shadow .currency-val { color: #f1c40f; }
 #status-card-wrapper[data-theme="minimal"] .log-latest-card {
     background: rgba(95, 184, 211, 0.14);
-    border-color: rgba(95, 184, 211, 0.4);
-    border-radius: 6px;
+    border: 1px solid rgba(95, 184, 211, 0.42);
+    border-radius: 4px;
     color: #e8f6fa;
 }
 #status-card-wrapper[data-theme="minimal"] .log-latest-badge,
@@ -476,30 +730,28 @@ body[data-theme="minimal"] {
     background: #5fb8d3;
     border-color: #5fb8d3;
     color: #11111b;
+    border-radius: 3px;
 }
 #status-card-wrapper[data-theme="minimal"] .log-toggle-btn {
     background: rgba(30, 30, 48, 0.9);
     border-color: rgba(169, 149, 232, 0.35);
     color: #d6d6ea;
+    border-radius: 3px;
 }
 #status-card-wrapper[data-theme="minimal"] .inventory-attr-popover {
     background: #1b1b2e;
-    border-color: rgba(95, 184, 211, 0.5);
-    border-radius: 6px;
+    border: 1px solid #5fb8d3;
+    border-radius: 4px;
     color: #e2e2ee;
 }
 #status-card-wrapper[data-theme="minimal"] .inventory-attr-head { border-bottom-color: rgba(169, 149, 232, 0.24); }
 #status-card-wrapper[data-theme="minimal"] .inventory-attr-name { color: #5fb8d3; }
-#status-card-wrapper[data-theme="minimal"] .inventory-attr-qty { background: rgba(95, 184, 211, 0.2); color: #d8f2fa; }
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-qty { background: rgba(95, 184, 211, 0.2); color: #d8f2fa; border-radius: 3px; }
 #status-card-wrapper[data-theme="minimal"] .inventory-attr-desc { color: #b8b8d6; }
-#status-card-wrapper[data-theme="minimal"] .inventory-attr-arrow { background: #1b1b2e; border-color: rgba(95, 184, 211, 0.5); }
-#status-card-wrapper[data-theme="minimal"] .stage-node { background: #141423; border-color: rgba(169, 149, 232, 0.4); }
+#status-card-wrapper[data-theme="minimal"] .inventory-attr-arrow { background: #1b1b2e; border-color: #5fb8d3; }
+#status-card-wrapper[data-theme="minimal"] .stage-node { background: #141423; border-color: rgba(169, 149, 232, 0.42); }
 #status-card-wrapper[data-theme="minimal"] .stage-node.current { border-color: #5fb8d3; box-shadow: 0 0 0 4px rgba(95, 184, 211, 0.16); }
 #status-card-wrapper[data-theme="minimal"] .stage-node.current::after,
 #status-card-wrapper[data-theme="minimal"] .stage-node.done,
 #status-card-wrapper[data-theme="minimal"] .stage-line.done { background: #5fb8d3; border-color: #5fb8d3; }
 #status-card-wrapper[data-theme="minimal"] .stage-node.done::after { color: #11111b; }
-#status-card-wrapper[data-theme="minimal"] .petal {
-    background: linear-gradient(135deg, rgba(169, 149, 232, 0.55), rgba(95, 184, 211, 0.45));
-    border-color: rgba(255, 255, 255, 0.18);
-}
