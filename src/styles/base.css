@@ -110,22 +110,26 @@
         .status-card.perf-mode .card-content { background: #ffffff; }
         .status-card.perf-mode .avatar:hover { box-shadow: none !important; transform: none !important; }
 
-        /* 初始变量或未读取到数据时展示各主题专属初始化界面，不改动变量或销毁原有面板。 */
+        /* 初始变量或未读取到数据时无内边框直接融于各主题背景色，仅展示主题专属初始化内容。 */
         .story-waiting { display: none; }
-        .status-card.is-awaiting-story::before { display: none !important; animation: none !important; }
+        .status-card.is-awaiting-story::before,
+        .status-card.is-awaiting-story::after { display: none !important; animation: none !important; }
         .status-card.is-awaiting-story,
         .status-card.perf-mode.is-awaiting-story {
             margin-top: 0 !important;
-            background: linear-gradient(160deg, #f6fcf7 0%, #eaf7ee 100%);
-            border: 1.5px solid #cdebd7;
-            border-radius: 18px;
-            box-shadow: 0 6px 20px rgba(46, 160, 96, 0.10);
-            padding: 0;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            padding: 0 !important;
         }
         .status-card.is-awaiting-story .card-content {
-            background: transparent;
-            border-radius: 16px;
-            padding: 0;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
         }
         .status-card.is-awaiting-story #ui-structure,
         .status-card.is-awaiting-story #bookmark-tabs-bar,

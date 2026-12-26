@@ -115,22 +115,26 @@
         .status-card.perf-mode .card-content { background: #ffffff; }
         .status-card.perf-mode .avatar:hover { box-shadow: none !important; transform: none !important; }
 
-        /* 初始变量或未读取到数据时展示各主题专属初始化界面，不改动变量或销毁原有面板。 */
+        /* 初始变量或未读取到数据时无内边框直接融于各主题背景色，仅展示主题专属初始化内容。 */
         .story-waiting { display: none; }
-        .status-card.is-awaiting-story::before { display: none !important; animation: none !important; }
+        .status-card.is-awaiting-story::before,
+        .status-card.is-awaiting-story::after { display: none !important; animation: none !important; }
         .status-card.is-awaiting-story,
         .status-card.perf-mode.is-awaiting-story {
             margin-top: 0 !important;
-            background: linear-gradient(160deg, #f6fcf7 0%, #eaf7ee 100%);
-            border: 1.5px solid #cdebd7;
-            border-radius: 18px;
-            box-shadow: 0 6px 20px rgba(46, 160, 96, 0.10);
-            padding: 0;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            padding: 0 !important;
         }
         .status-card.is-awaiting-story .card-content {
-            background: transparent;
-            border-radius: 16px;
-            padding: 0;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
         }
         .status-card.is-awaiting-story #ui-structure,
         .status-card.is-awaiting-story #bookmark-tabs-bar,
@@ -3524,48 +3528,38 @@ body[data-theme="minimal"] {
 }
 
 /* ==========================================================================
-   四套主题专属初始化等待界面（未读取到剧情数据时随主题切换背景色与形态）
+   四套主题专属初始化等待界面（无内边框，由 body 承担主题背景色，前景随主题切换形态）
    ========================================================================== */
-
-/* 1. 嫩芽 (sprout · 浅绿清新纸卡) */
-#status-card-wrapper[data-theme="sprout"].is-awaiting-story {
-    background: linear-gradient(160deg, #f6fcf7 0%, #eaf7ee 100%) !important;
-    border: 1.5px solid #cdebd7 !important;
-    border-radius: 18px !important;
-    box-shadow: 0 6px 20px rgba(46, 160, 96, 0.10) !important;
-    margin-top: 0 !important;
-    padding: 0 !important;
-}
-#status-card-wrapper[data-theme="sprout"].is-awaiting-story .card-content {
+#status-card-wrapper[data-theme].is-awaiting-story {
     background: transparent !important;
     border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+#status-card-wrapper[data-theme].is-awaiting-story::before,
+#status-card-wrapper[data-theme].is-awaiting-story::after {
+    display: none !important;
+}
+#status-card-wrapper[data-theme].is-awaiting-story .card-content {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     padding: 0 !important;
 }
 
-/* 2. 少女手账 (diary · 粉白斜格手账本 + 双层虚线框 + 甜粉贴纸章) */
-#status-card-wrapper[data-theme="diary"].is-awaiting-story {
-    background: #ffffff !important;
-    border: 1.5px solid #ffd4df !important;
-    border-radius: 24px !important;
-    box-shadow: 0 8px 24px rgba(255, 165, 190, 0.28) !important;
-    margin-top: 0 !important;
-    padding: 6px !important;
+/* 1. 嫩芽 (sprout · 浅绿清新底) */
+body[data-theme="sprout"] {
+    background-color: #f0f7f2;
+    background-image: radial-gradient(420px 220px at 50% 42%, rgba(46, 204, 113, 0.10), transparent 72%);
 }
-#status-card-wrapper[data-theme="diary"].is-awaiting-story .card-content {
-    background-color: #fff0f5 !important;
-    background-image:
-        linear-gradient(45deg, #fff9fb 25%, transparent 25%),
-        linear-gradient(-45deg, #fff9fb 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #fff9fb 75%),
-        linear-gradient(-45deg, transparent 75%, #fff9fb 75%) !important;
-    background-size: 20px 20px !important;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px !important;
-    border: 2.5px dashed #ffb8cc !important;
-    border-radius: 19px !important;
-    padding: 0 !important;
-}
+
+/* 2. 少女手账 (diary · 粉白斜格手账底 + 甜粉贴纸章) */
 #status-card-wrapper[data-theme="diary"].is-awaiting-story .story-waiting-visual {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.92);
     border: 2px dashed #ff9ebb;
     box-shadow: 0 4px 12px rgba(255, 145, 175, 0.22);
 }
@@ -3581,26 +3575,7 @@ body[data-theme="minimal"] {
     padding: 2px 12px;
 }
 
-/* 3. 梦幻 (dream · 深紫星穹底 + 慢转星轨圆盘徽章 + 星辉字色) */
-#status-card-wrapper[data-theme="dream"].is-awaiting-story {
-    background:
-        radial-gradient(280px 160px at 50% 42%, rgba(167, 125, 245, 0.26), transparent 72%),
-        radial-gradient(220px 140px at 18% 85%, rgba(0, 229, 255, 0.12), transparent 65%),
-        radial-gradient(200px 130px at 84% 20%, rgba(255, 123, 156, 0.11), transparent 65%),
-        linear-gradient(168deg, #1b1135 0%, #120b24 52%, #180f30 100%) !important;
-    border: 1px solid rgba(190, 160, 255, 0.34) !important;
-    border-radius: 26px !important;
-    box-shadow:
-        0 16px 40px rgba(5, 2, 16, 0.62),
-        0 1px 0 rgba(103, 232, 249, 0.22) inset !important;
-    margin-top: 0 !important;
-    padding: 0 !important;
-}
-#status-card-wrapper[data-theme="dream"].is-awaiting-story .card-content {
-    background: transparent !important;
-    border: 0 !important;
-    padding: 0 !important;
-}
+/* 3. 梦幻 (dream · 深紫星夜底 + 慢转星轨圆盘徽章 + 星辉字色) */
 #status-card-wrapper[data-theme="dream"].is-awaiting-story .story-waiting-visual {
     width: 72px; height: 72px;
     background: radial-gradient(circle, rgba(167, 125, 245, 0.28) 0%, rgba(0, 229, 255, 0.10) 58%, transparent 100%);
@@ -3632,27 +3607,13 @@ body[data-theme="minimal"] {
     letter-spacing: 2px;
 }
 
-/* 4. 简约 (minimal · 深空极简终端 + 锐利折角 + 左侧青色竖光条) */
-#status-card-wrapper[data-theme="minimal"].is-awaiting-story {
-    background: rgba(20, 20, 35, 0.94) !important;
-    border: 1px solid rgba(169, 149, 232, 0.32) !important;
-    border-left: 3px solid #5fb8d3 !important;
-    border-radius: 4px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48) !important;
-    margin-top: 0 !important;
-    padding: 0 !important;
-}
-#status-card-wrapper[data-theme="minimal"].is-awaiting-story .card-content {
-    background: transparent !important;
-    border: 0 !important;
-    padding: 0 !important;
-}
+/* 4. 简约 (minimal · 深空暗底 + 极简无框终端待命态) */
 #status-card-wrapper[data-theme="minimal"].is-awaiting-story .story-waiting {
-    align-items: flex-start;
-    text-align: left;
-    min-height: 124px;
-    padding: 1.3rem 1.4rem;
-    gap: 0.45rem;
+    align-items: center;
+    text-align: center;
+    min-height: 150px;
+    padding: 1.5rem 1.25rem;
+    gap: 0.55rem;
 }
 #status-card-wrapper[data-theme="minimal"].is-awaiting-story .story-waiting-visual {
     width: auto; height: auto;
@@ -3660,8 +3621,8 @@ body[data-theme="minimal"] {
     background: rgba(95, 184, 211, 0.12);
     border: 1px solid rgba(95, 184, 211, 0.36);
     border-radius: 3px;
-    padding: 2px 8px;
-    margin-bottom: 0.2rem;
+    padding: 2px 9px;
+    margin-bottom: 0.15rem;
 }
 #status-card-wrapper[data-theme="minimal"].is-awaiting-story .story-waiting-visual::after {
     content: '待命';
@@ -5007,6 +4968,8 @@ const mvuInit = async () => {
             currentAvatarUrl: null,
             throttleTimers: {},
             pendingDeleteItem: null,
+            awaitingPollTimer: null,
+            awaitingPollStartedAt: 0,
         },
         elements: {
             root: document.documentElement,
@@ -5874,9 +5837,42 @@ const mvuInit = async () => {
             return Boolean(hasText || hasCollections || hasState);
         },
 
+        stopAwaitingPoll() {
+            if (this.state.awaitingPollTimer) {
+                clearTimeout(this.state.awaitingPollTimer);
+                this.state.awaitingPollTimer = null;
+            }
+        },
+
+        scheduleAwaitingPoll() {
+            this.stopAwaitingPoll();
+            if (this.state.hasVariableData) return;
+            if (!this.state.awaitingPollStartedAt) this.state.awaitingPollStartedAt = Date.now();
+            const elapsed = Date.now() - this.state.awaitingPollStartedAt;
+            // 前 10 秒每 280ms 紧盯一次（秒接开局异步 init_vars），之后降频至 1.5s，60s 后停止
+            if (elapsed > 60000) return;
+            const delay = elapsed < 10000 ? 280 : 1500;
+            this.state.awaitingPollTimer = setTimeout(() => {
+                this.state.awaitingPollTimer = null;
+                if (this.state.hasVariableData) return;
+                const raw = DataStore.readStatData();
+                if (this.hasStartedStoryData(raw)) {
+                    this.refreshData({ stat_data: raw });
+                } else {
+                    this.scheduleAwaitingPoll();
+                }
+            }, delay);
+        },
+
         refreshData(eventData) {
             const rawVarData = DataStore.readStatData(eventData);
             this.state.hasVariableData = this.hasStartedStoryData(rawVarData);
+            if (this.state.hasVariableData) {
+                this.state.awaitingPollStartedAt = 0;
+                this.stopAwaitingPoll();
+            } else {
+                this.scheduleAwaitingPoll();
+            }
             this.state.parsedData = Parser.parseData(rawVarData || {});
             if (this.state.parsedData.user.name) {
                 this.state.uniqueId = this.state.parsedData.user.name.replace(/\s/g, '');
@@ -6021,6 +6017,17 @@ const mvuInit = async () => {
                 eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, data => {
                     this.refreshData(data);
                 });
+                try {
+                    eventOn('garden:stat_data_updated', data => {
+                        this.refreshData(data);
+                    });
+                } catch {}
+                window.addEventListener('message', e => {
+                    if (e && e.data && e.data.type === 'garden:stat_data_updated') {
+                        this.refreshData(e.data.payload);
+                    }
+                });
+                window.addEventListener('beforeunload', () => this.stopAwaitingPoll());
                 this.tabs.renderBar();
                 this.refreshData();
                 this.settings.load();

@@ -56,6 +56,8 @@ const mvuInit = async () => {
             currentAvatarUrl: null,
             throttleTimers: {},
             pendingDeleteItem: null,
+            awaitingPollTimer: null,
+            awaitingPollStartedAt: 0,
         },
         elements: {
             root: document.documentElement,
@@ -923,9 +925,42 @@ const mvuInit = async () => {
             return Boolean(hasText || hasCollections || hasState);
         },
 
+        stopAwaitingPoll() {
+            if (this.state.awaitingPollTimer) {
+                clearTimeout(this.state.awaitingPollTimer);
+                this.state.awaitingPollTimer = null;
+            }
+        },
+
+        scheduleAwaitingPoll() {
+            this.stopAwaitingPoll();
+            if (this.state.hasVariableData) return;
+            if (!this.state.awaitingPollStartedAt) this.state.awaitingPollStartedAt = Date.now();
+            const elapsed = Date.now() - this.state.awaitingPollStartedAt;
+            // 前 10 秒每 280ms 紧盯一次（秒接开局异步 init_vars），之后降频至 1.5s，60s 后停止
+            if (elapsed > 60000) return;
+            const delay = elapsed < 10000 ? 280 : 1500;
+            this.state.awaitingPollTimer = setTimeout(() => {
+                this.state.awaitingPollTimer = null;
+                if (this.state.hasVariableData) return;
+                const raw = DataStore.readStatData();
+                if (this.hasStartedStoryData(raw)) {
+                    this.refreshData({ stat_data: raw });
+                } else {
+                    this.scheduleAwaitingPoll();
+                }
+            }, delay);
+        },
+
         refreshData(eventData) {
             const rawVarData = DataStore.readStatData(eventData);
             this.state.hasVariableData = this.hasStartedStoryData(rawVarData);
+            if (this.state.hasVariableData) {
+                this.state.awaitingPollStartedAt = 0;
+                this.stopAwaitingPoll();
+            } else {
+                this.scheduleAwaitingPoll();
+            }
             this.state.parsedData = Parser.parseData(rawVarData || {});
             if (this.state.parsedData.user.name) {
                 this.state.uniqueId = this.state.parsedData.user.name.replace(/\s/g, '');
@@ -1070,6 +1105,17 @@ const mvuInit = async () => {
                 eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, data => {
                     this.refreshData(data);
                 });
+                try {
+                    eventOn('garden:stat_data_updated', data => {
+                        this.refreshData(data);
+                    });
+                } catch {}
+                window.addEventListener('message', e => {
+                    if (e && e.data && e.data.type === 'garden:stat_data_updated') {
+                        this.refreshData(e.data.payload);
+                    }
+                });
+                window.addEventListener('beforeunload', () => this.stopAwaitingPoll());
                 this.tabs.renderBar();
                 this.refreshData();
                 this.settings.load();
