@@ -1,3 +1,32 @@
+/* === 首屏即时主题预载（不等待 Mvu，0 延迟呈现对应主题背景色与初始化界面） === */
+const WAITING_THEME_COPY = {
+    sprout:  { icon: '🌱', title: '状态栏将在开始剧情后自动显示', sub: '静候新章启程' },
+    diary:   { icon: '🎀', title: '手账本已备好，开始剧情后就会自动记录啦', sub: '翻开第一页即可启程' },
+    dream:   { icon: '✦',  title: '状态栏将在开始剧情后自动显示', sub: '静待故事展开' },
+    minimal: { icon: '●',  title: '等待剧情开启，读取档案后自动显示', sub: '状态栏待命' },
+};
+function applyWaitingThemePresentation(themeId) {
+    const t = WAITING_THEME_COPY[themeId] ? themeId : 'sprout';
+    const copy = WAITING_THEME_COPY[t];
+    const iconEl = document.getElementById('story-waiting-icon');
+    const titleEl = document.getElementById('story-waiting-title');
+    const subEl = document.getElementById('story-waiting-sub');
+    if (iconEl) iconEl.textContent = copy.icon;
+    if (titleEl) titleEl.textContent = copy.title;
+    if (subEl) subEl.textContent = copy.sub;
+}
+(function preloadStatusTheme() {
+    try {
+        const raw = localStorage.getItem('gardenStatusSettings');
+        const parsed = raw ? JSON.parse(raw) : null;
+        const t = (parsed && parsed.theme && WAITING_THEME_COPY[parsed.theme]) ? parsed.theme : 'sprout';
+        const card = document.getElementById('status-card-wrapper');
+        if (document.body) document.body.setAttribute('data-theme', t);
+        if (card) card.setAttribute('data-theme', t);
+        applyWaitingThemePresentation(t);
+    } catch {}
+})();
+
 /* === 状态栏主控制器（解耦版 · 顶部书签标签页 + 可扩展注册表） === */
 const mvuInit = async () => {
     await waitGlobalInitialized('Mvu');
@@ -326,7 +355,8 @@ const mvuInit = async () => {
                 const c = App.elements.containers;
                 const rings = App.elements.rings;
 
-                // 1. 少女手账保留原版话语；其余主题统一使用正常标准文本
+                // 1. 同步初始化等待界面文案；少女手账保留原版话语，其余主题统一标准中文
+                applyWaitingThemePresentation(themeId);
                 if (App.elements.avatarPlaceholder) {
                     App.elements.avatarPlaceholder.innerHTML = isDiary ? '上传<br>照片' : '更换头像';
                 }
@@ -757,7 +787,7 @@ const mvuInit = async () => {
                     const d = App.state.parsedData;
                     const prev = App.state.prevRenderData;
 
-                    statusCard.classList.toggle('is-waiting', !App.state.hasVariableData);
+                    statusCard.classList.toggle('is-awaiting-story', !App.state.hasVariableData);
                     if (!App.state.hasVariableData) return;
 
                     if (d.user.name !== prev.name) { text.name.textContent = d.user.name || '未知'; prev.name = d.user.name; }
@@ -865,9 +895,37 @@ const mvuInit = async () => {
             },
         },
 
+        hasStartedStoryData(rawVarData) {
+            if (!rawVarData || typeof rawVarData !== 'object') return false;
+            const isBlank = (v) => {
+                if (v === null || v === undefined) return true;
+                const s = String(v).trim();
+                return !s || s === '未知' || s === '无' || s === '...' || s === '--';
+            };
+            const u = rawVarData.主角 || rawVarData.user || {};
+            const w = rawVarData.世界 || {};
+            const c = rawVarData.战斗 || {};
+            const doc = u.引欲体系 || {};
+            const ph = rawVarData.小手机 || {};
+            const hasText = !isBlank(u.姓名 || u.name) || !isBlank(u.真实身份 || u.identity)
+                || !isBlank(u.周围环境 || u.surroundings) || !isBlank(u.心理描写 || u.Psychological_description)
+                || !isBlank(w.日期) || !isBlank(w.地点);
+            const hasCollections = Object.keys(rawVarData.任务 || rawVarData.tasks || {}).length > 0
+                || Object.keys(rawVarData.角色 || rawVarData.characters || {}).length > 0
+                || Object.keys(u.物品栏 || u.Inventory || {}).length > 0
+                || Object.keys(c.我方队伍 || {}).length > 0
+                || Object.keys(c.敌方队伍 || {}).length > 0
+                || (Array.isArray(ph.近期动态) && ph.近期动态.length > 0)
+                || (rawVarData.特殊界面 && typeof rawVarData.特殊界面 === 'object' && Object.keys(rawVarData.特殊界面).length > 0);
+            const hasState = c.状态 === '即将交战'
+                || (doc.欲宫状态 && doc.欲宫状态 !== '未觉醒')
+                || (doc.能量类型 && doc.能量类型 !== '无');
+            return Boolean(hasText || hasCollections || hasState);
+        },
+
         refreshData(eventData) {
             const rawVarData = DataStore.readStatData(eventData);
-            this.state.hasVariableData = rawVarData !== null;
+            this.state.hasVariableData = this.hasStartedStoryData(rawVarData);
             this.state.parsedData = Parser.parseData(rawVarData || {});
             if (this.state.parsedData.user.name) {
                 this.state.uniqueId = this.state.parsedData.user.name.replace(/\s/g, '');
