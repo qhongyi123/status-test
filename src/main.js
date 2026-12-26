@@ -234,6 +234,9 @@ const mvuInit = async () => {
                 App.elements.statusCard.setAttribute('data-theme', themeId);
                 App.elements.body.setAttribute('data-theme', themeId);
                 App.ui.applyThemePresentation(themeId);
+                if (App.state.parsedData && App.state.activeTab && App.state.activeTab !== 'status' && App.state.activeTab !== 'settings') {
+                    App.tabs.renderActiveTab();
+                }
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -307,6 +310,7 @@ const mvuInit = async () => {
                 if (!target) return;
                 const inner = target.querySelector('[data-tab-mount]') || target;
                 tab.render(inner, App.state.parsedData, {
+                    themeId: App.state.settings.theme || 'sprout',
                     onToggleHomeLog: () => {
                         LogTab.renderHomeSection(App.elements.containers.homeLogSection, App.state.parsedData);
                     },

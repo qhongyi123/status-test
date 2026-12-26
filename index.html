@@ -1358,7 +1358,597 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
     margin-bottom: 10px;
+}
+.combat-head-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.combat-win-badge {
+    font-size: 0.72em;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
+    border: 1px solid var(--theme-accent-border);
+}
+.combat-attitude-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-divider);
+    border-radius: 11px;
+    padding: 10px 12px;
+}
+.combat-attitude-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.combat-attitude-title {
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+.combat-attitude-cur {
+    font-size: 0.74em;
+    font-weight: 600;
+    color: var(--theme-accent-text);
+}
+.combat-att-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+@media (max-width: 440px) {
+    .combat-att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.combat-att-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--theme-divider);
+    background: var(--theme-surface-sub);
+    color: var(--color-text-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    font-family: inherit;
+}
+.combat-att-btn:hover {
+    border-color: var(--theme-accent-border);
+}
+.combat-att-btn.active {
+    background: var(--theme-accent-soft);
+    border-color: var(--theme-accent);
+    box-shadow: 0 1px 6px var(--theme-shadow);
+}
+.combat-att-name {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+.combat-att-btn.active .combat-att-name {
+    color: var(--theme-accent-text);
+}
+.combat-att-desc {
+    font-size: 0.68em;
+    line-height: 1.3;
+    color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   梦幻专属战斗形态：星穹天秤观测仪（无框圆环 + 镜像双翼 + 悬浮琉璃胶囊）
+   ========================================================================== */
+.dream-combat-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.dream-cb-orrery {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px 10px;
+    border-radius: 20px;
+    background: radial-gradient(240px 140px at 50% 50%, rgba(167, 125, 245, 0.16), transparent 72%);
+}
+.dream-cb-orrery.engaged {
+    background: radial-gradient(260px 150px at 50% 50%, rgba(255, 123, 156, 0.14), rgba(167, 125, 245, 0.08) 55%, transparent 78%);
+}
+.dream-cb-side-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.dream-cb-side-stat.ally { align-items: flex-end; text-align: right; padding-right: 6px; }
+.dream-cb-side-stat.enemy { align-items: flex-start; text-align: left; padding-left: 6px; }
+.dream-cb-side-lbl {
+    font-size: 0.72em;
+    letter-spacing: 1px;
+    color: #b6a8d6;
+}
+.dream-cb-side-stat.ally .dream-cb-side-num {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #7ceeff;
+}
+.dream-cb-side-stat.enemy .dream-cb-side-num {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #ff94b2;
+}
+.dream-cb-side-pow {
+    font-size: 0.72em;
+    color: #c6b8e8;
+}
+.dream-cb-dial {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.dream-cb-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    border: 1px dashed rgba(186, 154, 255, 0.28);
+    animation: astralOrbitSpin 28s linear infinite;
+    pointer-events: none;
+}
+.dream-cb-svg {
+    width: 108px;
+    height: 108px;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.24));
+}
+.dream-cb-ring-bg {
+    fill: none;
+    stroke: rgba(186, 154, 255, 0.14);
+    stroke-width: 7;
+}
+.dream-cb-arc {
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: butt;
+    transition: stroke-dasharray 0.35s ease, stroke-dashoffset 0.35s ease;
+}
+.dream-cb-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+.dream-cb-pct {
+    font-size: 1.24em;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    text-shadow: 0 0 12px rgba(103, 232, 249, 0.45);
+}
+.dream-cb-sub {
+    font-size: 0.68em;
+    color: #c8bbf0;
+    margin-top: 2px;
+}
+.dream-cb-state-chip {
+    position: absolute;
+    bottom: -8px;
+    font-size: 0.68em;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(24, 15, 48, 0.92);
+    border: 1px solid rgba(186, 154, 255, 0.36);
+    color: #d9ceff;
+    white-space: nowrap;
+}
+.dream-cb-state-chip.engaged {
+    border-color: rgba(255, 123, 156, 0.65);
+    color: #ffb2c7;
+    box-shadow: 0 0 12px rgba(255, 123, 156, 0.28);
+}
+.dream-cb-wings {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 12px;
+    padding: 10px 4px 2px;
+}
+.dream-cb-axis {
+    background: linear-gradient(180deg, transparent, rgba(186, 154, 255, 0.42) 25%, rgba(103, 232, 249, 0.42) 75%, transparent);
+}
+.dream-cb-wing-head {
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.dream-cb-wing.ally .dream-cb-wing-head { color: #7ceeff; }
+.dream-cb-wing.enemy .dream-cb-wing-head { color: #ff94b2; text-align: right; }
+.dream-cb-wing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.dream-cb-empty {
+    font-size: 0.74em;
+    color: rgba(182, 168, 214, 0.6);
+    padding: 6px 0;
+}
+.dream-cb-wing.enemy .dream-cb-empty { text-align: right; }
+.dream-cb-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.dream-cb-unit-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.dream-cb-unit.enemy .dream-cb-unit-row {
+    flex-direction: row-reverse;
+}
+.dream-cb-gem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 0.68em;
+    font-weight: 700;
+}
+.dream-cb-gem.ally {
+    background: rgba(0, 229, 255, 0.16);
+    border: 1px solid rgba(103, 232, 249, 0.48);
+    color: #8cf3ff;
+}
+.dream-cb-gem.enemy {
+    background: rgba(255, 123, 156, 0.16);
+    border: 1px solid rgba(255, 123, 156, 0.48);
+    color: #ffb2c7;
+}
+.dream-cb-uname {
+    font-size: 0.82em;
+    color: #f3eeff;
+    font-weight: 500;
+}
+.dream-cb-track {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(186, 154, 255, 0.14);
+    overflow: hidden;
+    display: flex;
+}
+.dream-cb-unit.enemy .dream-cb-track {
+    justify-content: flex-end;
+}
+.dream-cb-fill.ally {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #a77df5, #00e5ff);
+}
+.dream-cb-fill.enemy {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff7b9c, #b84a7c);
+}
+.dream-cb-att-section {
+    padding-top: 8px;
+    border-top: 1px solid rgba(186, 154, 255, 0.16);
+}
+.dream-cb-att-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.dream-cb-att-title {
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: #dfd0ff;
+}
+.dream-cb-att-cur {
+    font-size: 0.72em;
+    color: #7ceeff;
+}
+.dream-cb-att-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+@media (max-width: 460px) {
+    .dream-cb-wings { grid-template-columns: 1fr; gap: 10px; }
+    .dream-cb-axis { height: 1px; width: 100%; background: linear-gradient(90deg, transparent, rgba(186, 154, 255, 0.35), transparent); }
+    .dream-cb-wing.enemy .dream-cb-wing-head,
+    .dream-cb-wing.enemy .dream-cb-empty { text-align: left; }
+    .dream-cb-unit.enemy .dream-cb-unit-row { flex-direction: row; }
+    .dream-cb-unit.enemy .dream-cb-track { justify-content: flex-start; }
+    .dream-cb-att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.dream-cb-att-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(186, 154, 255, 0.22);
+    background: rgba(24, 15, 48, 0.62);
+    color: #e9e0ff;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+.dream-cb-att-pill:hover {
+    border-color: rgba(103, 232, 249, 0.48);
+    background: rgba(38, 24, 72, 0.76);
+    transform: translateY(-1px);
+}
+.dream-cb-att-pill.active {
+    border-color: rgba(103, 232, 249, 0.82);
+    background: linear-gradient(135deg, rgba(167, 125, 245, 0.32), rgba(0, 229, 255, 0.16));
+    box-shadow: 0 0 14px rgba(103, 232, 249, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.dream-cb-att-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #ffffff;
+}
+.dream-cb-att-pill.active .dream-cb-att-top { color: #8cf3ff; }
+.dream-cb-att-desc {
+    font-size: 0.68em;
+    line-height: 1.3;
+    color: #b6a8d6;
+}
+
+/* ==========================================================================
+   简约专属战斗形态：极简暗色战术双栏（无冗余边框 + 分段刻度条 + 指令式态度列表）
+   ========================================================================== */
+.min-combat-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.min-cb-head {
+    background: rgba(30, 30, 48, 0.78);
+    border: 1px solid rgba(169, 149, 232, 0.26);
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+.min-cb-head.engaged {
+    border-color: rgba(217, 83, 111, 0.55);
+}
+.min-cb-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.min-cb-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.min-cb-title {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+.min-cb-pill {
+    font-size: 0.7em;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(95, 184, 211, 0.14);
+    border: 1px solid rgba(95, 184, 211, 0.42);
+    color: #7bc9e0;
+}
+.min-cb-pill.engaged {
+    background: rgba(217, 83, 111, 0.16);
+    border-color: rgba(217, 83, 111, 0.58);
+    color: #ff8ea5;
+}
+.min-cb-rate {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    font-size: 0.76em;
+    color: #5fb8d3;
+}
+.min-cb-segbar {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 2px;
+    height: 7px;
+}
+.min-cb-seg {
+    border-radius: 1px;
+    height: 100%;
+}
+.min-cb-seg.ally { background: #5fb8d3; }
+.min-cb-seg.enemy { background: rgba(217, 83, 111, 0.52); }
+.min-cb-head-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 0.72em;
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+}
+.min-cb-head-foot .is-ally { color: #7bc9e0; }
+.min-cb-head-foot .is-enemy { color: #e28799; }
+.min-cb-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 10px;
+    align-items: start;
+}
+@media (max-width: 500px) {
+    .min-cb-grid { grid-template-columns: 1fr; }
+}
+.min-cb-col-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.min-cb-mod {
+    background: rgba(20, 20, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.min-cb-mod-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    font-size: 0.76em;
+    font-weight: 700;
+    background: rgba(45, 45, 65, 0.58);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: #e0e0e0;
+}
+.min-cb-mod-head.ally { border-left: 2px solid #5fb8d3; }
+.min-cb-mod-head.enemy { border-left: 2px solid #d9536f; }
+.min-cb-mod-head.stance { border-left: 2px solid #a995e8; }
+.min-cb-mod-head span {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    font-size: 0.9em;
+    color: #8a8ab5;
+    font-weight: 500;
+}
+.min-cb-mod-body {
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.min-cb-empty {
+    font-size: 0.72em;
+    color: #707099;
+    padding: 4px 2px;
+}
+.min-cb-unit-row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 52px;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 2px;
+}
+.min-cb-grade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+    border-radius: 2px;
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    font-size: 0.72em;
+    font-weight: 700;
+}
+.min-cb-grade.ally {
+    background: rgba(95, 184, 211, 0.16);
+    border: 1px solid rgba(95, 184, 211, 0.42);
+    color: #7bc9e0;
+}
+.min-cb-grade.enemy {
+    background: rgba(217, 83, 111, 0.16);
+    border: 1px solid rgba(217, 83, 111, 0.42);
+    color: #ff8ea5;
+}
+.min-cb-uname {
+    font-size: 0.78em;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.min-cb-bar {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 1px;
+    overflow: hidden;
+}
+.min-cb-bar i {
+    display: block;
+    height: 100%;
+    font-style: normal;
+}
+.min-cb-unit-row.ally .min-cb-bar i { background: #5fb8d3; }
+.min-cb-unit-row.enemy .min-cb-bar i { background: #d9536f; }
+.min-cb-att-list {
+    display: flex;
+    flex-direction: column;
+}
+.min-cb-att-row {
+    display: grid;
+    grid-template-columns: 12px auto 1fr;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 2px solid transparent;
+    background: transparent;
+    color: #9e9ec7;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.min-cb-att-row:last-child { border-bottom: 0; }
+.min-cb-att-row:hover {
+    background: rgba(60, 60, 90, 0.35);
+    color: #e0e0e0;
+}
+.min-cb-att-row.active {
+    background: rgba(95, 184, 211, 0.12);
+    border-left-color: #5fb8d3;
+    color: #ffffff;
+}
+.min-cb-att-mark {
+    font-family: 'Share Tech Mono', monospace;
+    color: #5fb8d3;
+    font-size: 0.8em;
+}
+.min-cb-att-name {
+    font-size: 0.78em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.min-cb-att-desc {
+    font-size: 0.68em;
+    color: #8a8ab5;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.min-cb-att-row.active .min-cb-att-desc {
+    color: #b7d7e2;
 }
 .combat-head-title {
     font-weight: 700;
@@ -1875,6 +2465,7 @@ body[data-theme="diary"] {
 #status-card-wrapper[data-theme="diary"] .craving-hero,
 #status-card-wrapper[data-theme="diary"] .craving-logs-box,
 #status-card-wrapper[data-theme="diary"] .combat-head-card,
+#status-card-wrapper[data-theme="diary"] .combat-attitude-card,
 #status-card-wrapper[data-theme="diary"] .combat-side-card,
 #status-card-wrapper[data-theme="diary"] .theme-opt-btn {
     border-radius: 14px;
@@ -2892,6 +3483,8 @@ body[data-theme="minimal"] {
 #status-card-wrapper[data-theme="minimal"] .craving-logs-box,
 #status-card-wrapper[data-theme="minimal"] .craving-step,
 #status-card-wrapper[data-theme="minimal"] .combat-head-card,
+#status-card-wrapper[data-theme="minimal"] .combat-attitude-card,
+#status-card-wrapper[data-theme="minimal"] .combat-att-btn,
 #status-card-wrapper[data-theme="minimal"] .combat-side-card,
 #status-card-wrapper[data-theme="minimal"] .combat-unit,
 #status-card-wrapper[data-theme="minimal"] .special-contract-card,
@@ -3057,7 +3650,7 @@ const Parser = {
             user: {},
             tasks: [],
             people: [],
-            combat: { status: '未交战', allies: {}, enemies: {} },
+            combat: { status: '未交战', attitude: '稳重周全', allies: {}, enemies: {} },
             economy: { gardenCoin: 0, workPoints: 0, shadowCoin: 0 },
             recentLogs: [],
             special: null,
@@ -3116,6 +3709,7 @@ const Parser = {
         const combatRaw = data.战斗 || {};
         p.combat = {
             status: clean(combatRaw.状态 || '未交战'),
+            attitude: clean(combatRaw.交战态度 || '稳重周全'),
             allies: combatRaw.我方队伍 || {},
             enemies: combatRaw.敌方队伍 || {}
         };
@@ -3619,12 +4213,24 @@ const CravingTab = {
     }
 };
 
-/* === 独立战斗对峙标签页（替代原主界面丑黑战斗横幅） === */
+/* === 独立战斗对峙标签页（按主题呈现不同规格：嫩芽/手账卡片、梦幻星穹观测仪、简约极简双栏） === */
 const CombatTab = {
     id: 'combat',
     label: '战斗',
 
     GRADE_RANK: { S: 100, A: 82, B: 64, C: 46, D: 28, 无: 12 },
+    LEVEL_POWER: { 无: 0.1, D: 0.5, C: 1, B: 10, A: 50, S: 500 },
+
+    ATTITUDES: [
+        { id: '稳重周全', icon: '🛡️', desc: '观察破绽、控场求稳' },
+        { id: '全力死战', icon: '🔥', desc: '不计能耗、硬拼到底' },
+        { id: '伺机脱身', icon: '💨', desc: '脱身优先、借机抽离' },
+        { id: '交涉周旋', icon: '💬', desc: '谈判劝和、交易拖延' },
+        { id: '魅惑勾引', icon: '💋', desc: '挑逗撩拨、情欲拿捏' },
+        { id: '示弱屈从', icon: '🕊️', desc: '主动示弱、求饶顺从' }
+    ],
+
+    _savingAttitude: false,
 
     isActive(parsedData) {
         const c = parsedData && parsedData.combat;
@@ -3637,6 +4243,72 @@ const CombatTab = {
     hasDot(parsedData) {
         const c = parsedData && parsedData.combat;
         return Boolean(c && c.status === '即将交战');
+    },
+
+    getThemeId(opts) {
+        if (opts && opts.themeId) return opts.themeId;
+        const wrap = document.getElementById('status-card-wrapper');
+        return (wrap && wrap.getAttribute('data-theme')) || 'sprout';
+    },
+
+    evaluateWinRate(combat, user) {
+        const allies = Object.entries((combat && combat.allies) || {});
+        const enemies = Object.entries((combat && combat.enemies) || {});
+        const uName = String((user && user.name) || '').trim();
+        const doc = (user && user.doc) || {};
+
+        const calcSide = (list, isAlly) => {
+            let sum = 0;
+            for (const [name, rawLv] of list) {
+                const lv = String(rawLv || '无').trim();
+                let pw = typeof this.LEVEL_POWER[lv] === 'number' ? this.LEVEL_POWER[lv] : 1;
+                if (isAlly && uName && name === uName) {
+                    const prog = Math.max(0, Math.min(100, Number(user.powerPercent || 0)));
+                    pw *= (0.85 + 0.3 * prog / 100);
+                    if (doc.dpState === '未觉醒' || doc.dpState === '空置') {
+                        pw *= 0.2;
+                    } else if (lv !== '无') {
+                        const en = Math.max(0, Math.min(100, Number(doc.energyRemain ?? 100)));
+                        pw *= (en <= 20 ? 0.5 : (0.7 + 0.3 * en / 100));
+                    }
+                    if (doc.type === '邪恶以太') {
+                        pw *= 1.8;
+                    }
+                }
+                sum += pw;
+            }
+            return Math.max(0.1, sum);
+        };
+
+        const allyPow = calcSide(allies, true);
+        const enemyPow = calcSide(enemies, false);
+        const winRate = Math.max(0, Math.min(100, Math.round((allyPow / (allyPow + enemyPow)) * 100)));
+        const tier = winRate >= 80 ? '碾压优势' : (winRate >= 60 ? '我方占优' : (winRate >= 40 ? '势均力敌' : (winRate >= 20 ? '敌强我弱' : '绝对劣势')));
+        return {
+            allyPow: Math.round(allyPow * 10) / 10,
+            enemyPow: Math.round(enemyPow * 10) / 10,
+            winRate,
+            tier
+        };
+    },
+
+    async selectAttitude(attId) {
+        if (this._savingAttitude) return;
+        const valid = this.ATTITUDES.find(a => a.id === attId);
+        if (!valid) return;
+        this._savingAttitude = true;
+        try {
+            await DataStore.mutateStatData(sd => {
+                sd.战斗 = sd.战斗 || { 状态: '未交战', 我方队伍: {}, 敌方队伍: {} };
+                sd.战斗.交战态度 = valid.id;
+            });
+            DataStore.toast('success', `交战态度已设为「${valid.id}」`);
+        } catch (err) {
+            console.error('[CombatTab.selectAttitude]', err);
+            DataStore.toast('error', '交战态度写入失败');
+        } finally {
+            this._savingAttitude = false;
+        }
     },
 
     renderUnits(entries, side) {
@@ -3661,30 +4333,221 @@ const CombatTab = {
         }).join('');
     },
 
-    render(container, parsedData) {
-        if (!container) return;
-        const combat = (parsedData && parsedData.combat) || { status: '未交战', allies: {}, enemies: {} };
-        const allies = Object.entries(combat.allies || {});
-        const enemies = Object.entries(combat.enemies || {});
-        const total = Math.max(1, allies.length + enemies.length);
-        const allyRatio = Math.round((allies.length / total) * 100);
+    renderDream(ctx) {
+        const { combat, allies, enemies, evalRes, currentAtt, isEngaged, hasUnits } = ctx;
+        const pct = hasUnits ? evalRes.winRate : 50;
+        const r = 46;
+        const circ = 2 * Math.PI * r;
+        const allyLen = (circ * pct) / 100;
+        const enemyLen = Math.max(0, circ - allyLen);
 
-        const isEngaged = combat.status === '即将交战';
-        container.innerHTML = `
+        const renderWingUnits = (list, side) => {
+            if (!list.length) return `<div class="dream-cb-empty">暂无单位</div>`;
+            return list.map(([name, lv]) => {
+                const grade = lv || '无';
+                const barPct = this.GRADE_RANK[grade] ?? 20;
+                return `
+                    <div class="dream-cb-unit ${side}">
+                        <div class="dream-cb-unit-row">
+                            <span class="dream-cb-gem ${side}">${grade}</span>
+                            <span class="dream-cb-uname">${name}</span>
+                        </div>
+                        <div class="dream-cb-track">
+                            <div class="dream-cb-fill ${side}" style="width:${barPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        const attPills = this.ATTITUDES.map(a => `
+            <button type="button" class="dream-cb-att-pill ${a.id === currentAtt ? 'active' : ''}" data-att="${a.id}">
+                <span class="dream-cb-att-top"><span class="dream-cb-att-ico">${a.icon}</span><span>${a.id}</span></span>
+                <span class="dream-cb-att-desc">${a.desc}</span>
+            </button>
+        `).join('');
+
+        return `
+            <div class="dream-combat-wrap">
+                <div class="dream-cb-orrery ${isEngaged ? 'engaged' : ''}">
+                    <div class="dream-cb-side-stat ally">
+                        <span class="dream-cb-side-lbl">我方</span>
+                        <span class="dream-cb-side-num">${allies.length} 人</span>
+                        ${hasUnits ? `<span class="dream-cb-side-pow">战力 ${evalRes.allyPow}</span>` : ''}
+                    </div>
+
+                    <div class="dream-cb-dial">
+                        <div class="dream-cb-orbit" aria-hidden="true"></div>
+                        <svg class="dream-cb-svg" viewBox="0 0 120 120" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="dreamAllyArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00e5ff" />
+                                    <stop offset="100%" stop-color="#a77df5" />
+                                </linearGradient>
+                                <linearGradient id="dreamEnemyArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff7b9c" />
+                                    <stop offset="100%" stop-color="#b84a7c" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="dream-cb-ring-bg" cx="60" cy="60" r="${r}" />
+                            <circle class="dream-cb-arc enemy" cx="60" cy="60" r="${r}"
+                                stroke="url(#dreamEnemyArc)"
+                                stroke-dasharray="${enemyLen.toFixed(1)} ${circ.toFixed(1)}"
+                                stroke-dashoffset="${(-allyLen).toFixed(1)}" />
+                            <circle class="dream-cb-arc ally" cx="60" cy="60" r="${r}"
+                                stroke="url(#dreamAllyArc)"
+                                stroke-dasharray="${allyLen.toFixed(1)} ${circ.toFixed(1)}"
+                                stroke-dashoffset="0" />
+                        </svg>
+                        <div class="dream-cb-center">
+                            <span class="dream-cb-pct">${hasUnits ? `${evalRes.winRate}%` : '—'}</span>
+                            <span class="dream-cb-sub">${hasUnits ? evalRes.tier : '待机'}</span>
+                        </div>
+                        <span class="dream-cb-state-chip ${isEngaged ? 'engaged' : ''}">${combat.status || '未交战'}</span>
+                    </div>
+
+                    <div class="dream-cb-side-stat enemy">
+                        <span class="dream-cb-side-lbl">敌方</span>
+                        <span class="dream-cb-side-num">${enemies.length} 人</span>
+                        ${hasUnits ? `<span class="dream-cb-side-pow">战力 ${evalRes.enemyPow}</span>` : ''}
+                    </div>
+                </div>
+
+                <div class="dream-cb-wings">
+                    <div class="dream-cb-wing ally">
+                        <div class="dream-cb-wing-head">我方阵容</div>
+                        <div class="dream-cb-wing-list">${renderWingUnits(allies, 'ally')}</div>
+                    </div>
+                    <div class="dream-cb-axis" aria-hidden="true"></div>
+                    <div class="dream-cb-wing enemy">
+                        <div class="dream-cb-wing-head">敌方阵容</div>
+                        <div class="dream-cb-wing-list">${renderWingUnits(enemies, 'enemy')}</div>
+                    </div>
+                </div>
+
+                <div class="dream-cb-att-section">
+                    <div class="dream-cb-att-head">
+                        <span class="dream-cb-att-title">交战态度</span>
+                        <span class="dream-cb-att-cur">当前：${currentAtt}</span>
+                    </div>
+                    <div class="dream-cb-att-grid">${attPills}</div>
+                </div>
+            </div>
+        `;
+    },
+
+    renderMinimal(ctx) {
+        const { combat, allies, enemies, evalRes, currentAtt, isEngaged, hasUnits } = ctx;
+        const segTotal = 20;
+        const allySegs = hasUnits ? Math.round((evalRes.winRate / 100) * segTotal) : 10;
+        let segHtml = '';
+        for (let i = 0; i < segTotal; i++) {
+            segHtml += `<span class="min-cb-seg ${i < allySegs ? 'ally' : 'enemy'}"></span>`;
+        }
+
+        const renderRows = (list, side) => {
+            if (!list.length) return `<div class="min-cb-empty">暂无单位</div>`;
+            return list.map(([name, lv]) => {
+                const grade = lv || '无';
+                const pct = this.GRADE_RANK[grade] ?? 20;
+                return `
+                    <div class="min-cb-unit-row ${side}">
+                        <span class="min-cb-grade ${side}">${grade}</span>
+                        <span class="min-cb-uname">${name}</span>
+                        <span class="min-cb-bar"><i style="width:${pct}%"></i></span>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        const attRows = this.ATTITUDES.map(a => {
+            const active = a.id === currentAtt;
+            return `
+                <button type="button" class="min-cb-att-row ${active ? 'active' : ''}" data-att="${a.id}">
+                    <span class="min-cb-att-mark">${active ? '▸' : '·'}</span>
+                    <span class="min-cb-att-name">${a.id}</span>
+                    <span class="min-cb-att-desc">${a.desc}</span>
+                </button>
+            `;
+        }).join('');
+
+        return `
+            <div class="min-combat-wrap">
+                <div class="min-cb-head ${isEngaged ? 'engaged' : ''}">
+                    <div class="min-cb-head-top">
+                        <div class="min-cb-title-group">
+                            <span class="min-cb-title">战况推演</span>
+                            <span class="min-cb-pill ${isEngaged ? 'engaged' : ''}">${combat.status || '未交战'}</span>
+                        </div>
+                        <span class="min-cb-rate">${hasUnits ? `${evalRes.tier} · 胜算 ${evalRes.winRate}%` : '暂无交锋'}</span>
+                    </div>
+                    <div class="min-cb-segbar" aria-hidden="true">${segHtml}</div>
+                    <div class="min-cb-head-foot">
+                        <span class="is-ally">我方 ${allies.length} 人${hasUnits ? `（战力 ${evalRes.allyPow}）` : ''}</span>
+                        <span class="is-enemy">敌方 ${enemies.length} 人${hasUnits ? `（战力 ${evalRes.enemyPow}）` : ''}</span>
+                    </div>
+                </div>
+
+                <div class="min-cb-grid">
+                    <div class="min-cb-col-roster">
+                        <div class="min-cb-mod">
+                            <div class="min-cb-mod-head ally">我方阵容<span>${allies.length}</span></div>
+                            <div class="min-cb-mod-body">${renderRows(allies, 'ally')}</div>
+                        </div>
+                        <div class="min-cb-mod">
+                            <div class="min-cb-mod-head enemy">敌方阵容<span>${enemies.length}</span></div>
+                            <div class="min-cb-mod-body">${renderRows(enemies, 'enemy')}</div>
+                        </div>
+                    </div>
+
+                    <div class="min-cb-col-stance">
+                        <div class="min-cb-mod full">
+                            <div class="min-cb-mod-head stance">交战态度<span>${currentAtt}</span></div>
+                            <div class="min-cb-att-list">${attRows}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    },
+
+    renderStandard(ctx) {
+        const { combat, allies, enemies, evalRes, currentAtt, isEngaged, hasUnits } = ctx;
+        const barPct = hasUnits ? evalRes.winRate : 50;
+
+        const attButtonsHtml = this.ATTITUDES.map(a => `
+            <button type="button" class="combat-att-btn ${a.id === currentAtt ? 'active' : ''}" data-att="${a.id}">
+                <span class="combat-att-name">${a.icon} ${a.id}</span>
+                <span class="combat-att-desc">${a.desc}</span>
+            </button>
+        `).join('');
+
+        return `
             <div class="combat-tab-wrap">
                 <div class="combat-head-card ${isEngaged ? 'engaged' : ''}">
                     <div class="combat-head-row">
                         <span class="combat-head-title">⚔️ 战况总览</span>
-                        <span class="combat-status-pill ${isEngaged ? 'engaged' : ''}">${combat.status || '未交战'}</span>
+                        <div class="combat-head-badges">
+                            ${hasUnits ? `<span class="combat-win-badge">${evalRes.tier} · 胜算 ${evalRes.winRate}%</span>` : ''}
+                            <span class="combat-status-pill ${isEngaged ? 'engaged' : ''}">${combat.status || '未交战'}</span>
+                        </div>
                     </div>
                     <div class="combat-vs-bar">
-                        <div class="combat-vs-ally" style="width:${allyRatio}%"></div>
+                        <div class="combat-vs-ally" style="width:${barPct}%"></div>
                     </div>
                     <div class="combat-vs-meta">
-                        <span class="is-ally">我方 ${allies.length} 人</span>
-                        <span class="combat-vs-text">VS</span>
-                        <span class="is-enemy">敌方 ${enemies.length} 人</span>
+                        <span class="is-ally">我方 ${allies.length} 人${hasUnits ? ` (${evalRes.allyPow})` : ''}</span>
+                        <span class="combat-vs-text">对阵</span>
+                        <span class="is-enemy">敌方 ${enemies.length} 人${hasUnits ? ` (${evalRes.enemyPow})` : ''}</span>
                     </div>
+                </div>
+
+                <div class="combat-attitude-card">
+                    <div class="combat-attitude-head">
+                        <span class="combat-attitude-title">🎯 交战态度</span>
+                        <span class="combat-attitude-cur">当前：${currentAtt}</span>
+                    </div>
+                    <div class="combat-att-grid">${attButtonsHtml}</div>
                 </div>
 
                 <div class="combat-sides">
@@ -3699,6 +4562,37 @@ const CombatTab = {
                 </div>
             </div>
         `;
+    },
+
+    render(container, parsedData, opts) {
+        if (!container) return;
+        const combat = (parsedData && parsedData.combat) || { status: '未交战', attitude: '稳重周全', allies: {}, enemies: {} };
+        const user = (parsedData && parsedData.user) || {};
+        const allies = Object.entries(combat.allies || {});
+        const enemies = Object.entries(combat.enemies || {});
+        const evalRes = this.evaluateWinRate(combat, user);
+        const currentAtt = this.ATTITUDES.some(a => a.id === combat.attitude) ? combat.attitude : '稳重周全';
+        const isEngaged = combat.status === '即将交战';
+        const hasUnits = allies.length > 0 || enemies.length > 0;
+        const themeId = this.getThemeId(opts);
+
+        const ctx = { combat, user, allies, enemies, evalRes, currentAtt, isEngaged, hasUnits };
+        if (themeId === 'dream') {
+            container.innerHTML = this.renderDream(ctx);
+        } else if (themeId === 'minimal') {
+            container.innerHTML = this.renderMinimal(ctx);
+        } else {
+            container.innerHTML = this.renderStandard(ctx);
+        }
+
+        container.querySelectorAll('[data-att]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetAtt = btn.getAttribute('data-att');
+                if (targetAtt && targetAtt !== currentAtt) {
+                    this.selectAttitude(targetAtt);
+                }
+            });
+        });
     }
 };
 
@@ -4106,6 +5000,9 @@ const mvuInit = async () => {
                 App.elements.statusCard.setAttribute('data-theme', themeId);
                 App.elements.body.setAttribute('data-theme', themeId);
                 App.ui.applyThemePresentation(themeId);
+                if (App.state.parsedData && App.state.activeTab && App.state.activeTab !== 'status' && App.state.activeTab !== 'settings') {
+                    App.tabs.renderActiveTab();
+                }
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -4179,6 +5076,7 @@ const mvuInit = async () => {
                 if (!target) return;
                 const inner = target.querySelector('[data-tab-mount]') || target;
                 tab.render(inner, App.state.parsedData, {
+                    themeId: App.state.settings.theme || 'sprout',
                     onToggleHomeLog: () => {
                         LogTab.renderHomeSection(App.elements.containers.homeLogSection, App.state.parsedData);
                     },

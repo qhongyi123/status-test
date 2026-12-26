@@ -297,6 +297,7 @@ body[data-theme="diary"] {
 #status-card-wrapper[data-theme="diary"] .craving-hero,
 #status-card-wrapper[data-theme="diary"] .craving-logs-box,
 #status-card-wrapper[data-theme="diary"] .combat-head-card,
+#status-card-wrapper[data-theme="diary"] .combat-attitude-card,
 #status-card-wrapper[data-theme="diary"] .combat-side-card,
 #status-card-wrapper[data-theme="diary"] .theme-opt-btn {
     border-radius: 14px;
@@ -1314,6 +1315,8 @@ body[data-theme="minimal"] {
 #status-card-wrapper[data-theme="minimal"] .craving-logs-box,
 #status-card-wrapper[data-theme="minimal"] .craving-step,
 #status-card-wrapper[data-theme="minimal"] .combat-head-card,
+#status-card-wrapper[data-theme="minimal"] .combat-attitude-card,
+#status-card-wrapper[data-theme="minimal"] .combat-att-btn,
 #status-card-wrapper[data-theme="minimal"] .combat-side-card,
 #status-card-wrapper[data-theme="minimal"] .combat-unit,
 #status-card-wrapper[data-theme="minimal"] .special-contract-card,

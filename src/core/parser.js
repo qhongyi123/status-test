@@ -20,7 +20,7 @@ const Parser = {
             user: {},
             tasks: [],
             people: [],
-            combat: { status: '未交战', allies: {}, enemies: {} },
+            combat: { status: '未交战', attitude: '稳重周全', allies: {}, enemies: {} },
             economy: { gardenCoin: 0, workPoints: 0, shadowCoin: 0 },
             recentLogs: [],
             special: null,
@@ -79,6 +79,7 @@ const Parser = {
         const combatRaw = data.战斗 || {};
         p.combat = {
             status: clean(combatRaw.状态 || '未交战'),
+            attitude: clean(combatRaw.交战态度 || '稳重周全'),
             allies: combatRaw.我方队伍 || {},
             enemies: combatRaw.敌方队伍 || {}
         };
