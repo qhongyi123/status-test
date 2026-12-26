@@ -13,14 +13,16 @@ const PeopleTab = {
     render(container, parsedData) {
         if (!container) return;
         const people = (parsedData && Array.isArray(parsedData.people)) ? parsedData.people : [];
+        const isDiary = document.body.getAttribute('data-theme') === 'diary';
+        const titleText = isDiary ? '💌 身边的人' : '👥 在场与已记录人物';
         if (people.length === 0) {
             container.innerHTML = `
                 <div class="people-tab-wrap">
                     <div class="people-tab-head">
-                        <span class="people-tab-title">👥 在场与已记录人物</span>
+                        <span class="people-tab-title">${titleText}</span>
                         <span>0 人</span>
                     </div>
-                    <div class="people-empty">当前场景暂无主要人物记录</div>
+                    <div class="people-empty">${isDiary ? '周围空空的，没有人哦...' : '当前场景暂无主要人物记录'}</div>
                 </div>
             `;
             return;
@@ -46,7 +48,7 @@ const PeopleTab = {
         container.innerHTML = `
             <div class="people-tab-wrap">
                 <div class="people-tab-head">
-                    <span class="people-tab-title">👥 在场与已记录人物</span>
+                    <span class="people-tab-title">${titleText}</span>
                     <span>共 ${people.length} 人</span>
                 </div>
                 <div class="people-card-list">${cards}</div>

@@ -7,13 +7,14 @@ const DocTab = {
         if (!container) return;
         const user = (parsedData && parsedData.user) || {};
         const doc = user.doc || {};
+        const isDiary = document.body.getAttribute('data-theme') === 'diary';
 
         if (!doc.status) {
             container.innerHTML = `
                 <div class="doc-tab-wrap">
                     <div class="doc-unawakened-card">
-                        <div class="doc-unawakened-icon">🌱</div>
-                        <div class="doc-unawakened-title">尚未引欲</div>
+                        <div class="doc-unawakened-icon">${isDiary ? '🌸' : '🌱'}</div>
+                        <div class="doc-unawakened-title">${isDiary ? '还没有引欲哦...' : '尚未引欲'}</div>
                         <div class="doc-unawakened-desc">
                             当前角色尚未觉醒欲宫，暂无可用的引欲体系、欲望体与能量回路信息。
                         </div>
@@ -53,20 +54,20 @@ const DocTab = {
             <div class="doc-tab-wrap">
                 <div class="chaos-container">
                     <div class="chaos-header">
-                        <h2>DOC PROTOCOL</h2>
+                        <h2>${isDiary ? '✨ DOC 手账 ✨' : 'DOC PROTOCOL'}</h2>
                         <div class="chaos-badge"><span>${doc.type || '未知'}引欲人 [ Lv.${doc.level || '?'} ]</span></div>
                     </div>
                     <div class="chaos-block c-energy">
-                        <span class="c-label">ENERGY: ${(doc.energy && doc.energy.type) || doc.type || 'N/A'}</span>
+                        <span class="c-label">${isDiary ? `能量 (${(doc.energy && doc.energy.type) || doc.type || 'N/A'})` : `ENERGY: ${(doc.energy && doc.energy.type) || doc.type || 'N/A'}`}</span>
                         <span class="c-value">${energyText}</span>
                     </div>
                     <div class="chaos-block c-dp">
-                        <span class="c-label">DP CORE: ${dpTypeText}${dpStateText}</span>
+                        <span class="c-label">${isDiary ? `欲宫类型 (${dpTypeText}${dpStateText})` : `DP CORE: ${dpTypeText}${dpStateText}`}</span>
                         <span class="c-value">欲宫内已寄存 ${(doc.do_list || []).length} 个欲望体</span>
                     </div>
                     <div class="c-list">
-                        <span class="c-label" style="padding-left:10px">/// DO_MODULES</span>
-                        ${doListHTML || '<span style="padding-left:10px;color:#aaa">NO MODULES DETECTED</span>'}
+                        <span class="c-label" style="padding-left:10px">${isDiary ? '/// 能力列表' : '/// DO_MODULES'}</span>
+                        ${doListHTML || `<span style="padding-left:10px;color:#aaa">${isDiary ? '暂无能力记录' : 'NO MODULES DETECTED'}</span>`}
                     </div>
                 </div>
             </div>

@@ -50,9 +50,17 @@ const mvuInit = async () => {
                 inventoryAttrPopover: document.getElementById('inventory-attr-popover'),
                 inventoryTitle: document.getElementById('inventory-title'),
                 inventoryWrapper: document.getElementById('inventory-wrapper'),
+                inventorySection: document.getElementById('inventory-section'),
+                psycheSection: document.getElementById('psyche-section'),
+                psycheTitle: document.getElementById('psyche-title'),
+                surroundingsSection: document.getElementById('surroundings-section'),
+                surroundingsTitle: document.getElementById('surroundings-title'),
                 homeLogSection: document.getElementById('home-log-section'),
                 homeLogTitle: document.getElementById('home-log-title'),
                 homeLogWrapper: document.getElementById('home-log-wrapper'),
+                statusPanel: document.getElementById('tab-panel-status'),
+                headerBlock: document.querySelector('#tab-panel-status .header'),
+                vitalsBlock: document.getElementById('vitals'),
                 taskPanel: document.getElementById('task-panel'),
                 peopleTabContent: document.getElementById('people-tab-content'),
                 specialTabContent: document.getElementById('special-tab-content'),
@@ -225,6 +233,7 @@ const mvuInit = async () => {
                 const themeId = s.theme || 'sprout';
                 App.elements.statusCard.setAttribute('data-theme', themeId);
                 App.elements.body.setAttribute('data-theme', themeId);
+                App.ui.applyThemePresentation(themeId);
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -306,6 +315,96 @@ const mvuInit = async () => {
         },
 
         ui: {
+            applyThemePresentation(themeId) {
+                const isDiary = themeId === 'diary';
+                const isDream = themeId === 'dream';
+                const isMinimal = themeId === 'minimal';
+                const c = App.elements.containers;
+                const rings = App.elements.rings;
+
+                // 1. 少女手账保留原版话语；其余主题统一使用正常标准文本
+                if (App.elements.avatarPlaceholder) {
+                    App.elements.avatarPlaceholder.innerHTML = isDiary ? '上传<br>照片' : '更换头像';
+                }
+                if (c.psycheTitle) c.psycheTitle.textContent = isDiary ? '✨ 今日心情' : '🧠 心理活动';
+                if (c.homeLogTitle) c.homeLogTitle.textContent = isDiary ? '📖 手账记录' : '📝 日志';
+                if (c.inventoryTitle) c.inventoryTitle.textContent = isDiary ? '👜 小背包' : '🎒 物品栏';
+                if (c.surroundingsTitle) c.surroundingsTitle.textContent = isDiary ? '🌸 身边的人' : '📡 周围';
+
+                // 2. 先还原全部节点到标准位置，确保四种主题任意互切 100% 无损
+                const panel = c.statusPanel;
+                if (panel && c.headerBlock && c.vitalsBlock && c.psycheSection && c.homeLogSection && c.inventorySection && c.surroundingsSection && c.taskPanel) {
+                    if (rings.power && rings.power.parentElement !== c.vitalsBlock) c.vitalsBlock.appendChild(rings.power);
+                    if (rings.craving && rings.craving.parentElement !== c.vitalsBlock) c.vitalsBlock.appendChild(rings.craving);
+
+                    [c.headerBlock, c.vitalsBlock, c.psycheSection, c.homeLogSection, c.inventorySection, c.surroundingsSection, c.taskPanel].forEach(el => panel.appendChild(el));
+                    panel.querySelectorAll('.minimal-col-left, .minimal-col-right, .dream-astrolabe, .dream-whisper, .dream-bento').forEach(el => el.remove());
+
+                    if (isMinimal) {
+                        // 简约专属双排结构：左栏（头像框 -> 物品栏 -> 日志 -> 心理活动），右栏（状态环 -> 周围 -> 任务）
+                        const leftCol = document.createElement('div');
+                        leftCol.className = 'minimal-col-left';
+                        const rightCol = document.createElement('div');
+                        rightCol.className = 'minimal-col-right';
+                        [c.headerBlock, c.inventorySection, c.homeLogSection, c.psycheSection].forEach(el => leftCol.appendChild(el));
+                        [c.vitalsBlock, c.surroundingsSection, c.taskPanel].forEach(el => rightCol.appendChild(el));
+                        panel.appendChild(leftCol);
+                        panel.appendChild(rightCol);
+                    } else if (isDream) {
+                        // 梦幻专属「星盘观星仪」三区结构：
+                        // 区1：天穹三环星盘（左星环：引欲等级 | 中枢星轮：头像与身份 | 右星环：渴求度）
+                        const astrolabe = document.createElement('div');
+                        astrolabe.className = 'dream-astrolabe';
+                        const orbitDeco = document.createElement('div');
+                        orbitDeco.className = 'dream-orbit-deco';
+                        orbitDeco.setAttribute('aria-hidden', 'true');
+                        const leftOrb = document.createElement('div');
+                        leftOrb.className = 'dream-orb-slot is-left';
+                        const centerOrb = document.createElement('div');
+                        centerOrb.className = 'dream-orb-center';
+                        const rightOrb = document.createElement('div');
+                        rightOrb.className = 'dream-orb-slot is-right';
+                        if (rings.power) leftOrb.appendChild(rings.power);
+                        centerOrb.appendChild(c.headerBlock);
+                        if (rings.craving) rightOrb.appendChild(rings.craving);
+                        astrolabe.appendChild(orbitDeco);
+                        astrolabe.appendChild(leftOrb);
+                        astrolabe.appendChild(centerOrb);
+                        astrolabe.appendChild(rightOrb);
+
+                        // 区2：月光星语帷幕（无框流光心境条）
+                        const whisper = document.createElement('div');
+                        whisper.className = 'dream-whisper';
+                        whisper.appendChild(c.psycheSection);
+
+                        // 区3：星图双翼魔典（左主翼：星夜委托卷 | 右辅翼：星域感知 + 星穹行囊 + 星轨纪事）
+                        const bento = document.createElement('div');
+                        bento.className = 'dream-bento';
+                        const bentoMain = document.createElement('div');
+                        bentoMain.className = 'dream-bento-main';
+                        const bentoSide = document.createElement('div');
+                        bentoSide.className = 'dream-bento-side';
+                        bentoMain.appendChild(c.taskPanel);
+                        bentoSide.appendChild(c.surroundingsSection);
+                        bentoSide.appendChild(c.inventorySection);
+                        bentoSide.appendChild(c.homeLogSection);
+                        bento.appendChild(bentoMain);
+                        bento.appendChild(bentoSide);
+
+                        panel.appendChild(astrolabe);
+                        panel.appendChild(whisper);
+                        panel.appendChild(bento);
+                    }
+                }
+
+                // 3. 主题切换后立即刷新依赖文案的动态区块
+                if (App.state.hasVariableData) {
+                    this.renderInventory(c.inventory, App.state.parsedData.user.inventory);
+                    this.renderTaskPanel();
+                    App.tabs.renderActiveTab();
+                }
+            },
+
             updateAvatar(file) {
                 const { avatar, avatarPlaceholder } = App.elements;
                 if (App.state.currentAvatarUrl) {
@@ -449,7 +548,10 @@ const mvuInit = async () => {
                 container.innerHTML = '';
                 const entries = Object.entries(inventoryData || {}).filter(([k]) => Boolean(k));
                 if (entries.length === 0) {
-                    container.innerHTML = '<div style="color:var(--color-text-light);font-size:0.8rem;grid-column:1/-1;text-align:center;">暂无物品</div>';
+                    const isDiary = (App.state.settings && App.state.settings.theme) === 'diary';
+                    container.innerHTML = isDiary
+                        ? '<div style="color:var(--color-text-light);font-size:0.88rem;grid-column:1/-1;width:100%;text-align:center;font-family:\'Ma Shan Zheng\',cursive;">背包空空如也呢...</div>'
+                        : '<div style="color:var(--color-text-light);font-size:0.8rem;grid-column:1/-1;width:100%;text-align:center;">暂无物品</div>';
                     return;
                 }
                 const fragment = document.createDocumentFragment();
@@ -493,8 +595,11 @@ const mvuInit = async () => {
                 const { taskPanel } = App.elements.containers;
                 taskPanel.innerHTML = '';
                 const tasks = App.state.parsedData.tasks || [];
+                const isDiary = (App.state.settings && App.state.settings.theme) === 'diary';
                 if (tasks.length === 0) {
-                    taskPanel.innerHTML = `<div class="task-container"><div class="task-header">任务档案</div><div id="no-task-message">当前无任务</div></div>`;
+                    const headerText = isDiary ? '任务手账' : '任务档案';
+                    const emptyText = isDiary ? '今天可以休息啦！🌸' : '当前无任务';
+                    taskPanel.innerHTML = `<div class="task-container"><div class="task-header">${headerText}</div><div id="no-task-message">${emptyText}</div></div>`;
                     return;
                 }
                 const key = `trackedTask_${App.state.uniqueId}`;
@@ -502,7 +607,8 @@ const mvuInit = async () => {
                 if (!trackedId || !tasks.some(t => t.id === trackedId)) trackedId = tasks[0].id;
                 const container = document.createElement('div');
                 container.className = 'task-container';
-                container.innerHTML = `<div class="task-header"><span>任务档案</span></div><div class="task-list"></div><div id="task-details-container"></div>`;
+                const headerInner = isDiary ? '<span>✨ 任务手账 ✨</span>' : '<span>任务档案</span>';
+                container.innerHTML = `<div class="task-header">${headerInner}</div><div class="task-list"></div><div id="task-details-container"></div>`;
                 const taskList = container.querySelector('.task-list');
                 tasks.forEach(t => {
                     const label = document.createElement('label');
@@ -561,14 +667,22 @@ const mvuInit = async () => {
                     }
                 }
 
+                const isDiary = (App.state.settings && App.state.settings.theme) === 'diary';
+                const metaHTML = isDiary
+                    ? `<div class="task-detail-row-diary">
+                            <div><div class="task-subsection-title">💖 等级</div><span class="value ${gradeClass}">${task.grade || '无'}</span></div>
+                            <div><div class="task-subsection-title">🎁 奖励</div><span class="value reward-value">${task.reward || '无'}</span></div>
+                       </div>`
+                    : `<div class="task-subsection">
+                            <div class="task-detail-item"><span class="label">推荐等级:</span><span class="value ${gradeClass}">${task.grade || '无'}</span></div>
+                            <div class="task-detail-item"><span class="label">奖励:</span><span class="value reward-value">${task.reward || '无'}</span></div>
+                       </div>`;
+
                 detailsContent.innerHTML = `
-                    <div class="task-subsection">
-                        <div class="task-detail-item"><span class="label">推荐等级:</span><span class="value ${gradeClass}">${task.grade || '无'}</span></div>
-                        <div class="task-detail-item"><span class="label">奖励:</span><span class="value reward-value">${task.reward || '无'}</span></div>
-                    </div>
+                    ${metaHTML}
                     ${stageBarHTML}
                     <div class="task-subsection">
-                        <div class="task-subsection-title">📄 简报</div>
+                        <div class="task-subsection-title">${isDiary ? '📄 任务简报' : '📄 简报'}</div>
                         <p class="task-description">${cleanBrief || '无详细描述'}</p>
                         ${task.clue ? `<div class="task-clue-box"><span class="task-clue-label">🔍 线索：</span>${task.clue}</div>` : ''}
                     </div>
