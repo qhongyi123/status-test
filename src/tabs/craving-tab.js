@@ -10,28 +10,28 @@ const CravingTab = {
             key: 60,
             name: '微燥',
             desc: '开始出现轻微燥热与偶发分心，身体对周围异质能量源略微敏感。',
-            logText: (v, label) => `[状态栏] ${label}达到 ${v}%（微燥阶段），开始出现轻微燥热与偶发分心。`,
+            logText: (v, label) => `${label}达到 ${v}%（微燥阶段），开始出现轻微燥热与偶发分心。`,
         },
         {
             min: 75,
             key: 75,
             name: '明显躁动',
             desc: '注意力显著分散、体温升高、呼吸变浅，需要主动压制或补能缓解。',
-            logText: (v, label) => `[状态栏] ${label}升至 ${v}%（明显躁动阶段），注意力显著分散，亟需补能或压制。`,
+            logText: (v, label) => `${label}升至 ${v}%（明显躁动阶段），注意力显著分散，亟需补能或压制。`,
         },
         {
             min: 90,
             key: 90,
             name: '强烈侵蚀',
             desc: '理智与自制力明显受侵蚀，靠近目标或异质能量源时极易产生冲动反应。',
-            logText: (v, label) => `[状态栏] ${label}达到 ${v}%（强烈侵蚀阶段），理智与自制力开始受到明显影响！`,
+            logText: (v, label) => `${label}达到 ${v}%（强烈侵蚀阶段），理智与自制力开始受到明显影响！`,
         },
         {
             min: 100,
             key: 100,
             name: '过载失控',
             desc: '渴求彻底突破临界点，角色难以维持自我克制，亟待立即干预。',
-            logText: (v, label) => `[状态栏] ${label}达到 ${v}%（过载失控阶段），角色已完全受渴求驱使！`,
+            logText: (v, label) => `${label}达到 ${v}%（过载失控阶段），角色已完全受渴求驱使！`,
         },
     ],
 
@@ -100,7 +100,7 @@ const CravingTab = {
             } catch {}
         } else if (tier.key === 0 && prevKey >= 60) {
             try {
-                await DataStore.mutateStatData(sd => DataStore.appendLog(sd, `[状态栏] ${label}回落至 ${val}%（平稳），此前躁动已缓解。`));
+                await DataStore.mutateStatData(sd => DataStore.appendLog(sd, `${label}回落至 ${val}%（平稳），此前躁动已缓解。`));
             } catch {}
         }
     },

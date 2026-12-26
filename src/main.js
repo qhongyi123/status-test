@@ -847,7 +847,7 @@ const mvuInit = async () => {
                     await DataStore.mutateStatData(sd => {
                         if (sd.主角 && sd.主角.物品栏) delete sd.主角.物品栏[itemName];
                         if (sd.user && sd.user.Inventory) delete sd.user.Inventory[itemName];
-                        DataStore.appendLog(sd, `[状态栏] 丢弃了物品「${itemName}」。`);
+                        DataStore.appendLog(sd, `丢弃了物品「${itemName}」。`);
                     });
                 } catch {
                     DataStore.toast('error', '删除失败，请检查 MvuZod 环境');
