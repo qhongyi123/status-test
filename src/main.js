@@ -366,6 +366,7 @@ const mvuInit = async () => {
                 if (c.homeLogTitle) c.homeLogTitle.textContent = isDiary ? '📖 手账记录' : '📝 日志';
                 if (c.inventoryTitle) c.inventoryTitle.textContent = isDiary ? '👜 小背包' : '🎒 物品栏';
                 if (c.surroundingsTitle) c.surroundingsTitle.textContent = isDiary ? '🌸 身边的人' : '📡 周围';
+                if (App.state.hasVariableData && c.taskPanel) App.ui.renderTaskPanel();
 
                 // 2. 先还原全部节点到标准位置，确保四种主题任意互切 100% 无损
                 const panel = c.statusPanel;
@@ -703,26 +704,121 @@ const mvuInit = async () => {
                     }
                 }
 
-                const isDiary = (App.state.settings && App.state.settings.theme) === 'diary';
-                const metaHTML = isDiary
-                    ? `<div class="task-detail-row-diary">
-                            <div><div class="task-subsection-title">💖 等级</div><span class="value ${gradeClass}">${task.grade || '无'}</span></div>
-                            <div><div class="task-subsection-title">🎁 奖励</div><span class="value reward-value">${task.reward || '无'}</span></div>
-                       </div>`
-                    : `<div class="task-subsection">
-                            <div class="task-detail-item"><span class="label">推荐等级:</span><span class="value ${gradeClass}">${task.grade || '无'}</span></div>
-                            <div class="task-detail-item"><span class="label">奖励:</span><span class="value reward-value">${task.reward || '无'}</span></div>
-                       </div>`;
+                const themeId = (App.state.settings && App.state.settings.theme) || 'sprout';
+                const gradeText = task.grade || '无';
+                const rewardText = task.reward || '无';
+                const briefText = cleanBrief || '无详细描述';
+                const hasClue = Boolean(task.clue && String(task.clue).trim());
+                const clueBtnHTML = hasClue
+                    ? `<button type="button" class="task-clue-btn" aria-expanded="false" title="查看线索" aria-label="查看线索">🔍</button>`
+                    : '';
+                const clueDrawerHTML = hasClue
+                    ? `<div class="task-clue-drawer" hidden><div class="task-clue-box"><span class="task-clue-label">线索：</span>${task.clue}</div></div>`
+                    : '';
 
-                detailsContent.innerHTML = `
-                    ${metaHTML}
-                    ${stageBarHTML}
-                    <div class="task-subsection">
-                        <div class="task-subsection-title">${isDiary ? '📄 任务简报' : '📄 简报'}</div>
-                        <p class="task-description">${cleanBrief || '无详细描述'}</p>
-                        ${task.clue ? `<div class="task-clue-box"><span class="task-clue-label">🔍 线索：</span>${task.clue}</div>` : ''}
-                    </div>
-                `;
+                if (themeId === 'diary') {
+                    // 少女手账：整张粉色多横线手账纸（去内部嵌套框，左上角「任务简报」，右上角标等级，右下角放大镜线索钮）
+                    detailsContent.innerHTML = `
+                        <div class="td-diary ${hasClue ? 'has-clue' : ''}">
+                            <div class="td-diary-header">
+                                <span class="td-diary-title">任务简报</span>
+                                <span class="td-diary-grade ${gradeClass}">💖 等级 · <em class="td-grade-letter">${gradeText}</em></span>
+                            </div>
+                            ${stageBarHTML}
+                            <p class="task-description td-diary-lines">${briefText}</p>
+                            <div class="td-diary-reward">
+                                <span class="td-diary-reward-head">🎁 奖励</span>
+                                <div class="td-diary-reward-body">${rewardText}</div>
+                            </div>
+                            ${clueDrawerHTML}
+                            ${clueBtnHTML}
+                        </div>
+                    `;
+                } else if (themeId === 'dream') {
+                    // 梦幻：无框星夜流光卷轴 + 右下角放大镜线索钮
+                    detailsContent.innerHTML = `
+                        <div class="td-dream ${hasClue ? 'has-clue' : ''}">
+                            <div class="td-dream-crest">
+                                <span class="td-dream-line"></span>
+                                <span class="td-dream-gem ${gradeClass}">✦ 推荐等级 · <em class="td-grade-letter">${gradeText}</em> ✦</span>
+                                <span class="td-dream-line"></span>
+                            </div>
+                            ${stageBarHTML}
+                            <div class="td-dream-section">
+                                <div class="td-dream-label">任务简报</div>
+                                <p class="task-description td-dream-brief">${briefText}</p>
+                            </div>
+                            <div class="td-dream-reward">
+                                <div class="td-dream-reward-head">✦ 奖励</div>
+                                <div class="td-dream-reward-body">${rewardText}</div>
+                            </div>
+                            ${clueDrawerHTML}
+                            ${clueBtnHTML}
+                        </div>
+                    `;
+                } else if (themeId === 'minimal') {
+                    // 简约：零嵌套极简档案树 + 右下角放大镜线索钮
+                    detailsContent.innerHTML = `
+                        <div class="td-minimal ${hasClue ? 'has-clue' : ''}">
+                            <div class="td-min-bar">
+                                <span class="td-min-tag">档案详情</span>
+                                <span class="td-min-grade ${gradeClass}">[ 等级：<em class="td-grade-letter">${gradeText}</em> ]</span>
+                            </div>
+                            ${stageBarHTML}
+                            <div class="td-min-tree">
+                                <div class="td-min-node is-brief">
+                                    <div class="td-min-k">简报</div>
+                                    <div class="td-min-v">${briefText}</div>
+                                </div>
+                                <div class="td-min-node is-reward">
+                                    <div class="td-min-k">奖励</div>
+                                    <div class="td-min-v is-gold">${rewardText}</div>
+                                </div>
+                            </div>
+                            ${clueDrawerHTML}
+                            ${clueBtnHTML}
+                        </div>
+                    `;
+                } else {
+                    // 嫩芽：无外框清爽顶行（去绿框与等级框）+ 简报正文 + 虚线酬劳区 + 右下角放大镜线索钮
+                    detailsContent.innerHTML = `
+                        <div class="td-sprout ${hasClue ? 'has-clue' : ''}">
+                            <div class="td-sprout-head">
+                                <span class="td-sprout-tag">🌿 任务简报</span>
+                                <span class="td-sprout-grade ${gradeClass}">推荐等级 · <em class="td-grade-letter">${gradeText}</em></span>
+                            </div>
+                            ${stageBarHTML}
+                            <p class="task-description td-sprout-brief">${briefText}</p>
+                            <div class="td-sprout-reward">
+                                <div class="td-sprout-reward-k">🎁 奖励</div>
+                                <div class="td-sprout-reward-v">${rewardText}</div>
+                            </div>
+                            ${clueDrawerHTML}
+                            ${clueBtnHTML}
+                        </div>
+                    `;
+                }
+
+                const clueBtn = detailsContent.querySelector('.task-clue-btn');
+                const clueDrawer = detailsContent.querySelector('.task-clue-drawer');
+                if (clueBtn && clueDrawer) {
+                    clueBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const open = clueDrawer.hasAttribute('hidden');
+                        if (open) {
+                            clueDrawer.removeAttribute('hidden');
+                            clueBtn.classList.add('active');
+                            clueBtn.setAttribute('aria-expanded', 'true');
+                            clueBtn.title = '收起线索';
+                        } else {
+                            clueDrawer.setAttribute('hidden', '');
+                            clueBtn.classList.remove('active');
+                            clueBtn.setAttribute('aria-expanded', 'false');
+                            clueBtn.title = '查看线索';
+                        }
+                    });
+                }
+
                 container.innerHTML = '';
                 container.appendChild(detailsContent);
             },

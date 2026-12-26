@@ -255,17 +255,90 @@ body[data-theme="diary"] {
     color: #a08c90;
     padding: 2rem 1rem;
 }
-#status-card-wrapper[data-theme="diary"] .task-detail-row-diary {
-    display: flex;
-    justify-content: space-around;
-    text-align: center;
-    margin-bottom: 0.9rem;
+/* 少女手账任务详情专属形态：整张粉色多横线手账纸（去所有内部嵌套框，左上角「任务简报」、右上角标蜜桃粉等级） */
+#status-card-wrapper[data-theme="diary"] #task-details-content {
+    background-color: #fffcfd;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(255, 175, 200, 0.38) 29px,
+        rgba(255, 175, 200, 0.38) 30px
+    );
+    border: 0;
+    border-top: 1.5px dashed #ffd1df;
+    border-radius: 0 0 14px 14px;
+    margin: 0.2rem 0 0;
+    padding: 0.55rem 0.9rem 0.9rem;
+    box-shadow: none;
 }
-#status-card-wrapper[data-theme="diary"] .task-detail-row-diary .task-subsection-title {
-    border-bottom: 0;
-    margin-bottom: 0.25rem;
-    padding-bottom: 0;
+#status-card-wrapper[data-theme="diary"] .td-diary {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 30px;
+    line-height: 30px;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-title {
     font-family: 'Mochiy Pop One', 'ZCOOL KuaiLe', sans-serif;
+    font-size: 0.86em;
+    font-weight: 700;
+    color: #d94f74;
+    white-space: nowrap;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-grade {
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+    font-size: 0.84em;
+    font-weight: 600;
+    color: #d66586 !important;
+    white-space: nowrap;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-grade .td-grade-letter {
+    color: #e63e70 !important;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-lines {
+    margin: 0;
+    font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+    font-size: 1.08rem;
+    line-height: 30px;
+    color: #6b525e;
+    text-align: left;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-reward {
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-reward-head {
+    font-family: 'Mochiy Pop One', 'ZCOOL KuaiLe', sans-serif;
+    font-size: 0.8em;
+    line-height: 30px;
+    color: #e06a88;
+}
+#status-card-wrapper[data-theme="diary"] .td-diary-reward-body {
+    font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif;
+    font-size: 0.9em;
+    line-height: 30px;
+    color: #c96842;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+#status-card-wrapper[data-theme="diary"] .task-clue-btn {
+    background: #fff4f8;
+    border: 1.5px dashed #ff9ab8;
+    color: #d94f74;
+}
+#status-card-wrapper[data-theme="diary"] .task-clue-btn.active {
+    background: #ff85a2;
+    border-style: solid;
+    border-color: #ff85a2;
+    color: #ffffff;
 }
 #status-card-wrapper[data-theme="diary"] .task-description {
     font-family: 'Ma Shan Zheng', cursive;
@@ -844,11 +917,101 @@ body[data-theme="dream"] {
 #status-card-wrapper[data-theme="dream"] .task-item-summary:hover {
     background: rgba(167, 125, 245, 0.12);
 }
+/* 梦幻任务详情专属形态：去套娃无框星夜流光卷轴 */
 #status-card-wrapper[data-theme="dream"] #task-details-content {
-    background: rgba(14, 8, 28, 0.68);
-    border: 1px solid rgba(186, 154, 255, 0.16);
-    border-radius: 12px;
+    background: radial-gradient(320px 140px at 50% 0%, rgba(167, 125, 245, 0.14), transparent 72%);
+    border: 0;
+    border-top: 1px solid rgba(186, 154, 255, 0.22);
+    border-radius: 0;
+    margin: 0.25rem 0 0;
+    padding: 0.95rem 0.65rem 0.7rem;
     box-shadow: none;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-crest {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(186, 154, 255, 0.45), transparent);
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-gem {
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    color: #d6c4ff !important;
+    background: linear-gradient(135deg, rgba(167, 125, 245, 0.22), rgba(0, 229, 255, 0.12));
+    border: 1px solid rgba(103, 232, 249, 0.36);
+    white-space: nowrap;
+    box-shadow: 0 0 12px rgba(103, 232, 249, 0.14);
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-gem .td-grade-letter {
+    color: #7ceeff !important;
+    text-shadow: 0 0 8px rgba(103, 232, 249, 0.55);
+}
+#status-card-wrapper[data-theme="dream"] .task-clue-btn {
+    background: rgba(34, 21, 64, 0.85);
+    border: 1px solid rgba(103, 232, 249, 0.45);
+    color: #8cf3ff;
+    box-shadow: 0 0 10px rgba(103, 232, 249, 0.18);
+}
+#status-card-wrapper[data-theme="dream"] .task-clue-btn.active {
+    background: linear-gradient(135deg, #a77df5, #00e5ff);
+    border-color: #8cf3ff;
+    box-shadow: 0 0 14px rgba(103, 232, 249, 0.45);
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-label {
+    font-size: 0.75em;
+    letter-spacing: 1.5px;
+    color: #9e8fd0;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-brief {
+    margin: 0;
+    font-size: 0.88em;
+    line-height: 1.78;
+    color: #ece6ff;
+    text-align: left;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-reward {
+    position: relative;
+    padding: 10px 2px 2px;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-reward::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 209, 102, 0.65), rgba(167, 125, 245, 0.28) 65%, transparent);
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-reward-head {
+    font-size: 0.75em;
+    letter-spacing: 1.2px;
+    color: #ffd166;
+    margin-bottom: 4px;
+}
+#status-card-wrapper[data-theme="dream"] .td-dream-reward-body {
+    font-size: 0.86em;
+    font-weight: 400;
+    line-height: 1.72;
+    color: #ffe39e;
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 /* 梦幻专属线索条（紫青星雾琉璃卡片，柔和星辉左光条） */
 #status-card-wrapper[data-theme="dream"] .task-clue-box {
@@ -1288,12 +1451,105 @@ body[data-theme="minimal"] {
     background: rgba(45, 45, 68, 0.85);
     border-left-color: #ffffff;
 }
+/* 简约任务详情专属形态：零嵌套极简档案树（直角索引条 + 左竖线分段树） */
 #status-card-wrapper[data-theme="minimal"] #task-details-content {
-    background: rgba(18, 18, 30, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 4px;
-    margin: 0.4rem 0 0;
+    background: rgba(16, 16, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    margin: 0.45rem 0 0;
+    padding: 0;
     box-shadow: none;
+    overflow: hidden;
+}
+#status-card-wrapper[data-theme="minimal"] .td-minimal {
+    display: flex;
+    flex-direction: column;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: rgba(45, 45, 65, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-tag {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    font-size: 0.76em;
+    color: #9e9ec7;
+    letter-spacing: 0.5px;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-grade {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    font-size: 0.76em;
+    font-weight: 600;
+    color: #9e9ec7 !important;
+    white-space: nowrap;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-grade .td-grade-letter {
+    color: #5fb8d3 !important;
+}
+#status-card-wrapper[data-theme="minimal"] .td-minimal.has-clue .td-min-tree {
+    padding-right: 40px;
+}
+#status-card-wrapper[data-theme="minimal"] .task-clue-btn {
+    right: 8px;
+    bottom: 8px;
+    border-radius: 3px;
+    background: rgba(30, 30, 48, 0.9);
+    border: 1px solid rgba(95, 184, 211, 0.42);
+    color: #7bc9e0;
+    box-shadow: none;
+}
+#status-card-wrapper[data-theme="minimal"] .task-clue-btn.active {
+    background: rgba(95, 184, 211, 0.22);
+    border-color: #5fb8d3;
+    box-shadow: none;
+}
+#status-card-wrapper[data-theme="minimal"] .task-clue-drawer {
+    padding: 0 12px 10px;
+    margin-top: 0;
+}
+#status-card-wrapper[data-theme="minimal"] .td-minimal .task-stage-wrap {
+    padding: 8px 10px 0;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 12px 12px;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-node {
+    padding-left: 10px;
+    border-left: 2px solid rgba(169, 149, 232, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-node.is-reward {
+    border-left-color: #f1c40f;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-node.is-clue {
+    border-left-color: #5fb8d3;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-k {
+    font-family: 'Share Tech Mono', 'Noto Sans SC', monospace;
+    font-size: 0.72em;
+    color: #8a8ab5;
+    letter-spacing: 0.5px;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-v {
+    font-size: 0.84em;
+    line-height: 1.66;
+    color: #e4e4f0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-v.is-gold {
+    color: #f4d672;
+}
+#status-card-wrapper[data-theme="minimal"] .td-min-v.is-cyan {
+    color: #9bd9ec;
 }
 /* 简约专属线索条（暗色终端青边提示框 + 等宽标签） */
 #status-card-wrapper[data-theme="minimal"] .task-clue-box {

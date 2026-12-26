@@ -284,7 +284,7 @@
         .task-item-title { font-weight: 600; font-size: 0.95rem; }
         .task-item-meta { font-size: 0.8rem; color: var(--color-text-light); margin-top: 2px; }
         .task-status-badge { font-size: 0.7rem; padding: 2px 6px; background: #e0e0e0; border-radius: 4px; color: #555; }
-        .active-task-badge { background: var(--color-grade-b); color: white; }
+        .active-task-badge { background: var(--theme-accent, #2ecc71); color: var(--theme-accent-contrast, #ffffff); }
         #task-details-content { display: none; animation: fadeIn 0.5s; padding: 1rem; background-color: var(--theme-surface); border-radius: 8px; margin: 0.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         #task-details-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
@@ -300,6 +300,119 @@
         .value.grade-b { color: var(--color-grade-b); }
         .value.grade-a { color: var(--color-grade-a); }
         .value.grade-s { color: var(--color-grade-s); }
+
+        /* 通用角落放大镜线索按钮与展开抽屉（四套主题统一交互，各自配色） */
+        .td-sprout, .td-diary, .td-dream, .td-minimal {
+            position: relative;
+        }
+        .td-sprout.has-clue, .td-diary.has-clue, .td-dream.has-clue {
+            padding-bottom: 6px;
+        }
+        .task-clue-btn {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            line-height: 1;
+            cursor: pointer;
+            background: var(--theme-accent-soft, rgba(46, 204, 113, 0.14));
+            border: 1px solid var(--theme-accent-border, rgba(46, 204, 113, 0.34));
+            color: var(--theme-accent-text, #1f7a46);
+            box-shadow: 0 2px 6px var(--theme-shadow, rgba(0, 0, 0, 0.08));
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            z-index: 2;
+        }
+        .task-clue-btn:hover {
+            transform: scale(1.08);
+            border-color: var(--theme-accent, #2ecc71);
+        }
+        .task-clue-btn.active {
+            background: var(--theme-accent, #2ecc71);
+            border-color: var(--theme-accent, #2ecc71);
+            box-shadow: 0 0 0 3px var(--theme-accent-ring, rgba(46, 204, 113, 0.22));
+        }
+        .task-clue-drawer {
+            margin-top: 8px;
+            padding-right: 36px;
+            animation: fadeIn 0.22s ease;
+        }
+        .task-clue-drawer[hidden] {
+            display: none !important;
+        }
+        .td-sprout.has-clue .td-sprout-reward-v,
+        .td-diary.has-clue .td-diary-reward-body,
+        .td-dream.has-clue .td-dream-reward-body {
+            padding-right: 36px;
+        }
+
+        /* 任务详情 · 嫩芽专属形态（去绿框与等级框，极简清新纸面） */
+        .td-sprout {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .td-sprout-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 0 2px 6px;
+            border-bottom: 1px solid rgba(46, 204, 113, 0.22);
+        }
+        .td-sprout-tag {
+            font-size: 0.86em;
+            font-weight: 700;
+            color: #276741;
+            white-space: nowrap;
+        }
+        .td-grade-letter {
+            font-style: normal;
+            font-weight: 800;
+            color: var(--theme-accent-text, #1c8549);
+        }
+        .td-sprout-grade {
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #4b8262;
+            white-space: nowrap;
+        }
+        .td-sprout-grade .td-grade-letter {
+            color: #1c8f4d;
+        }
+        .td-sprout-brief {
+            margin: 0;
+            padding: 0 2px;
+            font-size: 0.88em;
+            line-height: 1.72;
+            color: var(--color-text-dark);
+        }
+        .td-sprout-reward {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px 2px 2px;
+            border-top: 1px dashed rgba(46, 204, 113, 0.28);
+        }
+        .td-sprout-reward-k {
+            font-size: 0.78em;
+            font-weight: 700;
+            color: #b77416;
+        }
+        .td-sprout-reward-v {
+            font-size: 0.86em;
+            font-weight: 500;
+            line-height: 1.65;
+            color: #8f5710;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
         #no-task-message { text-align: center; color: var(--color-text-light); padding: 1.5rem; }
 
         /* 9. 设置面板与人物面板通用弹窗 */
