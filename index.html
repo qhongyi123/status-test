@@ -108,6 +108,8 @@
             background: var(--bg-content); border-radius: 18px;
             padding: 1.5rem; position: relative; z-index: 1;
             contain: layout style;
+            container-type: inline-size;
+            container-name: statusCard;
         }
         .status-card.perf-mode { backdrop-filter: none !important; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
         .status-card.perf-mode::before { display: none !important; animation: none !important; }
@@ -1826,6 +1828,15 @@
     .dream-cb-unit.enemy .dream-cb-track { justify-content: flex-start; }
     .dream-cb-att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container statusCard (max-width: 430px) {
+    .dream-cb-wings { grid-template-columns: 1fr; gap: 10px; }
+    .dream-cb-axis { height: 1px; width: 100%; background: linear-gradient(90deg, transparent, rgba(186, 154, 255, 0.35), transparent); }
+    .dream-cb-wing.enemy .dream-cb-wing-head,
+    .dream-cb-wing.enemy .dream-cb-empty { text-align: left; }
+    .dream-cb-unit.enemy .dream-cb-unit-row { flex-direction: row; }
+    .dream-cb-unit.enemy .dream-cb-track { justify-content: flex-start; }
+    .dream-cb-att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .dream-cb-att-pill {
     display: flex;
     flex-direction: column;
@@ -1947,6 +1958,9 @@
     align-items: start;
 }
 @media (max-width: 500px) {
+    .min-cb-grid { grid-template-columns: 1fr; }
+}
+@container statusCard (max-width: 460px) {
     .min-cb-grid { grid-template-columns: 1fr; }
 }
 .min-cb-col-roster {
@@ -2758,7 +2772,7 @@ body[data-theme="dream"] {
 
 #status-card-wrapper[data-theme="dream"] {
     font-family: 'Noto Sans SC', 'Poppins', sans-serif !important;
-    max-width: max(var(--card-max-width), 660px);
+    max-width: var(--card-max-width);
     margin-top: 44px !important;
     background:
         radial-gradient(460px 260px at 50% 6%, rgba(167, 125, 245, 0.22), transparent 65%),
@@ -3384,8 +3398,22 @@ body[data-theme="dream"] {
     box-shadow: 0 0 6px rgba(255, 123, 156, 0.52);
 }
 
-/* 梦幻窄屏自适应（丝滑折叠，绝不挤坏） */
+/* 梦幻窄屏及窄面板自适应（丝滑折叠，绝不挤坏） */
 @media (max-width: 560px) {
+    #status-card-wrapper[data-theme="dream"] .dream-astrolabe {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0.75rem;
+    }
+    #status-card-wrapper[data-theme="dream"] .dream-orb-center {
+        grid-column: 1 / -1;
+        order: -1;
+        max-width: none;
+    }
+    #status-card-wrapper[data-theme="dream"] .dream-bento {
+        grid-template-columns: 1fr;
+    }
+}
+@container statusCard (max-width: 490px) {
     #status-card-wrapper[data-theme="dream"] .dream-astrolabe {
         grid-template-columns: 1fr 1fr;
         row-gap: 0.75rem;
@@ -3456,7 +3484,7 @@ body[data-theme="minimal"] {
 }
 #status-card-wrapper[data-theme="minimal"] {
     font-family: 'Noto Sans SC', sans-serif !important;
-    max-width: max(var(--card-max-width), 660px);
+    max-width: var(--card-max-width);
     background: rgba(20, 20, 35, 0.92) !important;
     border: 1px solid rgba(169, 149, 232, 0.3) !important;
     border-radius: 6px !important;
@@ -3541,6 +3569,25 @@ body[data-theme="minimal"] {
     }
     #status-card-wrapper[data-theme="minimal"] .minimal-col-left .identity .tags-container {
         justify-content: center;
+    }
+}
+@container statusCard (max-width: 460px) {
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status.active {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    #status-card-wrapper[data-theme="minimal"] .minimal-col-left .header {
+        flex-direction: row;
+        text-align: left;
+    }
+    #status-card-wrapper[data-theme="minimal"] .minimal-col-left .identity {
+        margin-left: 0.85rem;
+        margin-top: 0;
+        align-items: flex-start;
+    }
+    #status-card-wrapper[data-theme="minimal"] .minimal-col-left .identity .tags-container {
+        justify-content: flex-start;
     }
 }
 
@@ -4136,6 +4183,49 @@ const DataStore = {
         sd.小手机.近期动态 = sd.小手机.近期动态.slice(0, 12);
     },
 
+    getHostUserName() {
+        const frames = [window];
+        try { if (window.parent && window.parent !== window) frames.push(window.parent); } catch {}
+        try { if (window.top && window.top !== window && window.top !== window.parent) frames.push(window.top); } catch {}
+        const normalize = (v) => {
+            if (typeof v !== 'string') return '';
+            const s = v.trim();
+            if (!s || s === '{{user}}' || s === '未知') return '';
+            return s;
+        };
+        for (const f of frames) {
+            try {
+                const st = f.SillyTavern;
+                const ctx = st && typeof st.getContext === 'function' ? st.getContext() : null;
+                if (ctx) {
+                    const n1 = normalize(ctx.name1);
+                    if (n1) return n1;
+                    if (ctx.persona && typeof ctx.persona === 'object') {
+                        const pn = normalize(ctx.persona.name);
+                        if (pn) return pn;
+                    }
+                    if (typeof ctx.substituteParams === 'function') {
+                        const sub = normalize(ctx.substituteParams('{{user}}'));
+                        if (sub) return sub;
+                    }
+                }
+            } catch {}
+            try {
+                if (typeof f.substituteParams === 'function') {
+                    const sub = normalize(f.substituteParams('{{user}}'));
+                    if (sub) return sub;
+                }
+            } catch {}
+            try {
+                if (f.TavernHelper && typeof f.TavernHelper.substitudeMacros === 'function') {
+                    const sub = normalize(f.TavernHelper.substitudeMacros('{{user}}'));
+                    if (sub) return sub;
+                }
+            } catch {}
+        }
+        return '';
+    },
+
     toast(type, msg) {
         if (typeof toastr !== 'undefined' && typeof toastr[type] === 'function') {
             toastr[type](msg);
@@ -4145,9 +4235,13 @@ const DataStore = {
 
 /* === 数据解析器：将原始 stat_data 转为前端统一视图模型 === */
 const Parser = {
-    cleanStr(str) {
+    cleanStr(str, hostUserName) {
         if (typeof str !== 'string') return str;
-        return str.replace(/__DOT__/g, '.').replace(/__SPACE__/g, ' ');
+        let out = str.replace(/__DOT__/g, '.').replace(/__SPACE__/g, ' ');
+        if (hostUserName) {
+            out = out.replace(/\{\{user\}\}/gi, hostUserName);
+        }
+        return out;
     },
 
     deriveRelation(relField, favorability) {
@@ -4172,7 +4266,10 @@ const Parser = {
         };
         if (!data) return p;
 
-        const clean = this.cleanStr;
+        const hostUserName = (typeof DataStore !== 'undefined' && typeof DataStore.getHostUserName === 'function')
+            ? DataStore.getHostUserName()
+            : '';
+        const clean = (s) => this.cleanStr(s, hostUserName);
         const u = data.主角 || data.user || {};
         const docNew = u.引欲体系;
         const docOld = u.DOC || {};
@@ -4197,8 +4294,11 @@ const Parser = {
             });
         });
 
+        const rawVarName = clean(u.姓名 !== undefined ? u.姓名 : u.name);
+        const displayName = hostUserName || rawVarName;
         p.user = {
-            name: clean(u.姓名 !== undefined ? u.姓名 : u.name),
+            name: displayName,
+            varName: rawVarName,
             identity: clean(u.真实身份 !== undefined ? u.真实身份 : u.identity),
             fakeIdentity: clean(u.伪装身份 !== undefined ? u.伪装身份 : u.fake_identity),
             bodyState: clean(u.身体状态 !== undefined ? u.身体状态 : u.body_state),
@@ -4770,6 +4870,7 @@ const CombatTab = {
         const allies = Object.entries((combat && combat.allies) || {});
         const enemies = Object.entries((combat && combat.enemies) || {});
         const uName = String((user && user.name) || '').trim();
+        const uVarName = String((user && user.varName) || '').trim();
         const doc = (user && user.doc) || {};
 
         const calcSide = (list, isAlly) => {
@@ -4777,7 +4878,7 @@ const CombatTab = {
             for (const [name, rawLv] of list) {
                 const lv = String(rawLv || '无').trim();
                 let pw = typeof this.LEVEL_POWER[lv] === 'number' ? this.LEVEL_POWER[lv] : 1;
-                if (isAlly && uName && name === uName) {
+                if (isAlly && ((uName && name === uName) || (uVarName && name === uVarName))) {
                     const prog = Math.max(0, Math.min(100, Number(user.powerPercent || 0)));
                     pw *= (0.85 + 0.3 * prog / 100);
                     if (doc.dpState === '未觉醒' || doc.dpState === '空置') {
@@ -5339,6 +5440,8 @@ const mvuInit = async () => {
             pendingDeleteItem: null,
             awaitingPollTimer: null,
             awaitingPollStartedAt: 0,
+            hostNameWatcherTimer: null,
+            lastHostUserName: '',
         },
         elements: {
             root: document.documentElement,
@@ -6329,8 +6432,29 @@ const mvuInit = async () => {
             }, delay);
         },
 
+        startHostNameWatcher() {
+            if (this.state.hostNameWatcherTimer) return;
+            this.state.lastHostUserName = DataStore.getHostUserName();
+            this.state.hostNameWatcherTimer = setInterval(() => {
+                if (document.hidden) return;
+                const cur = DataStore.getHostUserName();
+                if (cur && cur !== this.state.lastHostUserName) {
+                    this.state.lastHostUserName = cur;
+                    this.refreshData();
+                }
+            }, 1200);
+        },
+
+        stopHostNameWatcher() {
+            if (this.state.hostNameWatcherTimer) {
+                clearInterval(this.state.hostNameWatcherTimer);
+                this.state.hostNameWatcherTimer = null;
+            }
+        },
+
         refreshData(eventData) {
             const rawVarData = DataStore.readStatData(eventData);
+            this.state.lastHostUserName = DataStore.getHostUserName() || this.state.lastHostUserName;
             this.state.hasVariableData = this.hasStartedStoryData(rawVarData);
             if (this.state.hasVariableData) {
                 this.state.awaitingPollStartedAt = 0;
@@ -6339,8 +6463,14 @@ const mvuInit = async () => {
                 this.scheduleAwaitingPoll();
             }
             this.state.parsedData = Parser.parseData(rawVarData || {});
+            const prevUniqueId = this.state.uniqueId;
             if (this.state.parsedData.user.name) {
                 this.state.uniqueId = this.state.parsedData.user.name.replace(/\s/g, '');
+            }
+            if (this.state.db && this.state.uniqueId && this.state.uniqueId !== prevUniqueId) {
+                this.db.load(this.state.uniqueId).then(file => {
+                    if (file) this.ui.updateAvatar(file);
+                }).catch(() => {});
             }
             if (this.state.hasVariableData && this.state.parsedData.user.doc && this.state.parsedData.user.doc.status) {
                 CravingTab.checkAndLogThreshold(
@@ -6487,14 +6617,32 @@ const mvuInit = async () => {
                         this.refreshData(data);
                     });
                 } catch {}
+                try {
+                    const te = typeof tavern_events !== 'undefined' ? tavern_events : (window.parent && window.parent.tavern_events);
+                    const personaEvents = [
+                        te && te.PERSONA_CHANGED,
+                        te && te.USER_AVATAR_UPDATED,
+                        te && te.SETTINGS_UPDATED,
+                        te && te.CHAT_CHANGED,
+                        'persona_changed',
+                        'user_avatar_updated',
+                    ].filter(Boolean);
+                    Array.from(new Set(personaEvents)).forEach(evtName => {
+                        try { eventOn(evtName, () => this.refreshData()); } catch {}
+                    });
+                } catch {}
                 window.addEventListener('message', e => {
                     if (e && e.data && e.data.type === 'garden:stat_data_updated') {
                         this.refreshData(e.data.payload);
                     }
                 });
-                window.addEventListener('beforeunload', () => this.stopAwaitingPoll());
+                window.addEventListener('beforeunload', () => {
+                    this.stopAwaitingPoll();
+                    this.stopHostNameWatcher();
+                });
                 this.tabs.renderBar();
                 this.refreshData();
+                this.startHostNameWatcher();
                 this.settings.load();
                 this.bindEvents();
                 await this.db.init();

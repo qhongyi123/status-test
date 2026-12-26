@@ -103,6 +103,8 @@
             background: var(--bg-content); border-radius: 18px;
             padding: 1.5rem; position: relative; z-index: 1;
             contain: layout style;
+            container-type: inline-size;
+            container-name: statusCard;
         }
         .status-card.perf-mode { backdrop-filter: none !important; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
         .status-card.perf-mode::before { display: none !important; animation: none !important; }

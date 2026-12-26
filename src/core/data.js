@@ -117,6 +117,49 @@ const DataStore = {
         sd.小手机.近期动态 = sd.小手机.近期动态.slice(0, 12);
     },
 
+    getHostUserName() {
+        const frames = [window];
+        try { if (window.parent && window.parent !== window) frames.push(window.parent); } catch {}
+        try { if (window.top && window.top !== window && window.top !== window.parent) frames.push(window.top); } catch {}
+        const normalize = (v) => {
+            if (typeof v !== 'string') return '';
+            const s = v.trim();
+            if (!s || s === '{{user}}' || s === '未知') return '';
+            return s;
+        };
+        for (const f of frames) {
+            try {
+                const st = f.SillyTavern;
+                const ctx = st && typeof st.getContext === 'function' ? st.getContext() : null;
+                if (ctx) {
+                    const n1 = normalize(ctx.name1);
+                    if (n1) return n1;
+                    if (ctx.persona && typeof ctx.persona === 'object') {
+                        const pn = normalize(ctx.persona.name);
+                        if (pn) return pn;
+                    }
+                    if (typeof ctx.substituteParams === 'function') {
+                        const sub = normalize(ctx.substituteParams('{{user}}'));
+                        if (sub) return sub;
+                    }
+                }
+            } catch {}
+            try {
+                if (typeof f.substituteParams === 'function') {
+                    const sub = normalize(f.substituteParams('{{user}}'));
+                    if (sub) return sub;
+                }
+            } catch {}
+            try {
+                if (f.TavernHelper && typeof f.TavernHelper.substitudeMacros === 'function') {
+                    const sub = normalize(f.TavernHelper.substitudeMacros('{{user}}'));
+                    if (sub) return sub;
+                }
+            } catch {}
+        }
+        return '';
+    },
+
     toast(type, msg) {
         if (typeof toastr !== 'undefined' && typeof toastr[type] === 'function') {
             toastr[type](msg);

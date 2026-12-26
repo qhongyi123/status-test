@@ -451,7 +451,7 @@ body[data-theme="dream"] {
 
 #status-card-wrapper[data-theme="dream"] {
     font-family: 'Noto Sans SC', 'Poppins', sans-serif !important;
-    max-width: max(var(--card-max-width), 660px);
+    max-width: var(--card-max-width);
     margin-top: 44px !important;
     background:
         radial-gradient(460px 260px at 50% 6%, rgba(167, 125, 245, 0.22), transparent 65%),
@@ -1077,8 +1077,22 @@ body[data-theme="dream"] {
     box-shadow: 0 0 6px rgba(255, 123, 156, 0.52);
 }
 
-/* 梦幻窄屏自适应（丝滑折叠，绝不挤坏） */
+/* 梦幻窄屏及窄面板自适应（丝滑折叠，绝不挤坏） */
 @media (max-width: 560px) {
+    #status-card-wrapper[data-theme="dream"] .dream-astrolabe {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0.75rem;
+    }
+    #status-card-wrapper[data-theme="dream"] .dream-orb-center {
+        grid-column: 1 / -1;
+        order: -1;
+        max-width: none;
+    }
+    #status-card-wrapper[data-theme="dream"] .dream-bento {
+        grid-template-columns: 1fr;
+    }
+}
+@container statusCard (max-width: 490px) {
     #status-card-wrapper[data-theme="dream"] .dream-astrolabe {
         grid-template-columns: 1fr 1fr;
         row-gap: 0.75rem;
@@ -1149,7 +1163,7 @@ body[data-theme="minimal"] {
 }
 #status-card-wrapper[data-theme="minimal"] {
     font-family: 'Noto Sans SC', sans-serif !important;
-    max-width: max(var(--card-max-width), 660px);
+    max-width: var(--card-max-width);
     background: rgba(20, 20, 35, 0.92) !important;
     border: 1px solid rgba(169, 149, 232, 0.3) !important;
     border-radius: 6px !important;
@@ -1234,6 +1248,25 @@ body[data-theme="minimal"] {
     }
     #status-card-wrapper[data-theme="minimal"] .minimal-col-left .identity .tags-container {
         justify-content: center;
+    }
+}
+@container statusCard (max-width: 460px) {
+    #status-card-wrapper[data-theme="minimal"] #tab-panel-status.active {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    #status-card-wrapper[data-theme="minimal"] .minimal-col-left .header {
+        flex-direction: row;
+        text-align: left;
+    }
+    #status-card-wrapper[data-theme="minimal"] .minimal-col-left .identity {
+        margin-left: 0.85rem;
+        margin-top: 0;
+        align-items: flex-start;
+    }
+    #status-card-wrapper[data-theme="minimal"] .minimal-col-left .identity .tags-container {
+        justify-content: flex-start;
     }
 }
 

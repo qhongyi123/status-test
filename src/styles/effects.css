@@ -801,6 +801,15 @@
     .dream-cb-unit.enemy .dream-cb-track { justify-content: flex-start; }
     .dream-cb-att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container statusCard (max-width: 430px) {
+    .dream-cb-wings { grid-template-columns: 1fr; gap: 10px; }
+    .dream-cb-axis { height: 1px; width: 100%; background: linear-gradient(90deg, transparent, rgba(186, 154, 255, 0.35), transparent); }
+    .dream-cb-wing.enemy .dream-cb-wing-head,
+    .dream-cb-wing.enemy .dream-cb-empty { text-align: left; }
+    .dream-cb-unit.enemy .dream-cb-unit-row { flex-direction: row; }
+    .dream-cb-unit.enemy .dream-cb-track { justify-content: flex-start; }
+    .dream-cb-att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .dream-cb-att-pill {
     display: flex;
     flex-direction: column;
@@ -922,6 +931,9 @@
     align-items: start;
 }
 @media (max-width: 500px) {
+    .min-cb-grid { grid-template-columns: 1fr; }
+}
+@container statusCard (max-width: 460px) {
     .min-cb-grid { grid-template-columns: 1fr; }
 }
 .min-cb-col-roster {

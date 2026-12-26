@@ -40,6 +40,7 @@ const CombatTab = {
         const allies = Object.entries((combat && combat.allies) || {});
         const enemies = Object.entries((combat && combat.enemies) || {});
         const uName = String((user && user.name) || '').trim();
+        const uVarName = String((user && user.varName) || '').trim();
         const doc = (user && user.doc) || {};
 
         const calcSide = (list, isAlly) => {
@@ -47,7 +48,7 @@ const CombatTab = {
             for (const [name, rawLv] of list) {
                 const lv = String(rawLv || '无').trim();
                 let pw = typeof this.LEVEL_POWER[lv] === 'number' ? this.LEVEL_POWER[lv] : 1;
-                if (isAlly && uName && name === uName) {
+                if (isAlly && ((uName && name === uName) || (uVarName && name === uVarName))) {
                     const prog = Math.max(0, Math.min(100, Number(user.powerPercent || 0)));
                     pw *= (0.85 + 0.3 * prog / 100);
                     if (doc.dpState === '未觉醒' || doc.dpState === '空置') {

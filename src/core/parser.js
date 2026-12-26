@@ -1,8 +1,12 @@
 /* === 数据解析器：将原始 stat_data 转为前端统一视图模型 === */
 const Parser = {
-    cleanStr(str) {
+    cleanStr(str, hostUserName) {
         if (typeof str !== 'string') return str;
-        return str.replace(/__DOT__/g, '.').replace(/__SPACE__/g, ' ');
+        let out = str.replace(/__DOT__/g, '.').replace(/__SPACE__/g, ' ');
+        if (hostUserName) {
+            out = out.replace(/\{\{user\}\}/gi, hostUserName);
+        }
+        return out;
     },
 
     deriveRelation(relField, favorability) {
@@ -27,7 +31,10 @@ const Parser = {
         };
         if (!data) return p;
 
-        const clean = this.cleanStr;
+        const hostUserName = (typeof DataStore !== 'undefined' && typeof DataStore.getHostUserName === 'function')
+            ? DataStore.getHostUserName()
+            : '';
+        const clean = (s) => this.cleanStr(s, hostUserName);
         const u = data.主角 || data.user || {};
         const docNew = u.引欲体系;
         const docOld = u.DOC || {};
@@ -52,8 +59,11 @@ const Parser = {
             });
         });
 
+        const rawVarName = clean(u.姓名 !== undefined ? u.姓名 : u.name);
+        const displayName = hostUserName || rawVarName;
         p.user = {
-            name: clean(u.姓名 !== undefined ? u.姓名 : u.name),
+            name: displayName,
+            varName: rawVarName,
             identity: clean(u.真实身份 !== undefined ? u.真实身份 : u.identity),
             fakeIdentity: clean(u.伪装身份 !== undefined ? u.伪装身份 : u.fake_identity),
             bodyState: clean(u.身体状态 !== undefined ? u.身体状态 : u.body_state),

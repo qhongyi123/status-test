@@ -58,6 +58,8 @@ const mvuInit = async () => {
             pendingDeleteItem: null,
             awaitingPollTimer: null,
             awaitingPollStartedAt: 0,
+            hostNameWatcherTimer: null,
+            lastHostUserName: '',
         },
         elements: {
             root: document.documentElement,
@@ -1048,8 +1050,29 @@ const mvuInit = async () => {
             }, delay);
         },
 
+        startHostNameWatcher() {
+            if (this.state.hostNameWatcherTimer) return;
+            this.state.lastHostUserName = DataStore.getHostUserName();
+            this.state.hostNameWatcherTimer = setInterval(() => {
+                if (document.hidden) return;
+                const cur = DataStore.getHostUserName();
+                if (cur && cur !== this.state.lastHostUserName) {
+                    this.state.lastHostUserName = cur;
+                    this.refreshData();
+                }
+            }, 1200);
+        },
+
+        stopHostNameWatcher() {
+            if (this.state.hostNameWatcherTimer) {
+                clearInterval(this.state.hostNameWatcherTimer);
+                this.state.hostNameWatcherTimer = null;
+            }
+        },
+
         refreshData(eventData) {
             const rawVarData = DataStore.readStatData(eventData);
+            this.state.lastHostUserName = DataStore.getHostUserName() || this.state.lastHostUserName;
             this.state.hasVariableData = this.hasStartedStoryData(rawVarData);
             if (this.state.hasVariableData) {
                 this.state.awaitingPollStartedAt = 0;
@@ -1058,8 +1081,14 @@ const mvuInit = async () => {
                 this.scheduleAwaitingPoll();
             }
             this.state.parsedData = Parser.parseData(rawVarData || {});
+            const prevUniqueId = this.state.uniqueId;
             if (this.state.parsedData.user.name) {
                 this.state.uniqueId = this.state.parsedData.user.name.replace(/\s/g, '');
+            }
+            if (this.state.db && this.state.uniqueId && this.state.uniqueId !== prevUniqueId) {
+                this.db.load(this.state.uniqueId).then(file => {
+                    if (file) this.ui.updateAvatar(file);
+                }).catch(() => {});
             }
             if (this.state.hasVariableData && this.state.parsedData.user.doc && this.state.parsedData.user.doc.status) {
                 CravingTab.checkAndLogThreshold(
@@ -1206,14 +1235,32 @@ const mvuInit = async () => {
                         this.refreshData(data);
                     });
                 } catch {}
+                try {
+                    const te = typeof tavern_events !== 'undefined' ? tavern_events : (window.parent && window.parent.tavern_events);
+                    const personaEvents = [
+                        te && te.PERSONA_CHANGED,
+                        te && te.USER_AVATAR_UPDATED,
+                        te && te.SETTINGS_UPDATED,
+                        te && te.CHAT_CHANGED,
+                        'persona_changed',
+                        'user_avatar_updated',
+                    ].filter(Boolean);
+                    Array.from(new Set(personaEvents)).forEach(evtName => {
+                        try { eventOn(evtName, () => this.refreshData()); } catch {}
+                    });
+                } catch {}
                 window.addEventListener('message', e => {
                     if (e && e.data && e.data.type === 'garden:stat_data_updated') {
                         this.refreshData(e.data.payload);
                     }
                 });
-                window.addEventListener('beforeunload', () => this.stopAwaitingPoll());
+                window.addEventListener('beforeunload', () => {
+                    this.stopAwaitingPoll();
+                    this.stopHostNameWatcher();
+                });
                 this.tabs.renderBar();
                 this.refreshData();
+                this.startHostNameWatcher();
                 this.settings.load();
                 this.bindEvents();
                 await this.db.init();
