@@ -686,20 +686,20 @@
     line-height: 1;
 }
 
-/* === 溢出标签环形轮盘选择器（点击 ··· 切出，四套主题自适应） === */
+/* === 溢出标签极简环形扇区轮盘（纯文字无图标 · 四套主题自适应） === */
 .tab-wheel-overlay {
     position: absolute;
     inset: 0;
     z-index: 80;
     border-radius: inherit;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 26px;
+    padding-top: 24px;
     opacity: 0;
-    transition: opacity 0.18s ease;
+    transition: opacity 0.16s ease;
     box-sizing: border-box;
 }
 .tab-wheel-overlay[hidden] {
@@ -710,23 +710,55 @@
 }
 .tab-wheel-stage {
     position: relative;
-    width: var(--wheel-size, 236px);
-    height: var(--wheel-size, 236px);
     flex-shrink: 0;
+    transform: scale(0.92);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.tab-wheel-ring {
-    position: absolute;
-    inset: 14px;
-    border-radius: 50%;
-    border: 1.5px dashed var(--theme-accent-border-strong, rgba(46, 204, 113, 0.45));
-    background: radial-gradient(circle, var(--theme-accent-soft, rgba(46, 204, 113, 0.08)) 0%, transparent 72%);
+.tab-wheel-overlay.open .tab-wheel-stage {
+    transform: scale(1);
+}
+.tab-wheel-svg {
+    display: block;
+    filter: drop-shadow(0 8px 22px var(--theme-shadow, rgba(0, 0, 0, 0.14)));
+}
+.wheel-sector {
+    cursor: pointer;
+    outline: none;
+}
+.wheel-sector-bg {
+    fill: var(--theme-surface, #ffffff);
+    stroke: var(--theme-accent-border, rgba(46, 204, 113, 0.28));
+    stroke-width: 1.2;
+    transition: fill 0.14s ease, stroke 0.14s ease;
+}
+.wheel-sector:hover .wheel-sector-bg,
+.wheel-sector:focus-visible .wheel-sector-bg {
+    fill: var(--theme-accent-soft, rgba(46, 204, 113, 0.18));
+    stroke: var(--theme-accent, #2ecc71);
+}
+.wheel-sector.active .wheel-sector-bg {
+    fill: var(--theme-accent, #2ecc71);
+    stroke: var(--theme-accent, #2ecc71);
+}
+.wheel-sector-text {
+    font-family: var(--font-main, inherit);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--color-text-dark, #2d3e33);
     pointer-events: none;
+    user-select: none;
+    transition: fill 0.14s ease;
 }
-.tab-wheel-ring-inner {
-    position: absolute;
-    inset: 52px;
-    border-radius: 50%;
-    border: 1px solid var(--theme-divider, rgba(0, 0, 0, 0.08));
+.wheel-sector:hover .wheel-sector-text {
+    fill: var(--theme-accent-text, #1f7a46);
+}
+.wheel-sector.active .wheel-sector-text {
+    fill: var(--theme-accent-contrast, #ffffff);
+}
+.wheel-sector-dot {
+    fill: #e53935;
+    stroke: #ffffff;
+    stroke-width: 1.2;
     pointer-events: none;
 }
 .tab-wheel-hub {
@@ -734,105 +766,31 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 68px;
-    height: 68px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    border: 1.5px solid var(--theme-accent-border-strong, #2ecc71);
+    border: 1.2px solid var(--theme-accent-border, rgba(46, 204, 113, 0.35));
     background: var(--theme-surface, #ffffff);
-    color: var(--color-text-dark);
-    box-shadow: 0 6px 18px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+    color: var(--color-text-light, #667c6e);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1px;
     cursor: pointer;
-    font-family: inherit;
-    transition: transform 0.16s ease, border-color 0.16s ease;
-    z-index: 3;
+    box-shadow: 0 3px 10px var(--theme-shadow, rgba(0, 0, 0, 0.10));
+    transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 .tab-wheel-hub:hover {
-    transform: translate(-50%, -50%) scale(1.06);
-    border-color: var(--theme-accent, #2ecc71);
-}
-.tab-wheel-hub-x {
-    font-size: 0.92rem;
-    font-weight: 700;
-    line-height: 1;
+    transform: translate(-50%, -50%) scale(1.07);
     color: var(--theme-accent-text, #1f7a46);
-}
-.tab-wheel-hub-sub {
-    font-size: 0.62rem;
-    color: var(--color-text-light);
-    white-space: nowrap;
-}
-.tab-wheel-node {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 60px;
-    height: 60px;
-    margin-left: -30px;
-    margin-top: -30px;
-    border-radius: 50%;
-    border: 1.5px solid var(--theme-accent-border, rgba(46, 204, 113, 0.35));
-    background: var(--theme-surface, #ffffff);
-    color: var(--color-text-dark);
-    box-shadow: 0 4px 14px var(--theme-shadow, rgba(0, 0, 0, 0.12));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    cursor: pointer;
-    font-family: inherit;
-    transform: translate(0, 0) scale(0.45);
-    opacity: 0;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, border-color 0.15s ease, background 0.15s ease;
-    z-index: 2;
-}
-.tab-wheel-overlay.open .tab-wheel-node {
-    transform: translate(var(--wx), var(--wy)) scale(1);
-    opacity: 1;
-}
-.tab-wheel-overlay.open .tab-wheel-node:hover {
-    transform: translate(var(--wx), var(--wy)) scale(1.1);
     border-color: var(--theme-accent, #2ecc71);
-    z-index: 4;
-}
-.tab-wheel-node.active {
-    background: var(--theme-accent-soft, rgba(46, 204, 113, 0.16));
-    border-color: var(--theme-accent, #2ecc71);
-    box-shadow: 0 0 0 3px var(--theme-accent-ring, rgba(46, 204, 113, 0.22)), 0 6px 16px var(--theme-shadow, rgba(0, 0, 0, 0.12));
-}
-.tab-wheel-ico {
-    font-size: 1rem;
-    line-height: 1;
-}
-.tab-wheel-lbl {
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1.1;
-    white-space: nowrap;
-}
-.tab-wheel-badge {
-    position: absolute;
-    top: -3px;
-    left: -3px;
-    font-size: 0.62rem;
-    font-weight: 700;
-    min-width: 16px;
-    height: 16px;
-    line-height: 16px;
-    padding: 0 4px;
-    border-radius: 999px;
-    background: var(--theme-accent, #2ecc71);
-    color: var(--theme-accent-contrast, #ffffff);
 }
 .status-card.perf-mode .tab-wheel-overlay {
     backdrop-filter: none;
 }
-.status-card.perf-mode .tab-wheel-node {
+.status-card.perf-mode .tab-wheel-stage {
     transition: none;
 }
 .bookmark-tab {
@@ -4218,83 +4176,109 @@ body[data-theme="sprout"] {
 }
 
 /* ==========================================================================
-   四套主题专属轮盘选择器风格（少女手账 / 梦幻星盘 / 简约雷达）
+   四套主题极简环形扇区轮盘配色（无图标、利落一体圆环）
    ========================================================================== */
 #status-card-wrapper[data-theme="diary"] .tab-wheel-overlay {
-    background: rgba(255, 244, 248, 0.84);
+    background: rgba(255, 245, 249, 0.72);
 }
-#status-card-wrapper[data-theme="diary"] .tab-wheel-ring {
-    border: 2px dashed #ff9ebb;
-    background: radial-gradient(circle, rgba(255, 133, 162, 0.12) 0%, transparent 72%);
+#status-card-wrapper[data-theme="diary"] .wheel-sector-bg {
+    fill: #ffffff;
+    stroke: #ffc4d6;
 }
-#status-card-wrapper[data-theme="diary"] .tab-wheel-node {
-    border: 1.5px dashed #ff9ebb;
-    background: #ffffff;
+#status-card-wrapper[data-theme="diary"] .wheel-sector:hover .wheel-sector-bg {
+    fill: #fff0f5;
+    stroke: #ff85a2;
 }
-#status-card-wrapper[data-theme="diary"] .tab-wheel-node.active {
-    border-style: solid;
-    background: #fff0f5;
+#status-card-wrapper[data-theme="diary"] .wheel-sector.active .wheel-sector-bg {
+    fill: #ff85a2;
+    stroke: #ff85a2;
+}
+#status-card-wrapper[data-theme="diary"] .wheel-sector-text {
+    fill: #7a5464;
+}
+#status-card-wrapper[data-theme="diary"] .wheel-sector:hover .wheel-sector-text {
+    fill: #d94f74;
+}
+#status-card-wrapper[data-theme="diary"] .wheel-sector.active .wheel-sector-text {
+    fill: #ffffff;
 }
 #status-card-wrapper[data-theme="diary"] .tab-wheel-hub {
-    border: 2px dashed #ff85a2;
     background: #fff9fb;
+    border-color: #ffb8cc;
+    color: #c84b6e;
 }
 
 #status-card-wrapper[data-theme="dream"] .tab-wheel-overlay {
-    background: rgba(14, 8, 29, 0.78);
+    background: rgba(12, 7, 26, 0.68);
 }
-#status-card-wrapper[data-theme="dream"] .tab-wheel-ring {
-    border: 1px dashed rgba(103, 232, 249, 0.52);
-    background: radial-gradient(circle, rgba(167, 125, 245, 0.22) 0%, rgba(0, 229, 255, 0.06) 52%, transparent 74%);
-    box-shadow: 0 0 24px rgba(103, 232, 249, 0.16);
+#status-card-wrapper[data-theme="dream"] .tab-wheel-svg {
+    filter: drop-shadow(0 10px 26px rgba(4, 1, 14, 0.68));
 }
-#status-card-wrapper[data-theme="dream"] .tab-wheel-ring-inner {
-    border-color: rgba(186, 154, 255, 0.24);
+#status-card-wrapper[data-theme="dream"] .wheel-sector-bg {
+    fill: rgba(28, 17, 54, 0.94);
+    stroke: rgba(186, 154, 255, 0.34);
+}
+#status-card-wrapper[data-theme="dream"] .wheel-sector:hover .wheel-sector-bg {
+    fill: rgba(68, 44, 122, 0.96);
+    stroke: rgba(103, 232, 249, 0.72);
+}
+#status-card-wrapper[data-theme="dream"] .wheel-sector.active .wheel-sector-bg {
+    fill: rgba(136, 98, 224, 0.96);
+    stroke: #7ceeff;
+}
+#status-card-wrapper[data-theme="dream"] .wheel-sector-text {
+    fill: #e8e0ff;
+}
+#status-card-wrapper[data-theme="dream"] .wheel-sector:hover .wheel-sector-text,
+#status-card-wrapper[data-theme="dream"] .wheel-sector.active .wheel-sector-text {
+    fill: #ffffff;
+}
+#status-card-wrapper[data-theme="dream"] .wheel-sector-dot {
+    stroke: #1b1135;
 }
 #status-card-wrapper[data-theme="dream"] .tab-wheel-hub {
-    background: radial-gradient(circle, rgba(36, 22, 68, 0.96), rgba(18, 11, 36, 0.96));
-    border-color: rgba(103, 232, 249, 0.65);
-    box-shadow: 0 0 20px rgba(103, 232, 249, 0.25);
-}
-#status-card-wrapper[data-theme="dream"] .tab-wheel-node {
-    background: rgba(28, 18, 54, 0.94);
+    background: rgba(20, 12, 40, 0.96);
     border-color: rgba(186, 154, 255, 0.42);
-    color: #f3eeff;
-    box-shadow: 0 6px 18px rgba(4, 1, 14, 0.58);
+    color: #b6a8d6;
 }
-#status-card-wrapper[data-theme="dream"] .tab-wheel-node.active {
-    background: linear-gradient(135deg, rgba(167, 125, 245, 0.42), rgba(0, 229, 255, 0.24));
+#status-card-wrapper[data-theme="dream"] .tab-wheel-hub:hover {
+    color: #8cf3ff;
     border-color: #7ceeff;
-    box-shadow: 0 0 16px rgba(103, 232, 249, 0.34);
 }
 
 #status-card-wrapper[data-theme="minimal"] .tab-wheel-overlay {
-    background: rgba(12, 12, 22, 0.84);
+    background: rgba(10, 10, 20, 0.72);
 }
-#status-card-wrapper[data-theme="minimal"] .tab-wheel-ring {
-    border: 1px solid rgba(95, 184, 211, 0.36);
-    background: radial-gradient(circle, rgba(95, 184, 211, 0.08) 0%, transparent 72%);
+#status-card-wrapper[data-theme="minimal"] .wheel-sector-bg {
+    fill: rgba(24, 24, 40, 0.96);
+    stroke: rgba(169, 149, 232, 0.28);
 }
-#status-card-wrapper[data-theme="minimal"] .tab-wheel-ring-inner {
-    border-color: rgba(169, 149, 232, 0.22);
+#status-card-wrapper[data-theme="minimal"] .wheel-sector:hover .wheel-sector-bg {
+    fill: rgba(44, 48, 72, 0.98);
+    stroke: #5fb8d3;
+}
+#status-card-wrapper[data-theme="minimal"] .wheel-sector.active .wheel-sector-bg {
+    fill: rgba(95, 184, 211, 0.28);
+    stroke: #5fb8d3;
+}
+#status-card-wrapper[data-theme="minimal"] .wheel-sector-text {
+    fill: #d6d6e8;
+}
+#status-card-wrapper[data-theme="minimal"] .wheel-sector:hover .wheel-sector-text,
+#status-card-wrapper[data-theme="minimal"] .wheel-sector.active .wheel-sector-text {
+    fill: #ffffff;
+}
+#status-card-wrapper[data-theme="minimal"] .wheel-sector-dot {
+    stroke: #161626;
 }
 #status-card-wrapper[data-theme="minimal"] .tab-wheel-hub {
-    border-radius: 6px;
-    background: rgba(20, 20, 35, 0.96);
-    border: 1px solid rgba(95, 184, 211, 0.55);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    background: rgba(18, 18, 32, 0.96);
+    border-color: rgba(169, 149, 232, 0.36);
+    color: #8a8ab5;
 }
-#status-card-wrapper[data-theme="minimal"] .tab-wheel-node {
-    border-radius: 6px;
-    background: rgba(26, 26, 44, 0.95);
-    border: 1px solid rgba(169, 149, 232, 0.36);
-    color: #e6e6f2;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
-}
-#status-card-wrapper[data-theme="minimal"] .tab-wheel-node.active {
-    background: rgba(95, 184, 211, 0.20);
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-hub:hover {
+    color: #5fb8d3;
     border-color: #5fb8d3;
-    box-shadow: 0 0 0 2px rgba(95, 184, 211, 0.24);
 }
     </style>
     <script type="module">
@@ -5944,47 +5928,64 @@ const mvuInit = async () => {
                 }
                 App.state.wheelOpen = true;
                 const cardW = (App.elements.statusCard && App.elements.statusCard.clientWidth) || 360;
-                const compact = cardW < 360;
-                const wheelSize = compact ? 204 : 236;
-                const radius = compact ? 68 : 80;
+                const wheelPx = cardW < 340 ? 176 : 196;
                 const count = tabs.length;
+                const cx = 100, cy = 100, R = 92, r = 34, rMid = (R + r) / 2;
+                const toRad = (deg) => (deg * Math.PI) / 180;
+                const pt = (rad, deg) => [
+                    (cx + rad * Math.cos(toRad(deg))).toFixed(2),
+                    (cy + rad * Math.sin(toRad(deg))).toFixed(2),
+                ];
 
-                const nodesHTML = tabs.map((tab, idx) => {
-                    let angleDeg = -90;
-                    if (count === 1) {
-                        angleDeg = -90;
-                    } else if (count === 2) {
-                        angleDeg = idx === 0 ? -180 : 0;
-                    } else {
-                        angleDeg = -90 + (360 / count) * idx;
-                    }
-                    const rad = (angleDeg * Math.PI) / 180;
-                    const dx = Math.round(Math.cos(rad) * radius);
-                    const dy = Math.round(Math.sin(rad) * radius);
+                const sectorsSvg = tabs.map((tab, idx) => {
                     const label = tab.getLabel ? tab.getLabel(App.state.parsedData) : tab.label;
                     const badge = tab.getBadge ? tab.getBadge(App.state.parsedData) : '';
+                    const text = badge ? `${label} ${badge}` : label;
                     const showDot = tab.hasDot ? tab.hasDot(App.state.parsedData) : false;
                     const activeCls = App.state.activeTab === tab.id ? ' active' : '';
+
+                    let d = '';
+                    let tx = cx, ty = cy - rMid;
+                    if (count === 1) {
+                        d = `M ${cx} ${cy - R} A ${R} ${R} 0 1 1 ${cx} ${cy + R} A ${R} ${R} 0 1 1 ${cx} ${cy - R} `
+                          + `M ${cx} ${cy - r} A ${r} ${r} 0 1 0 ${cx} ${cy + r} A ${r} ${r} 0 1 0 ${cx} ${cy - r} Z`;
+                    } else {
+                        const step = 360 / count;
+                        const gapDeg = count <= 2 ? 2.6 : 2.2;
+                        const baseStart = count === 2 ? -90 : (-90 - step / 2);
+                        const a0 = baseStart + step * idx + gapDeg / 2;
+                        const a1 = baseStart + step * (idx + 1) - gapDeg / 2;
+                        const largeArc = (a1 - a0) > 180 ? 1 : 0;
+                        const [ox0, oy0] = pt(R, a0);
+                        const [ox1, oy1] = pt(R, a1);
+                        const [ix1, iy1] = pt(r, a1);
+                        const [ix0, iy0] = pt(r, a0);
+                        d = `M ${ox0} ${oy0} A ${R} ${R} 0 ${largeArc} 1 ${ox1} ${oy1} L ${ix1} ${iy1} A ${r} ${r} 0 ${largeArc} 0 ${ix0} ${iy0} Z`;
+                        const mid = (a0 + a1) / 2;
+                        const [mx, my] = pt(rMid, mid);
+                        tx = Number(mx);
+                        ty = Number(my);
+                    }
+
+                    const dotSvg = showDot
+                        ? `<circle class="wheel-sector-dot" cx="${(tx + Math.min(22, text.length * 6.5)).toFixed(1)}" cy="${(ty - 8).toFixed(1)}" r="3.4" />`
+                        : '';
+
                     return `
-                        <button type="button" class="tab-wheel-node${activeCls}" data-wheel-tab="${tab.id}"
-                            style="--wx:${dx}px;--wy:${dy}px;--wi:${idx}">
-                            <span class="tab-wheel-ico">${tab.icon || '•'}</span>
-                            <span class="tab-wheel-lbl">${label}</span>
-                            ${badge ? `<span class="tab-wheel-badge">${badge}</span>` : ''}
-                            ${showDot ? '<span class="tab-red-dot" title="待处理"></span>' : ''}
-                        </button>
+                        <g class="wheel-sector${activeCls}" data-wheel-tab="${tab.id}" role="button" tabindex="0">
+                            <path class="wheel-sector-bg" d="${d}" fill-rule="evenodd" />
+                            <text class="wheel-sector-text" x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central">${text}</text>
+                            ${dotSvg}
+                        </g>
                     `;
                 }).join('');
 
                 ov.innerHTML = `
-                    <div class="tab-wheel-stage" style="--wheel-size:${wheelSize}px">
-                        <div class="tab-wheel-ring" aria-hidden="true"></div>
-                        <div class="tab-wheel-ring-inner" aria-hidden="true"></div>
-                        ${nodesHTML}
-                        <button type="button" class="tab-wheel-hub" aria-label="关闭轮盘" title="关闭">
-                            <span class="tab-wheel-hub-x">✕</span>
-                            <span class="tab-wheel-hub-sub">更多页面</span>
-                        </button>
+                    <div class="tab-wheel-stage" style="width:${wheelPx}px;height:${wheelPx}px">
+                        <svg class="tab-wheel-svg" viewBox="0 0 200 200" width="${wheelPx}" height="${wheelPx}">
+                            ${sectorsSvg}
+                        </svg>
+                        <button type="button" class="tab-wheel-hub" aria-label="关闭轮盘" title="关闭">×</button>
                     </div>
                 `;
                 ov.removeAttribute('hidden');
@@ -5998,12 +5999,16 @@ const mvuInit = async () => {
                 };
                 const hub = ov.querySelector('.tab-wheel-hub');
                 if (hub) hub.addEventListener('click', () => this.closeWheel());
-                ov.querySelectorAll('[data-wheel-tab]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
+                ov.querySelectorAll('[data-wheel-tab]').forEach(el => {
+                    const pick = (e) => {
                         e.stopPropagation();
-                        const id = btn.getAttribute('data-wheel-tab');
+                        const id = el.getAttribute('data-wheel-tab');
                         this.closeWheel();
                         if (id) this.switchTo(id);
+                    };
+                    el.addEventListener('click', pick);
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); }
                     });
                 });
             },

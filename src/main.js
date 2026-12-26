@@ -319,47 +319,64 @@ const mvuInit = async () => {
                 }
                 App.state.wheelOpen = true;
                 const cardW = (App.elements.statusCard && App.elements.statusCard.clientWidth) || 360;
-                const compact = cardW < 360;
-                const wheelSize = compact ? 204 : 236;
-                const radius = compact ? 68 : 80;
+                const wheelPx = cardW < 340 ? 176 : 196;
                 const count = tabs.length;
+                const cx = 100, cy = 100, R = 92, r = 34, rMid = (R + r) / 2;
+                const toRad = (deg) => (deg * Math.PI) / 180;
+                const pt = (rad, deg) => [
+                    (cx + rad * Math.cos(toRad(deg))).toFixed(2),
+                    (cy + rad * Math.sin(toRad(deg))).toFixed(2),
+                ];
 
-                const nodesHTML = tabs.map((tab, idx) => {
-                    let angleDeg = -90;
-                    if (count === 1) {
-                        angleDeg = -90;
-                    } else if (count === 2) {
-                        angleDeg = idx === 0 ? -180 : 0;
-                    } else {
-                        angleDeg = -90 + (360 / count) * idx;
-                    }
-                    const rad = (angleDeg * Math.PI) / 180;
-                    const dx = Math.round(Math.cos(rad) * radius);
-                    const dy = Math.round(Math.sin(rad) * radius);
+                const sectorsSvg = tabs.map((tab, idx) => {
                     const label = tab.getLabel ? tab.getLabel(App.state.parsedData) : tab.label;
                     const badge = tab.getBadge ? tab.getBadge(App.state.parsedData) : '';
+                    const text = badge ? `${label} ${badge}` : label;
                     const showDot = tab.hasDot ? tab.hasDot(App.state.parsedData) : false;
                     const activeCls = App.state.activeTab === tab.id ? ' active' : '';
+
+                    let d = '';
+                    let tx = cx, ty = cy - rMid;
+                    if (count === 1) {
+                        d = `M ${cx} ${cy - R} A ${R} ${R} 0 1 1 ${cx} ${cy + R} A ${R} ${R} 0 1 1 ${cx} ${cy - R} `
+                          + `M ${cx} ${cy - r} A ${r} ${r} 0 1 0 ${cx} ${cy + r} A ${r} ${r} 0 1 0 ${cx} ${cy - r} Z`;
+                    } else {
+                        const step = 360 / count;
+                        const gapDeg = count <= 2 ? 2.6 : 2.2;
+                        const baseStart = count === 2 ? -90 : (-90 - step / 2);
+                        const a0 = baseStart + step * idx + gapDeg / 2;
+                        const a1 = baseStart + step * (idx + 1) - gapDeg / 2;
+                        const largeArc = (a1 - a0) > 180 ? 1 : 0;
+                        const [ox0, oy0] = pt(R, a0);
+                        const [ox1, oy1] = pt(R, a1);
+                        const [ix1, iy1] = pt(r, a1);
+                        const [ix0, iy0] = pt(r, a0);
+                        d = `M ${ox0} ${oy0} A ${R} ${R} 0 ${largeArc} 1 ${ox1} ${oy1} L ${ix1} ${iy1} A ${r} ${r} 0 ${largeArc} 0 ${ix0} ${iy0} Z`;
+                        const mid = (a0 + a1) / 2;
+                        const [mx, my] = pt(rMid, mid);
+                        tx = Number(mx);
+                        ty = Number(my);
+                    }
+
+                    const dotSvg = showDot
+                        ? `<circle class="wheel-sector-dot" cx="${(tx + Math.min(22, text.length * 6.5)).toFixed(1)}" cy="${(ty - 8).toFixed(1)}" r="3.4" />`
+                        : '';
+
                     return `
-                        <button type="button" class="tab-wheel-node${activeCls}" data-wheel-tab="${tab.id}"
-                            style="--wx:${dx}px;--wy:${dy}px;--wi:${idx}">
-                            <span class="tab-wheel-ico">${tab.icon || '•'}</span>
-                            <span class="tab-wheel-lbl">${label}</span>
-                            ${badge ? `<span class="tab-wheel-badge">${badge}</span>` : ''}
-                            ${showDot ? '<span class="tab-red-dot" title="待处理"></span>' : ''}
-                        </button>
+                        <g class="wheel-sector${activeCls}" data-wheel-tab="${tab.id}" role="button" tabindex="0">
+                            <path class="wheel-sector-bg" d="${d}" fill-rule="evenodd" />
+                            <text class="wheel-sector-text" x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central">${text}</text>
+                            ${dotSvg}
+                        </g>
                     `;
                 }).join('');
 
                 ov.innerHTML = `
-                    <div class="tab-wheel-stage" style="--wheel-size:${wheelSize}px">
-                        <div class="tab-wheel-ring" aria-hidden="true"></div>
-                        <div class="tab-wheel-ring-inner" aria-hidden="true"></div>
-                        ${nodesHTML}
-                        <button type="button" class="tab-wheel-hub" aria-label="关闭轮盘" title="关闭">
-                            <span class="tab-wheel-hub-x">✕</span>
-                            <span class="tab-wheel-hub-sub">更多页面</span>
-                        </button>
+                    <div class="tab-wheel-stage" style="width:${wheelPx}px;height:${wheelPx}px">
+                        <svg class="tab-wheel-svg" viewBox="0 0 200 200" width="${wheelPx}" height="${wheelPx}">
+                            ${sectorsSvg}
+                        </svg>
+                        <button type="button" class="tab-wheel-hub" aria-label="关闭轮盘" title="关闭">×</button>
                     </div>
                 `;
                 ov.removeAttribute('hidden');
@@ -373,12 +390,16 @@ const mvuInit = async () => {
                 };
                 const hub = ov.querySelector('.tab-wheel-hub');
                 if (hub) hub.addEventListener('click', () => this.closeWheel());
-                ov.querySelectorAll('[data-wheel-tab]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
+                ov.querySelectorAll('[data-wheel-tab]').forEach(el => {
+                    const pick = (e) => {
                         e.stopPropagation();
-                        const id = btn.getAttribute('data-wheel-tab');
+                        const id = el.getAttribute('data-wheel-tab');
                         this.closeWheel();
                         if (id) this.switchTo(id);
+                    };
+                    el.addEventListener('click', pick);
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); }
                     });
                 });
             },
