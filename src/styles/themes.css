@@ -1741,3 +1741,83 @@ body[data-theme="sprout"] {
     font-size: 0.74rem;
     letter-spacing: 0.5px;
 }
+
+/* ==========================================================================
+   四套主题专属轮盘选择器风格（少女手账 / 梦幻星盘 / 简约雷达）
+   ========================================================================== */
+#status-card-wrapper[data-theme="diary"] .tab-wheel-overlay {
+    background: rgba(255, 244, 248, 0.84);
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-ring {
+    border: 2px dashed #ff9ebb;
+    background: radial-gradient(circle, rgba(255, 133, 162, 0.12) 0%, transparent 72%);
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-node {
+    border: 1.5px dashed #ff9ebb;
+    background: #ffffff;
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-node.active {
+    border-style: solid;
+    background: #fff0f5;
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-hub {
+    border: 2px dashed #ff85a2;
+    background: #fff9fb;
+}
+
+#status-card-wrapper[data-theme="dream"] .tab-wheel-overlay {
+    background: rgba(14, 8, 29, 0.78);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-ring {
+    border: 1px dashed rgba(103, 232, 249, 0.52);
+    background: radial-gradient(circle, rgba(167, 125, 245, 0.22) 0%, rgba(0, 229, 255, 0.06) 52%, transparent 74%);
+    box-shadow: 0 0 24px rgba(103, 232, 249, 0.16);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-ring-inner {
+    border-color: rgba(186, 154, 255, 0.24);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-hub {
+    background: radial-gradient(circle, rgba(36, 22, 68, 0.96), rgba(18, 11, 36, 0.96));
+    border-color: rgba(103, 232, 249, 0.65);
+    box-shadow: 0 0 20px rgba(103, 232, 249, 0.25);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-node {
+    background: rgba(28, 18, 54, 0.94);
+    border-color: rgba(186, 154, 255, 0.42);
+    color: #f3eeff;
+    box-shadow: 0 6px 18px rgba(4, 1, 14, 0.58);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-node.active {
+    background: linear-gradient(135deg, rgba(167, 125, 245, 0.42), rgba(0, 229, 255, 0.24));
+    border-color: #7ceeff;
+    box-shadow: 0 0 16px rgba(103, 232, 249, 0.34);
+}
+
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-overlay {
+    background: rgba(12, 12, 22, 0.84);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-ring {
+    border: 1px solid rgba(95, 184, 211, 0.36);
+    background: radial-gradient(circle, rgba(95, 184, 211, 0.08) 0%, transparent 72%);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-ring-inner {
+    border-color: rgba(169, 149, 232, 0.22);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-hub {
+    border-radius: 6px;
+    background: rgba(20, 20, 35, 0.96);
+    border: 1px solid rgba(95, 184, 211, 0.55);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-node {
+    border-radius: 6px;
+    background: rgba(26, 26, 44, 0.95);
+    border: 1px solid rgba(169, 149, 232, 0.36);
+    color: #e6e6f2;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-node.active {
+    background: rgba(95, 184, 211, 0.20);
+    border-color: #5fb8d3;
+    box-shadow: 0 0 0 2px rgba(95, 184, 211, 0.24);
+}

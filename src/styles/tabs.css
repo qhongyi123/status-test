@@ -17,13 +17,167 @@
     background: transparent;
     border: 0;
     z-index: 6;
-    overflow-x: auto;
-    overflow-y: visible;
-    scrollbar-width: none;
+    overflow: visible;
     pointer-events: auto;
 }
-.bookmark-tabs::-webkit-scrollbar {
-    display: none;
+.bookmark-tab-more {
+    min-width: 34px;
+    padding: 0 8px;
+}
+.bookmark-tab-more .more-dots {
+    letter-spacing: 1px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* === 溢出标签环形轮盘选择器（点击 ··· 切出，四套主题自适应） === */
+.tab-wheel-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 26px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    box-sizing: border-box;
+}
+.tab-wheel-overlay[hidden] {
+    display: none !important;
+}
+.tab-wheel-overlay.open {
+    opacity: 1;
+}
+.tab-wheel-stage {
+    position: relative;
+    width: var(--wheel-size, 236px);
+    height: var(--wheel-size, 236px);
+    flex-shrink: 0;
+}
+.tab-wheel-ring {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--theme-accent-border-strong, rgba(46, 204, 113, 0.45));
+    background: radial-gradient(circle, var(--theme-accent-soft, rgba(46, 204, 113, 0.08)) 0%, transparent 72%);
+    pointer-events: none;
+}
+.tab-wheel-ring-inner {
+    position: absolute;
+    inset: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--theme-divider, rgba(0, 0, 0, 0.08));
+    pointer-events: none;
+}
+.tab-wheel-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 1.5px solid var(--theme-accent-border-strong, #2ecc71);
+    background: var(--theme-surface, #ffffff);
+    color: var(--color-text-dark);
+    box-shadow: 0 6px 18px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+    z-index: 3;
+}
+.tab-wheel-hub:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+    border-color: var(--theme-accent, #2ecc71);
+}
+.tab-wheel-hub-x {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--theme-accent-text, #1f7a46);
+}
+.tab-wheel-hub-sub {
+    font-size: 0.62rem;
+    color: var(--color-text-light);
+    white-space: nowrap;
+}
+.tab-wheel-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    margin-left: -30px;
+    margin-top: -30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--theme-accent-border, rgba(46, 204, 113, 0.35));
+    background: var(--theme-surface, #ffffff);
+    color: var(--color-text-dark);
+    box-shadow: 0 4px 14px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    font-family: inherit;
+    transform: translate(0, 0) scale(0.45);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, border-color 0.15s ease, background 0.15s ease;
+    z-index: 2;
+}
+.tab-wheel-overlay.open .tab-wheel-node {
+    transform: translate(var(--wx), var(--wy)) scale(1);
+    opacity: 1;
+}
+.tab-wheel-overlay.open .tab-wheel-node:hover {
+    transform: translate(var(--wx), var(--wy)) scale(1.1);
+    border-color: var(--theme-accent, #2ecc71);
+    z-index: 4;
+}
+.tab-wheel-node.active {
+    background: var(--theme-accent-soft, rgba(46, 204, 113, 0.16));
+    border-color: var(--theme-accent, #2ecc71);
+    box-shadow: 0 0 0 3px var(--theme-accent-ring, rgba(46, 204, 113, 0.22)), 0 6px 16px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+}
+.tab-wheel-ico {
+    font-size: 1rem;
+    line-height: 1;
+}
+.tab-wheel-lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.tab-wheel-badge {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--theme-accent, #2ecc71);
+    color: var(--theme-accent-contrast, #ffffff);
+}
+.status-card.perf-mode .tab-wheel-overlay {
+    backdrop-filter: none;
+}
+.status-card.perf-mode .tab-wheel-node {
+    transition: none;
 }
 .bookmark-tab {
     pointer-events: auto;

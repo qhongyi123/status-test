@@ -673,13 +673,167 @@
     background: transparent;
     border: 0;
     z-index: 6;
-    overflow-x: auto;
-    overflow-y: visible;
-    scrollbar-width: none;
+    overflow: visible;
     pointer-events: auto;
 }
-.bookmark-tabs::-webkit-scrollbar {
-    display: none;
+.bookmark-tab-more {
+    min-width: 34px;
+    padding: 0 8px;
+}
+.bookmark-tab-more .more-dots {
+    letter-spacing: 1px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* === 溢出标签环形轮盘选择器（点击 ··· 切出，四套主题自适应） === */
+.tab-wheel-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 26px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    box-sizing: border-box;
+}
+.tab-wheel-overlay[hidden] {
+    display: none !important;
+}
+.tab-wheel-overlay.open {
+    opacity: 1;
+}
+.tab-wheel-stage {
+    position: relative;
+    width: var(--wheel-size, 236px);
+    height: var(--wheel-size, 236px);
+    flex-shrink: 0;
+}
+.tab-wheel-ring {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--theme-accent-border-strong, rgba(46, 204, 113, 0.45));
+    background: radial-gradient(circle, var(--theme-accent-soft, rgba(46, 204, 113, 0.08)) 0%, transparent 72%);
+    pointer-events: none;
+}
+.tab-wheel-ring-inner {
+    position: absolute;
+    inset: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--theme-divider, rgba(0, 0, 0, 0.08));
+    pointer-events: none;
+}
+.tab-wheel-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 1.5px solid var(--theme-accent-border-strong, #2ecc71);
+    background: var(--theme-surface, #ffffff);
+    color: var(--color-text-dark);
+    box-shadow: 0 6px 18px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+    z-index: 3;
+}
+.tab-wheel-hub:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+    border-color: var(--theme-accent, #2ecc71);
+}
+.tab-wheel-hub-x {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--theme-accent-text, #1f7a46);
+}
+.tab-wheel-hub-sub {
+    font-size: 0.62rem;
+    color: var(--color-text-light);
+    white-space: nowrap;
+}
+.tab-wheel-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    margin-left: -30px;
+    margin-top: -30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--theme-accent-border, rgba(46, 204, 113, 0.35));
+    background: var(--theme-surface, #ffffff);
+    color: var(--color-text-dark);
+    box-shadow: 0 4px 14px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    font-family: inherit;
+    transform: translate(0, 0) scale(0.45);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, border-color 0.15s ease, background 0.15s ease;
+    z-index: 2;
+}
+.tab-wheel-overlay.open .tab-wheel-node {
+    transform: translate(var(--wx), var(--wy)) scale(1);
+    opacity: 1;
+}
+.tab-wheel-overlay.open .tab-wheel-node:hover {
+    transform: translate(var(--wx), var(--wy)) scale(1.1);
+    border-color: var(--theme-accent, #2ecc71);
+    z-index: 4;
+}
+.tab-wheel-node.active {
+    background: var(--theme-accent-soft, rgba(46, 204, 113, 0.16));
+    border-color: var(--theme-accent, #2ecc71);
+    box-shadow: 0 0 0 3px var(--theme-accent-ring, rgba(46, 204, 113, 0.22)), 0 6px 16px var(--theme-shadow, rgba(0, 0, 0, 0.12));
+}
+.tab-wheel-ico {
+    font-size: 1rem;
+    line-height: 1;
+}
+.tab-wheel-lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.tab-wheel-badge {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--theme-accent, #2ecc71);
+    color: var(--theme-accent-contrast, #ffffff);
+}
+.status-card.perf-mode .tab-wheel-overlay {
+    backdrop-filter: none;
+}
+.status-card.perf-mode .tab-wheel-node {
+    transition: none;
 }
 .bookmark-tab {
     pointer-events: auto;
@@ -4062,6 +4216,86 @@ body[data-theme="sprout"] {
     font-size: 0.74rem;
     letter-spacing: 0.5px;
 }
+
+/* ==========================================================================
+   四套主题专属轮盘选择器风格（少女手账 / 梦幻星盘 / 简约雷达）
+   ========================================================================== */
+#status-card-wrapper[data-theme="diary"] .tab-wheel-overlay {
+    background: rgba(255, 244, 248, 0.84);
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-ring {
+    border: 2px dashed #ff9ebb;
+    background: radial-gradient(circle, rgba(255, 133, 162, 0.12) 0%, transparent 72%);
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-node {
+    border: 1.5px dashed #ff9ebb;
+    background: #ffffff;
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-node.active {
+    border-style: solid;
+    background: #fff0f5;
+}
+#status-card-wrapper[data-theme="diary"] .tab-wheel-hub {
+    border: 2px dashed #ff85a2;
+    background: #fff9fb;
+}
+
+#status-card-wrapper[data-theme="dream"] .tab-wheel-overlay {
+    background: rgba(14, 8, 29, 0.78);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-ring {
+    border: 1px dashed rgba(103, 232, 249, 0.52);
+    background: radial-gradient(circle, rgba(167, 125, 245, 0.22) 0%, rgba(0, 229, 255, 0.06) 52%, transparent 74%);
+    box-shadow: 0 0 24px rgba(103, 232, 249, 0.16);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-ring-inner {
+    border-color: rgba(186, 154, 255, 0.24);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-hub {
+    background: radial-gradient(circle, rgba(36, 22, 68, 0.96), rgba(18, 11, 36, 0.96));
+    border-color: rgba(103, 232, 249, 0.65);
+    box-shadow: 0 0 20px rgba(103, 232, 249, 0.25);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-node {
+    background: rgba(28, 18, 54, 0.94);
+    border-color: rgba(186, 154, 255, 0.42);
+    color: #f3eeff;
+    box-shadow: 0 6px 18px rgba(4, 1, 14, 0.58);
+}
+#status-card-wrapper[data-theme="dream"] .tab-wheel-node.active {
+    background: linear-gradient(135deg, rgba(167, 125, 245, 0.42), rgba(0, 229, 255, 0.24));
+    border-color: #7ceeff;
+    box-shadow: 0 0 16px rgba(103, 232, 249, 0.34);
+}
+
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-overlay {
+    background: rgba(12, 12, 22, 0.84);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-ring {
+    border: 1px solid rgba(95, 184, 211, 0.36);
+    background: radial-gradient(circle, rgba(95, 184, 211, 0.08) 0%, transparent 72%);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-ring-inner {
+    border-color: rgba(169, 149, 232, 0.22);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-hub {
+    border-radius: 6px;
+    background: rgba(20, 20, 35, 0.96);
+    border: 1px solid rgba(95, 184, 211, 0.55);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-node {
+    border-radius: 6px;
+    background: rgba(26, 26, 44, 0.95);
+    border: 1px solid rgba(169, 149, 232, 0.36);
+    color: #e6e6f2;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+#status-card-wrapper[data-theme="minimal"] .tab-wheel-node.active {
+    background: rgba(95, 184, 211, 0.20);
+    border-color: #5fb8d3;
+    box-shadow: 0 0 0 2px rgba(95, 184, 211, 0.24);
+}
     </style>
     <script type="module">
 /* === 核心数据层：统一读写当前楼层 stat_data 与日志变量 === */
@@ -5303,6 +5537,7 @@ const TabRegistry = [
     {
         id: 'status',
         label: '状态',
+        icon: '🌿',
         panelId: 'tab-panel-status',
         isVisible: () => true,
         getBadge: () => '',
@@ -5312,6 +5547,7 @@ const TabRegistry = [
     {
         id: PeopleTab.id,
         label: PeopleTab.label,
+        icon: '👥',
         panelId: 'tab-panel-people',
         isVisible: () => true,
         getBadge: (d) => PeopleTab.getBadge(d),
@@ -5321,6 +5557,7 @@ const TabRegistry = [
     {
         id: DocTab.id,
         label: DocTab.label,
+        icon: '⚡',
         panelId: 'tab-panel-doc',
         isVisible: () => true,
         getBadge: () => '',
@@ -5330,6 +5567,7 @@ const TabRegistry = [
     {
         id: CravingTab.id,
         label: CravingTab.label,
+        icon: '💓',
         panelId: 'tab-panel-craving',
         isVisible: (d) => Boolean(d && d.user && d.user.doc && d.user.doc.status),
         getBadge: () => '',
@@ -5339,6 +5577,7 @@ const TabRegistry = [
     {
         id: CombatTab.id,
         label: CombatTab.label,
+        icon: '⚔️',
         panelId: 'tab-panel-combat',
         isVisible: (d) => CombatTab.isActive(d),
         getBadge: () => '',
@@ -5348,6 +5587,7 @@ const TabRegistry = [
     {
         id: 'special',
         label: '事件',
+        icon: '📜',
         getLabel: (d) => {
             const w = SpecialRegistry.getWidget(d && d.special);
             return (w && w.tabLabel) ? w.tabLabel : '事件';
@@ -5361,6 +5601,7 @@ const TabRegistry = [
     {
         id: LogTab.id,
         label: LogTab.label,
+        icon: '📝',
         alignRight: true,
         panelId: 'tab-panel-log',
         isVisible: () => true,
@@ -5371,7 +5612,9 @@ const TabRegistry = [
     {
         id: 'settings',
         label: '设置',
+        icon: '⚙️',
         alignRight: true,
+        pinAlways: true,
         panelId: 'tab-panel-settings',
         isVisible: () => true,
         getBadge: () => '',
@@ -5442,12 +5685,16 @@ const mvuInit = async () => {
             awaitingPollStartedAt: 0,
             hostNameWatcherTimer: null,
             lastHostUserName: '',
+            overflowTabs: [],
+            wheelOpen: false,
+            tabResizeRaf: 0,
         },
         elements: {
             root: document.documentElement,
             body: document.body,
             statusCard: document.getElementById('status-card-wrapper'),
             tabsBar: document.getElementById('bookmark-tabs-bar'),
+            tabWheel: document.getElementById('tab-wheel-overlay'),
             avatar: document.getElementById('avatar'),
             avatarPlaceholder: document.getElementById('avatar-placeholder'),
             text: {
@@ -5652,6 +5899,7 @@ const mvuInit = async () => {
                 if (App.state.parsedData && App.state.activeTab && App.state.activeTab !== 'status' && App.state.activeTab !== 'settings') {
                     App.tabs.renderActiveTab();
                 }
+                App.tabs.scheduleLayout();
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -5667,6 +5915,99 @@ const mvuInit = async () => {
         },
 
         tabs: {
+            scheduleLayout() {
+                if (App.state.tabResizeRaf) cancelAnimationFrame(App.state.tabResizeRaf);
+                App.state.tabResizeRaf = requestAnimationFrame(() => {
+                    App.state.tabResizeRaf = 0;
+                    this.renderBar();
+                });
+            },
+
+            closeWheel() {
+                const ov = App.elements.tabWheel;
+                App.state.wheelOpen = false;
+                if (ov) {
+                    ov.classList.remove('open');
+                    ov.setAttribute('hidden', '');
+                    ov.innerHTML = '';
+                }
+                const moreBtn = App.elements.tabsBar && App.elements.tabsBar.querySelector('.bookmark-tab-more');
+                if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+            },
+
+            openWheel(tabs) {
+                const ov = App.elements.tabWheel;
+                if (!ov || !tabs || !tabs.length) return;
+                if (App.state.wheelOpen) {
+                    this.closeWheel();
+                    return;
+                }
+                App.state.wheelOpen = true;
+                const cardW = (App.elements.statusCard && App.elements.statusCard.clientWidth) || 360;
+                const compact = cardW < 360;
+                const wheelSize = compact ? 204 : 236;
+                const radius = compact ? 68 : 80;
+                const count = tabs.length;
+
+                const nodesHTML = tabs.map((tab, idx) => {
+                    let angleDeg = -90;
+                    if (count === 1) {
+                        angleDeg = -90;
+                    } else if (count === 2) {
+                        angleDeg = idx === 0 ? -180 : 0;
+                    } else {
+                        angleDeg = -90 + (360 / count) * idx;
+                    }
+                    const rad = (angleDeg * Math.PI) / 180;
+                    const dx = Math.round(Math.cos(rad) * radius);
+                    const dy = Math.round(Math.sin(rad) * radius);
+                    const label = tab.getLabel ? tab.getLabel(App.state.parsedData) : tab.label;
+                    const badge = tab.getBadge ? tab.getBadge(App.state.parsedData) : '';
+                    const showDot = tab.hasDot ? tab.hasDot(App.state.parsedData) : false;
+                    const activeCls = App.state.activeTab === tab.id ? ' active' : '';
+                    return `
+                        <button type="button" class="tab-wheel-node${activeCls}" data-wheel-tab="${tab.id}"
+                            style="--wx:${dx}px;--wy:${dy}px;--wi:${idx}">
+                            <span class="tab-wheel-ico">${tab.icon || '•'}</span>
+                            <span class="tab-wheel-lbl">${label}</span>
+                            ${badge ? `<span class="tab-wheel-badge">${badge}</span>` : ''}
+                            ${showDot ? '<span class="tab-red-dot" title="待处理"></span>' : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                ov.innerHTML = `
+                    <div class="tab-wheel-stage" style="--wheel-size:${wheelSize}px">
+                        <div class="tab-wheel-ring" aria-hidden="true"></div>
+                        <div class="tab-wheel-ring-inner" aria-hidden="true"></div>
+                        ${nodesHTML}
+                        <button type="button" class="tab-wheel-hub" aria-label="关闭轮盘" title="关闭">
+                            <span class="tab-wheel-hub-x">✕</span>
+                            <span class="tab-wheel-hub-sub">更多页面</span>
+                        </button>
+                    </div>
+                `;
+                ov.removeAttribute('hidden');
+                requestAnimationFrame(() => ov.classList.add('open'));
+
+                const moreBtn = App.elements.tabsBar && App.elements.tabsBar.querySelector('.bookmark-tab-more');
+                if (moreBtn) moreBtn.setAttribute('aria-expanded', 'true');
+
+                ov.onclick = (e) => {
+                    if (e.target === ov) this.closeWheel();
+                };
+                const hub = ov.querySelector('.tab-wheel-hub');
+                if (hub) hub.addEventListener('click', () => this.closeWheel());
+                ov.querySelectorAll('[data-wheel-tab]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const id = btn.getAttribute('data-wheel-tab');
+                        this.closeWheel();
+                        if (id) this.switchTo(id);
+                    });
+                });
+            },
+
             renderBar() {
                 const bar = App.elements.tabsBar;
                 if (!bar) return;
@@ -5681,9 +6022,6 @@ const mvuInit = async () => {
                     });
                 }
 
-                const leftTabs = visibleTabs.filter(t => !t.alignRight);
-                const rightTabs = visibleTabs.filter(t => t.alignRight);
-
                 const createBtn = (tab) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
@@ -5693,22 +6031,116 @@ const mvuInit = async () => {
                     const badge = tab.getBadge ? tab.getBadge(App.state.parsedData) : '';
                     const showDot = tab.hasDot ? tab.hasDot(App.state.parsedData) : false;
                     btn.innerHTML = `<span>${label}</span>${badge ? `<span class="tab-count">${badge}</span>` : ''}${showDot ? '<span class="tab-red-dot" title="待处理"></span>' : ''}`;
-                    btn.addEventListener('click', () => App.tabs.switchTo(tab.id));
+                    btn.addEventListener('click', () => {
+                        this.closeWheel();
+                        App.tabs.switchTo(tab.id);
+                    });
                     return btn;
                 };
 
+                // 第 1 步：全量渲染到栏内测量真实渲染宽度
+                const leftTabs = visibleTabs.filter(t => !t.alignRight);
+                const rightTabs = visibleTabs.filter(t => t.alignRight);
+                const btnMap = new Map();
                 const frag = document.createDocumentFragment();
-                leftTabs.forEach(tab => frag.appendChild(createBtn(tab)));
+                leftTabs.forEach(tab => { const b = createBtn(tab); btnMap.set(tab.id, b); frag.appendChild(b); });
                 const spacer = document.createElement('div');
                 spacer.className = 'bookmark-tabs-spacer';
                 frag.appendChild(spacer);
-                rightTabs.forEach(tab => frag.appendChild(createBtn(tab)));
-
+                rightTabs.forEach(tab => { const b = createBtn(tab); btnMap.set(tab.id, b); frag.appendChild(b); });
                 bar.appendChild(frag);
+
+                const availW = bar.clientWidth;
+                if (!availW || availW < 80) {
+                    App.state.overflowTabs = [];
+                    return;
+                }
+
+                const cs = getComputedStyle(bar);
+                const gap = parseFloat(cs.columnGap || cs.gap) || 4;
+                const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+                const innerW = Math.max(0, availW - padX);
+
+                const widths = new Map();
+                visibleTabs.forEach(t => {
+                    const el = btnMap.get(t.id);
+                    widths.set(t.id, el ? Math.ceil(el.getBoundingClientRect().width) : 44);
+                });
+
+                const totalAll = visibleTabs.reduce((s, t) => s + (widths.get(t.id) || 0), 0)
+                    + gap * visibleTabs.length + 6;
+
+                if (totalAll <= innerW) {
+                    App.state.overflowTabs = [];
+                    if (App.state.wheelOpen) this.closeWheel();
+                    return;
+                }
+
+                // 第 2 步：宽度不足时，钉死「状态」(左) 与「设置」(右)，将超出的中间标签全部收入「···」轮盘
+                const statusTab = visibleTabs.find(t => t.id === 'status');
+                const settingsTab = visibleTabs.find(t => t.id === 'settings');
+                const middleTabs = visibleTabs.filter(t => t !== statusTab && t !== settingsTab);
+
+                const moreBtn = document.createElement('button');
+                moreBtn.type = 'button';
+                moreBtn.className = 'bookmark-tab bookmark-tab-more';
+                moreBtn.setAttribute('aria-haspopup', 'dialog');
+                moreBtn.setAttribute('aria-expanded', App.state.wheelOpen ? 'true' : 'false');
+                moreBtn.title = '打开更多页面轮盘';
+                moreBtn.innerHTML = '<span class="more-dots">···</span>';
+                bar.appendChild(moreBtn);
+                const moreW = Math.ceil(moreBtn.getBoundingClientRect().width) || 38;
+
+                let used = (statusTab ? (widths.get(statusTab.id) || 44) : 0)
+                    + (settingsTab ? (widths.get(settingsTab.id) || 44) : 0)
+                    + moreW
+                    + gap * 3 + 8;
+
+                const kept = [];
+                const overflow = [];
+                for (const tab of middleTabs) {
+                    const w = widths.get(tab.id) || 44;
+                    if (overflow.length === 0 && used + w + gap <= innerW) {
+                        kept.push(tab);
+                        used += w + gap;
+                    } else {
+                        overflow.push(tab);
+                    }
+                }
+
+                // 防呆：如果刚好全部放得下就不显 ···
+                if (overflow.length === 0) {
+                    moreBtn.remove();
+                    App.state.overflowTabs = [];
+                    if (App.state.wheelOpen) this.closeWheel();
+                    return;
+                }
+
+                App.state.overflowTabs = overflow;
+                const overflowHasActive = overflow.some(t => t.id === App.state.activeTab);
+                const overflowHasDot = overflow.some(t => t.hasDot && t.hasDot(App.state.parsedData));
+                moreBtn.classList.toggle('active', overflowHasActive);
+                moreBtn.innerHTML = `<span class="more-dots">···</span>${overflowHasDot ? '<span class="tab-red-dot" title="有待处理项"></span>' : ''}`;
+                moreBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.openWheel(App.state.overflowTabs);
+                });
+
+                bar.innerHTML = '';
+                const compactFrag = document.createDocumentFragment();
+                if (statusTab) compactFrag.appendChild(btnMap.get(statusTab.id));
+                kept.forEach(tab => compactFrag.appendChild(btnMap.get(tab.id)));
+                compactFrag.appendChild(moreBtn);
+                const sp2 = document.createElement('div');
+                sp2.className = 'bookmark-tabs-spacer';
+                compactFrag.appendChild(sp2);
+                if (settingsTab) compactFrag.appendChild(btnMap.get(settingsTab.id));
+                bar.appendChild(compactFrag);
             },
 
             switchTo(tabId) {
                 App.ui.hideInventoryPopover();
+                this.closeWheel();
                 App.state.activeTab = tabId;
                 TabRegistry.forEach(tab => {
                     const panel = document.getElementById(tab.panelId);
@@ -6599,6 +7031,14 @@ const mvuInit = async () => {
                 input.click();
             });
 
+            window.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && App.state.wheelOpen) App.tabs.closeWheel();
+            });
+            window.addEventListener('resize', () => App.tabs.scheduleLayout());
+            if (typeof ResizeObserver !== 'undefined' && App.elements.statusCard) {
+                const ro = new ResizeObserver(() => App.tabs.scheduleLayout());
+                ro.observe(App.elements.statusCard);
+            }
             window.addEventListener('beforeunload', () => {
                 if (App.state.currentAvatarUrl) URL.revokeObjectURL(App.state.currentAvatarUrl);
             });
@@ -6636,7 +7076,15 @@ const mvuInit = async () => {
                         this.refreshData(e.data.payload);
                     }
                 });
-                window.addEventListener('beforeunload', () => {
+                window.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && App.state.wheelOpen) App.tabs.closeWheel();
+            });
+            window.addEventListener('resize', () => App.tabs.scheduleLayout());
+            if (typeof ResizeObserver !== 'undefined' && App.elements.statusCard) {
+                const ro = new ResizeObserver(() => App.tabs.scheduleLayout());
+                ro.observe(App.elements.statusCard);
+            }
+            window.addEventListener('beforeunload', () => {
                     this.stopAwaitingPoll();
                     this.stopHostNameWatcher();
                 });
@@ -6665,6 +7113,8 @@ $(errorCatched(mvuInit));
     <div id="status-card-wrapper" class="status-card perf-mode is-awaiting-story">
         <!-- 顶部纸质索引贴书签（突出卡片上沿，默认纯白，待处理特殊事件右上角红点） -->
         <div id="bookmark-tabs-bar" class="bookmark-tabs"></div>
+        <!-- 溢出标签环形轮盘选择器（点击 ··· 切出） -->
+        <div id="tab-wheel-overlay" class="tab-wheel-overlay" hidden role="dialog" aria-modal="true" aria-label="更多页面轮盘"></div>
         <!-- 物品长描述属性气泡（>15字，钳位在卡片内不出框） -->
         <div id="inventory-attr-popover" class="inventory-attr-popover" role="tooltip"></div>
         <div class="card-content">

@@ -60,12 +60,16 @@ const mvuInit = async () => {
             awaitingPollStartedAt: 0,
             hostNameWatcherTimer: null,
             lastHostUserName: '',
+            overflowTabs: [],
+            wheelOpen: false,
+            tabResizeRaf: 0,
         },
         elements: {
             root: document.documentElement,
             body: document.body,
             statusCard: document.getElementById('status-card-wrapper'),
             tabsBar: document.getElementById('bookmark-tabs-bar'),
+            tabWheel: document.getElementById('tab-wheel-overlay'),
             avatar: document.getElementById('avatar'),
             avatarPlaceholder: document.getElementById('avatar-placeholder'),
             text: {
@@ -270,6 +274,7 @@ const mvuInit = async () => {
                 if (App.state.parsedData && App.state.activeTab && App.state.activeTab !== 'status' && App.state.activeTab !== 'settings') {
                     App.tabs.renderActiveTab();
                 }
+                App.tabs.scheduleLayout();
             },
             toggleLayout() {
                 App.state.settings.layout = App.state.settings.layout === 'compact' ? 'classic' : 'compact';
@@ -285,6 +290,99 @@ const mvuInit = async () => {
         },
 
         tabs: {
+            scheduleLayout() {
+                if (App.state.tabResizeRaf) cancelAnimationFrame(App.state.tabResizeRaf);
+                App.state.tabResizeRaf = requestAnimationFrame(() => {
+                    App.state.tabResizeRaf = 0;
+                    this.renderBar();
+                });
+            },
+
+            closeWheel() {
+                const ov = App.elements.tabWheel;
+                App.state.wheelOpen = false;
+                if (ov) {
+                    ov.classList.remove('open');
+                    ov.setAttribute('hidden', '');
+                    ov.innerHTML = '';
+                }
+                const moreBtn = App.elements.tabsBar && App.elements.tabsBar.querySelector('.bookmark-tab-more');
+                if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+            },
+
+            openWheel(tabs) {
+                const ov = App.elements.tabWheel;
+                if (!ov || !tabs || !tabs.length) return;
+                if (App.state.wheelOpen) {
+                    this.closeWheel();
+                    return;
+                }
+                App.state.wheelOpen = true;
+                const cardW = (App.elements.statusCard && App.elements.statusCard.clientWidth) || 360;
+                const compact = cardW < 360;
+                const wheelSize = compact ? 204 : 236;
+                const radius = compact ? 68 : 80;
+                const count = tabs.length;
+
+                const nodesHTML = tabs.map((tab, idx) => {
+                    let angleDeg = -90;
+                    if (count === 1) {
+                        angleDeg = -90;
+                    } else if (count === 2) {
+                        angleDeg = idx === 0 ? -180 : 0;
+                    } else {
+                        angleDeg = -90 + (360 / count) * idx;
+                    }
+                    const rad = (angleDeg * Math.PI) / 180;
+                    const dx = Math.round(Math.cos(rad) * radius);
+                    const dy = Math.round(Math.sin(rad) * radius);
+                    const label = tab.getLabel ? tab.getLabel(App.state.parsedData) : tab.label;
+                    const badge = tab.getBadge ? tab.getBadge(App.state.parsedData) : '';
+                    const showDot = tab.hasDot ? tab.hasDot(App.state.parsedData) : false;
+                    const activeCls = App.state.activeTab === tab.id ? ' active' : '';
+                    return `
+                        <button type="button" class="tab-wheel-node${activeCls}" data-wheel-tab="${tab.id}"
+                            style="--wx:${dx}px;--wy:${dy}px;--wi:${idx}">
+                            <span class="tab-wheel-ico">${tab.icon || '•'}</span>
+                            <span class="tab-wheel-lbl">${label}</span>
+                            ${badge ? `<span class="tab-wheel-badge">${badge}</span>` : ''}
+                            ${showDot ? '<span class="tab-red-dot" title="待处理"></span>' : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                ov.innerHTML = `
+                    <div class="tab-wheel-stage" style="--wheel-size:${wheelSize}px">
+                        <div class="tab-wheel-ring" aria-hidden="true"></div>
+                        <div class="tab-wheel-ring-inner" aria-hidden="true"></div>
+                        ${nodesHTML}
+                        <button type="button" class="tab-wheel-hub" aria-label="关闭轮盘" title="关闭">
+                            <span class="tab-wheel-hub-x">✕</span>
+                            <span class="tab-wheel-hub-sub">更多页面</span>
+                        </button>
+                    </div>
+                `;
+                ov.removeAttribute('hidden');
+                requestAnimationFrame(() => ov.classList.add('open'));
+
+                const moreBtn = App.elements.tabsBar && App.elements.tabsBar.querySelector('.bookmark-tab-more');
+                if (moreBtn) moreBtn.setAttribute('aria-expanded', 'true');
+
+                ov.onclick = (e) => {
+                    if (e.target === ov) this.closeWheel();
+                };
+                const hub = ov.querySelector('.tab-wheel-hub');
+                if (hub) hub.addEventListener('click', () => this.closeWheel());
+                ov.querySelectorAll('[data-wheel-tab]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const id = btn.getAttribute('data-wheel-tab');
+                        this.closeWheel();
+                        if (id) this.switchTo(id);
+                    });
+                });
+            },
+
             renderBar() {
                 const bar = App.elements.tabsBar;
                 if (!bar) return;
@@ -299,9 +397,6 @@ const mvuInit = async () => {
                     });
                 }
 
-                const leftTabs = visibleTabs.filter(t => !t.alignRight);
-                const rightTabs = visibleTabs.filter(t => t.alignRight);
-
                 const createBtn = (tab) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
@@ -311,22 +406,116 @@ const mvuInit = async () => {
                     const badge = tab.getBadge ? tab.getBadge(App.state.parsedData) : '';
                     const showDot = tab.hasDot ? tab.hasDot(App.state.parsedData) : false;
                     btn.innerHTML = `<span>${label}</span>${badge ? `<span class="tab-count">${badge}</span>` : ''}${showDot ? '<span class="tab-red-dot" title="待处理"></span>' : ''}`;
-                    btn.addEventListener('click', () => App.tabs.switchTo(tab.id));
+                    btn.addEventListener('click', () => {
+                        this.closeWheel();
+                        App.tabs.switchTo(tab.id);
+                    });
                     return btn;
                 };
 
+                // 第 1 步：全量渲染到栏内测量真实渲染宽度
+                const leftTabs = visibleTabs.filter(t => !t.alignRight);
+                const rightTabs = visibleTabs.filter(t => t.alignRight);
+                const btnMap = new Map();
                 const frag = document.createDocumentFragment();
-                leftTabs.forEach(tab => frag.appendChild(createBtn(tab)));
+                leftTabs.forEach(tab => { const b = createBtn(tab); btnMap.set(tab.id, b); frag.appendChild(b); });
                 const spacer = document.createElement('div');
                 spacer.className = 'bookmark-tabs-spacer';
                 frag.appendChild(spacer);
-                rightTabs.forEach(tab => frag.appendChild(createBtn(tab)));
-
+                rightTabs.forEach(tab => { const b = createBtn(tab); btnMap.set(tab.id, b); frag.appendChild(b); });
                 bar.appendChild(frag);
+
+                const availW = bar.clientWidth;
+                if (!availW || availW < 80) {
+                    App.state.overflowTabs = [];
+                    return;
+                }
+
+                const cs = getComputedStyle(bar);
+                const gap = parseFloat(cs.columnGap || cs.gap) || 4;
+                const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+                const innerW = Math.max(0, availW - padX);
+
+                const widths = new Map();
+                visibleTabs.forEach(t => {
+                    const el = btnMap.get(t.id);
+                    widths.set(t.id, el ? Math.ceil(el.getBoundingClientRect().width) : 44);
+                });
+
+                const totalAll = visibleTabs.reduce((s, t) => s + (widths.get(t.id) || 0), 0)
+                    + gap * visibleTabs.length + 6;
+
+                if (totalAll <= innerW) {
+                    App.state.overflowTabs = [];
+                    if (App.state.wheelOpen) this.closeWheel();
+                    return;
+                }
+
+                // 第 2 步：宽度不足时，钉死「状态」(左) 与「设置」(右)，将超出的中间标签全部收入「···」轮盘
+                const statusTab = visibleTabs.find(t => t.id === 'status');
+                const settingsTab = visibleTabs.find(t => t.id === 'settings');
+                const middleTabs = visibleTabs.filter(t => t !== statusTab && t !== settingsTab);
+
+                const moreBtn = document.createElement('button');
+                moreBtn.type = 'button';
+                moreBtn.className = 'bookmark-tab bookmark-tab-more';
+                moreBtn.setAttribute('aria-haspopup', 'dialog');
+                moreBtn.setAttribute('aria-expanded', App.state.wheelOpen ? 'true' : 'false');
+                moreBtn.title = '打开更多页面轮盘';
+                moreBtn.innerHTML = '<span class="more-dots">···</span>';
+                bar.appendChild(moreBtn);
+                const moreW = Math.ceil(moreBtn.getBoundingClientRect().width) || 38;
+
+                let used = (statusTab ? (widths.get(statusTab.id) || 44) : 0)
+                    + (settingsTab ? (widths.get(settingsTab.id) || 44) : 0)
+                    + moreW
+                    + gap * 3 + 8;
+
+                const kept = [];
+                const overflow = [];
+                for (const tab of middleTabs) {
+                    const w = widths.get(tab.id) || 44;
+                    if (overflow.length === 0 && used + w + gap <= innerW) {
+                        kept.push(tab);
+                        used += w + gap;
+                    } else {
+                        overflow.push(tab);
+                    }
+                }
+
+                // 防呆：如果刚好全部放得下就不显 ···
+                if (overflow.length === 0) {
+                    moreBtn.remove();
+                    App.state.overflowTabs = [];
+                    if (App.state.wheelOpen) this.closeWheel();
+                    return;
+                }
+
+                App.state.overflowTabs = overflow;
+                const overflowHasActive = overflow.some(t => t.id === App.state.activeTab);
+                const overflowHasDot = overflow.some(t => t.hasDot && t.hasDot(App.state.parsedData));
+                moreBtn.classList.toggle('active', overflowHasActive);
+                moreBtn.innerHTML = `<span class="more-dots">···</span>${overflowHasDot ? '<span class="tab-red-dot" title="有待处理项"></span>' : ''}`;
+                moreBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.openWheel(App.state.overflowTabs);
+                });
+
+                bar.innerHTML = '';
+                const compactFrag = document.createDocumentFragment();
+                if (statusTab) compactFrag.appendChild(btnMap.get(statusTab.id));
+                kept.forEach(tab => compactFrag.appendChild(btnMap.get(tab.id)));
+                compactFrag.appendChild(moreBtn);
+                const sp2 = document.createElement('div');
+                sp2.className = 'bookmark-tabs-spacer';
+                compactFrag.appendChild(sp2);
+                if (settingsTab) compactFrag.appendChild(btnMap.get(settingsTab.id));
+                bar.appendChild(compactFrag);
             },
 
             switchTo(tabId) {
                 App.ui.hideInventoryPopover();
+                this.closeWheel();
                 App.state.activeTab = tabId;
                 TabRegistry.forEach(tab => {
                     const panel = document.getElementById(tab.panelId);
@@ -1217,6 +1406,14 @@ const mvuInit = async () => {
                 input.click();
             });
 
+            window.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && App.state.wheelOpen) App.tabs.closeWheel();
+            });
+            window.addEventListener('resize', () => App.tabs.scheduleLayout());
+            if (typeof ResizeObserver !== 'undefined' && App.elements.statusCard) {
+                const ro = new ResizeObserver(() => App.tabs.scheduleLayout());
+                ro.observe(App.elements.statusCard);
+            }
             window.addEventListener('beforeunload', () => {
                 if (App.state.currentAvatarUrl) URL.revokeObjectURL(App.state.currentAvatarUrl);
             });
@@ -1254,7 +1451,15 @@ const mvuInit = async () => {
                         this.refreshData(e.data.payload);
                     }
                 });
-                window.addEventListener('beforeunload', () => {
+                window.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && App.state.wheelOpen) App.tabs.closeWheel();
+            });
+            window.addEventListener('resize', () => App.tabs.scheduleLayout());
+            if (typeof ResizeObserver !== 'undefined' && App.elements.statusCard) {
+                const ro = new ResizeObserver(() => App.tabs.scheduleLayout());
+                ro.observe(App.elements.statusCard);
+            }
+            window.addEventListener('beforeunload', () => {
                     this.stopAwaitingPoll();
                     this.stopHostNameWatcher();
                 });

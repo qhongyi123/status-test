@@ -3,6 +3,7 @@ const TabRegistry = [
     {
         id: 'status',
         label: '状态',
+        icon: '🌿',
         panelId: 'tab-panel-status',
         isVisible: () => true,
         getBadge: () => '',
@@ -12,6 +13,7 @@ const TabRegistry = [
     {
         id: PeopleTab.id,
         label: PeopleTab.label,
+        icon: '👥',
         panelId: 'tab-panel-people',
         isVisible: () => true,
         getBadge: (d) => PeopleTab.getBadge(d),
@@ -21,6 +23,7 @@ const TabRegistry = [
     {
         id: DocTab.id,
         label: DocTab.label,
+        icon: '⚡',
         panelId: 'tab-panel-doc',
         isVisible: () => true,
         getBadge: () => '',
@@ -30,6 +33,7 @@ const TabRegistry = [
     {
         id: CravingTab.id,
         label: CravingTab.label,
+        icon: '💓',
         panelId: 'tab-panel-craving',
         isVisible: (d) => Boolean(d && d.user && d.user.doc && d.user.doc.status),
         getBadge: () => '',
@@ -39,6 +43,7 @@ const TabRegistry = [
     {
         id: CombatTab.id,
         label: CombatTab.label,
+        icon: '⚔️',
         panelId: 'tab-panel-combat',
         isVisible: (d) => CombatTab.isActive(d),
         getBadge: () => '',
@@ -48,6 +53,7 @@ const TabRegistry = [
     {
         id: 'special',
         label: '事件',
+        icon: '📜',
         getLabel: (d) => {
             const w = SpecialRegistry.getWidget(d && d.special);
             return (w && w.tabLabel) ? w.tabLabel : '事件';
@@ -61,6 +67,7 @@ const TabRegistry = [
     {
         id: LogTab.id,
         label: LogTab.label,
+        icon: '📝',
         alignRight: true,
         panelId: 'tab-panel-log',
         isVisible: () => true,
@@ -71,7 +78,9 @@ const TabRegistry = [
     {
         id: 'settings',
         label: '设置',
+        icon: '⚙️',
         alignRight: true,
+        pinAlways: true,
         panelId: 'tab-panel-settings',
         isVisible: () => true,
         getBadge: () => '',
